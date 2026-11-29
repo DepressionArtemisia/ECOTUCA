@@ -29,7 +29,7 @@ O site público tem composição editorial, títulos de peso, fotografia documen
 - Site com largura máxima de 1.440 px e painéis com conteúdo limitado a 1.648 px. Margens e tipografia fluidas do celular ao ultrawide. Uma coluna em telas estreitas, duas ou três a partir de tablet e grades maiores quando o conteúdo pede.
 - A barra lateral dos painéis aparece em 1.024 px. Abaixo disso, o menu abre em um painel inferior modal, com cabeçalho e ações fixos e rolagem reservada à lista de destinos. As linhas de navegação têm cerca de 54 px de altura. O foco entra no botão de fechar e retorna ao gatilho. Conteúdos largos, como tabelas, rolam dentro de regiões identificadas.
 - Controles com altura mínima de 44 px. Cartões com raio de 16 px, controles com 10 px e estados compactos com raio de cápsula. Bordas discretas predominam sobre sombras.
-- Tema inicial segue o sistema e a preferência manual é lembrada. Topo e rodapé consideram áreas seguras. Transições de 140 ms em controles, sem movimento obrigatório. Respeite `prefers-reduced-motion`.
+- Tema claro na primeira visita. A escolha manual é lembrada no navegador. Topo e rodapé consideram áreas seguras. Transições de 140 ms em controles, sem movimento obrigatório. Respeite `prefers-reduced-motion`.
 
 ## Componentes e linguagem de interface
 
