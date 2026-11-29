@@ -1,5 +1,9 @@
 # AI Handoff
 
+## Auditoria dos fluxos — 29/11/2026
+
+O [relatório da auditoria](docs/progress-reports/STEP_29_AUDITORIA_FLUXOS.md) reúne evidências de inscrição, aprovação, upload e trilhas com dados sintéticos. O domínio público usa as flags de runtime em [DEPLOY.md](DEPLOY.md). A coordenação consulta arquivos novos em `/app/admin/conteudos`, no mesmo armazenamento privado usado pelos professores.
+
 ## Morro de cor e ecotuca.com.br
 
 Veja o [relatório da rodada](docs/progress-reports/STEP_28_REDESIGN_DOMINIO_BANCO.md) e [DEPLOY.md](DEPLOY.md#configurar-ecotucacombr). Para SEO, `lib/seo.ts` centraliza o domínio oficial e os metadados. O release recebe a URL de Auth de `/opt/ecotuca/host.env`. Migrações de banco continuam em operação própria.

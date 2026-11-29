@@ -1,5 +1,15 @@
 # Tasks
 
+## Auditoria dos fluxos — 29/11/2026
+
+- [x] Informar inscrição fechada antes do preenchimento e mostrar recibo após gravação confirmada.
+- [x] Validar recebimento de inscrições, decisões auditadas e atualização do estado do perfil.
+- [x] Validar envio e download privado de PDF entre professor e coordenação.
+- [x] Abrir trilhas e aulas reais a partir de UUIDs de matrícula.
+- [ ] Provisionar a caixa de atendimento, configurar SMTP e testar recuperação real.
+- [ ] Abrir inscrições após validar o atendimento, a coleta de dados e a proteção contra envios automatizados.
+- [ ] Homologar turmas e conectar atividades, devolutivas, certificados e relatórios às suas respectivas bases.
+
 ## Domínio oficial e redesign Morro de cor
 
 - [x] Integrar o redesign e definir SEO para `ecotuca.com.br`.
