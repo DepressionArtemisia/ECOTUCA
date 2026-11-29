@@ -12,6 +12,8 @@ export type ApprovalQueueItem = {
   phone?: string;
   role: UserRole;
   highlight?: string | null;
+  submittedAt?: string;
+  answers?: { name: string; label: string; value: string }[];
   kind: "signup_application" | "profile";
 };
 

@@ -14,6 +14,8 @@ const roles: Record<UserRole, string> = {
   visitor: "Visitante", admin: "Coordenação", super_admin: "Administração"
 };
 
+const submittedAt = new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeStyle: "short", timeZone: "America/Sao_Paulo" });
+
 export function ApprovalQueue() {
   const { user, loading: authLoading } = useAuth();
   const preview = user?.source === "demo" || (!user && !shouldEnforceAppAccess());
@@ -29,7 +31,6 @@ export function ApprovalQueue() {
     let active = true;
     setLoading(true);
     setFailed(false);
-    setMessage("");
     getApprovalQueue(preview)
       .then((items) => { if (active) setRows(items); })
       .catch(() => { if (active) setFailed(true); })
@@ -49,6 +50,7 @@ export function ApprovalQueue() {
           : decision === "rejected" ? "Solicitação recusada."
             : row.kind === "profile" ? "Acesso liberado para este perfil."
               : "Inscrição aprovada. A coordenação ainda precisa criar e comunicar o acesso.");
+      if (!preview) setAttempt((value) => value + 1);
     } catch {
       setMessage("A decisão não foi registrada. Tente novamente.");
     } finally {
@@ -63,6 +65,7 @@ export function ApprovalQueue() {
         <h1 className="text-display-lg mt-3">Aprovações</h1>
         <p className="mt-3 max-w-[62ch] text-[var(--muted)]">Revise as inscrições e os perfis pendentes. Ao aprovar uma inscrição, combine com a pessoa como ela receberá o acesso.</p>
         {!authLoading && preview && <Badge className="mt-3" tone="yellow">Fila de demonstração</Badge>}
+        {!preview && <EcoButton className="mt-4" variant="outline" disabled={loading || saving !== null} onClick={() => setAttempt((value) => value + 1)}>Atualizar fila</EcoButton>}
       </header>
       {message && <p className="brand-card p-4 text-sm" role="status">{message}</p>}
       {loading ? (
@@ -78,11 +81,22 @@ export function ApprovalQueue() {
             <h2 className="text-xl font-bold">{row.name}</h2>
             <p className="text-sm text-[var(--muted)]">{row.email}</p>
             {row.phone && <p className="text-sm text-[var(--muted)]">{row.phone}</p>}
+            {row.submittedAt && <p className="mt-1 text-sm text-[var(--muted)]">Recebida em {submittedAt.format(new Date(row.submittedAt))}</p>}
             {row.highlight && <p className="mt-2 max-w-[60ch] text-sm">{row.highlight}</p>}
             <div className="mt-3 flex flex-wrap gap-2">
               <Badge>{roles[row.role]}</Badge>
               <Badge tone="yellow">{row.kind === "signup_application" ? "Nova inscrição" : "Perfil com conta criada"}</Badge>
             </div>
+            {!!row.answers?.length && (
+              <details className="mt-4">
+                <summary className="cursor-pointer text-sm font-bold">Ler respostas da inscrição</summary>
+                <dl className="mt-3 space-y-3 text-sm">
+                  {row.answers.map(({ name, label, value }) => (
+                    <div key={name}><dt className="font-bold">{label}</dt><dd className="whitespace-pre-wrap text-[var(--muted)]">{value}</dd></div>
+                  ))}
+                </dl>
+              </details>
+            )}
           </div>
           <div className="flex shrink-0 flex-wrap gap-2">
             <EcoButton onClick={() => review(row, "approved")} disabled={saving !== null}><Check size={16} /> Aprovar</EcoButton>

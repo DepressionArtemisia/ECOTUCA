@@ -1,34 +1,38 @@
 "use client";
 
 import { FileUp } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { EcoButton } from "@/components/brand/eco-button";
 import { useAuth } from "@/features/auth/auth-provider";
-import { uploadLessonMaterial } from "@/lib/data/uploads";
+import { isLessonMaterial, uploadLessonMaterial } from "@/lib/data/uploads";
 
 export function ContentUploadDemo() {
   const { user } = useAuth();
   const [message, setMessage] = useState("");
   const [uploading, setUploading] = useState(false);
+  const uploadId = useRef<string | null>(null);
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (uploading) return;
     const form = event.currentTarget;
     const file = new FormData(form).get("material");
-    if (!(file instanceof File) || file.type !== "application/pdf" || !file.size || file.size > 50 * 1024 * 1024) {
-      setMessage("Selecione um PDF de até 50 MB.");
-      return;
-    }
-    if (user?.source === "demo") {
-      setMessage("Arquivo validado na demonstração. Nenhum PDF foi enviado.");
-      return;
-    }
     setUploading(true);
     setMessage("");
     try {
-      await uploadLessonMaterial(file);
+      if (!(file instanceof File) || !(await isLessonMaterial(file))) {
+        setMessage("Selecione um arquivo PDF válido de até 50 MB.");
+        return;
+      }
+      if (user?.source === "demo") {
+        setMessage("Arquivo validado na demonstração. Nenhum PDF foi enviado.");
+        return;
+      }
+      uploadId.current ??= crypto.randomUUID();
+      await uploadLessonMaterial(file, uploadId.current);
       form.reset();
-      setMessage("Material armazenado. A publicação na aula depende da revisão da coordenação.");
+      uploadId.current = null;
+      setMessage("Material enviado à coordenação. Ele fica disponível para consulta em Conteúdos.");
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Não foi possível enviar o material.");
     } finally {
@@ -41,7 +45,7 @@ export function ContentUploadDemo() {
       <h2 className="text-card-title">Enviar material de apoio</h2>
       <p className="mt-2 text-sm text-[var(--muted)]">Envie um PDF de até 50 MB para revisão. Compartilhe somente arquivos que você tem autorização para usar.</p>
       <label className="mt-4 block text-sm font-bold">Arquivo PDF
-        <input type="file" name="material" accept="application/pdf" required className="mt-2 block w-full rounded-lg border border-[var(--control-border)] p-3 text-sm" />
+        <input type="file" name="material" accept=".pdf,application/pdf" required disabled={uploading} onChange={() => { uploadId.current = null; setMessage(""); }} className="mt-2 block w-full rounded-lg border border-[var(--control-border)] p-3 text-sm" />
       </label>
       {message && <p role="status" className="mt-3 text-sm">{message}</p>}
       <EcoButton className="mt-4" type="submit" disabled={uploading}>

@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useAuth } from "@/features/auth/auth-provider";
 import { Badge } from "@/components/ui/badge";
+import { EcoButton } from "@/components/brand/eco-button";
+import { accountHome } from "@/lib/data/auth";
 import type { UserRole, UserStatus } from "@/types/domain";
 
 const roleNames: Record<UserRole, string> = {
@@ -35,6 +37,8 @@ export function AccountSummary({ statusOnly = false }: { statusOnly?: boolean })
         </dl>
       )}
       <p className="mt-5 text-[var(--muted)]">{statusOnly ? status.detail : "Se precisar corrigir algum dado do seu cadastro, fale com a coordenação."}</p>
+      {statusOnly && user.status === "approved" && <Link href={accountHome(user)} className="inline-action mt-2 mr-4 text-sm">Abrir meu painel</Link>}
+      {statusOnly && user.status === "pending" && <EcoButton variant="outline" className="mt-3 mr-4" onClick={() => window.location.reload()}>Atualizar situação</EcoButton>}
       <Link href="/contato" className="inline-action mt-2 text-sm">Consultar contato</Link>
     </section>
   );

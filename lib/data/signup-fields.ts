@@ -31,14 +31,23 @@ export function isRequired(field: SignupField, data: SignupData) {
 }
 
 export function validateField(field: SignupField, value: SignupValue | undefined, required: boolean) {
-  if (value === undefined || value === "" || value === false || (Array.isArray(value) && !value.length)) return !required;
-  if (field.kind === "consent") return value === true;
-  if (field.kind === "checkboxGroup") return Array.isArray(value) && value.every((option) => field.options?.includes(option));
-  if (typeof value !== "string" || !value.trim()) return false;
-  if (field.kind === "email") return email.safeParse(value.trim()).success;
-  if (field.kind === "tel") return value.replace(/\D/g, "").length >= 8;
-  if (field.kind === "date") return /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value));
-  if (field.kind === "radio" || field.kind === "select") return field.options?.includes(value) ?? false;
+  if (value === undefined) return !required;
+  if (field.kind === "consent") return typeof value === "boolean" && (!required || value);
+  if (field.kind === "checkboxGroup") return Array.isArray(value) && (!required || value.length > 0) && value.every((option) => field.options?.includes(option));
+  if (typeof value !== "string") return false;
+  const text = value.trim();
+  if (!text) return !required;
+  if (field.kind === "email") return email.safeParse(text).success;
+  if (field.kind === "tel") {
+    const digits = text.replace(/\D/g, "");
+    return /^[+\d().\s-]+$/.test(text) && digits.length >= 8 && digits.length <= 15;
+  }
+  if (field.kind === "date") {
+    const parsed = new Date(text);
+    return /^\d{4}-\d{2}-\d{2}$/.test(text) && Number.isFinite(parsed.getTime())
+      && parsed.toISOString().slice(0, 10) === text && parsed.getTime() <= Date.now();
+  }
+  if (field.kind === "radio" || field.kind === "select") return field.options?.includes(text) ?? false;
   return true;
 }
 

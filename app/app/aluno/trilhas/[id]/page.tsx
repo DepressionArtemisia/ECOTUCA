@@ -6,9 +6,12 @@ import { buttonVariants } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { learningTracks } from "@/lib/mock-data/ecotuca";
+import { shouldEnforceAppAccess } from "@/lib/auth/runtime";
+import { EnrolledLearning } from "@/features/student/enrolled-learning";
 
 export default async function TrackDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
+  if (shouldEnforceAppAccess()) return <AppShell title="Trilha"><EnrolledLearning trackId={id} /></AppShell>;
   const track = learningTracks.find((item) => item.id === id);
   if (!track) notFound();
 

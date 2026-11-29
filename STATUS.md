@@ -1,5 +1,9 @@
 # Status
 
+## Auditoria dos fluxos — 29/11/2026
+
+O ensaio de navegador confirmou, em uma instância privada do app na VPS, a inscrição de aluno e professora com escrita no Supabase, o protocolo, a fila de coordenação, a aprovação com auditoria, a atualização de um perfil pendente, a aula vinculada à matrícula e o envio privado de PDF com download pela coordenação. Os registros sintéticos foram removidos. Consulte [o relatório da auditoria](docs/progress-reports/STEP_29_AUDITORIA_FLUXOS.md) para conhecer os limites do ensaio.
+
 ## Morro de cor e domínio oficial
 
 O redesign do Claude foi integrado ao checkout com a home editorial, a navegação móvel e os painéis. O domínio confirmado é `ecotuca.com.br`. O SEO usa esse endereço em URLs canônicas, redes sociais, robots e sitemap. A operação DNS, HTTPS e Auth segue [DEPLOY.md](DEPLOY.md#configurar-ecotucacombr). Os estados de inscrição, e-mail e banco dependem dos passos próprios registrados no [relatório da rodada](docs/progress-reports/STEP_28_REDESIGN_DOMINIO_BANCO.md).

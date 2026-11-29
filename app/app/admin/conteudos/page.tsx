@@ -4,6 +4,8 @@ import { AdminShell } from "@/components/layout/admin-shell";
 import { Badge } from "@/components/ui/badge";
 import { contentReviewItems } from "@/lib/mock-data/ecotuca";
 import type { ContentReviewStatus } from "@/types/domain";
+import { shouldEnforceAppAccess } from "@/lib/auth/runtime";
+import { LessonMaterialsInbox } from "@/features/admin/lesson-materials-inbox";
 
 const statusCopy: Record<ContentReviewStatus, { label: string; tone: "yellow" | "coral" | "blue" | "mint" }> = {
   draft: { label: "rascunho", tone: "yellow" },
@@ -13,6 +15,9 @@ const statusCopy: Record<ContentReviewStatus, { label: string; tone: "yellow" | 
 };
 
 export default function AdminContentsPage() {
+  if (shouldEnforceAppAccess()) {
+    return <AdminShell><LessonMaterialsInbox /></AdminShell>;
+  }
   return (
     <AdminShell>
       <section className="mx-auto max-w-7xl space-y-6">

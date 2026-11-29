@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, CheckCircle2, Trash2 } from "lucide-react";
 import { submitSignupApplication, type SignupApplicationResult } from "@/app/actions/signup-application";
@@ -160,8 +161,13 @@ export function MultistepSignupFlow({
   const [draftEnabled, setDraftEnabled] = useState(false);
   const [requestId, setRequestId] = useState<string | null>(null);
   const stepHeading = useRef<HTMLHeadingElement>(null);
-  const steps = [...sections.map((section) => section.title), "Revisao"];
+  const receiptHeading = useRef<HTMLHeadingElement>(null);
+  const steps = [...sections.map((section) => section.title), "Revisão"];
   const reviewStep = current >= sections.length;
+
+  useEffect(() => {
+    if (submitted && submitResult?.mode === "supabase") receiptHeading.current?.focus();
+  }, [submitted, submitResult]);
   const labelByName = useMemo(() => Object.fromEntries(sections.flatMap((section) => section.fields.map((field) => [field.name, field.label]))), [sections]);
 
   useEffect(() => {
@@ -248,19 +254,35 @@ export function MultistepSignupFlow({
     setRequestId(id);
     try {
       const result = await submitSignupApplication({ id, role: applicationRole, data });
-      setSubmitResult(result);
-      setSubmitted(result.ok);
       if (result.ok && result.mode === "supabase") {
         try { window.localStorage.removeItem(storageKey); } catch {}
         setDraftEnabled(false);
         setSavedAt(null);
+        setData(initialData);
       }
+      setSubmitResult(result);
+      setSubmitted(result.ok);
       if (result.ok && result.mode === "prepared") saveDraft(data);
     } catch {
       setStepError("Não foi possível enviar a inscrição. Tente novamente.");
     } finally {
       setSubmitting(false);
     }
+  }
+
+  if (submitted && submitResult?.mode === "supabase") {
+    return (
+      <section className="brand-card max-w-2xl p-5 sm:p-8">
+        <CheckCircle2 className="text-[var(--link-text)]" size={32} aria-hidden="true" />
+        <h1 ref={receiptHeading} tabIndex={-1} className="text-section-title mt-4">Inscrição recebida</h1>
+        <p className="mt-3 text-[var(--muted)]">{submitResult.message}</p>
+        <p className="mt-3 text-sm font-bold [overflow-wrap:anywhere]">Protocolo {submitResult.id}</p>
+        <div className="mt-5 flex flex-wrap gap-4">
+          <Link href="/como-funciona" className="inline-action">Ver próximos passos</Link>
+          <Link href="/contato" className="inline-action">Consultar contato</Link>
+        </div>
+      </section>
+    );
   }
 
   return (
@@ -341,7 +363,7 @@ export function MultistepSignupFlow({
           )}
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            <EcoButton type="button" variant="outline" disabled={current === 0 || submitted} onClick={() => moveToStep(Math.max(current - 1, 0))}>
+            <EcoButton type="button" variant="outline" disabled={current === 0 || submitted || submitting} onClick={() => moveToStep(Math.max(current - 1, 0))}>
               <ArrowLeft size={17} />
               Voltar
             </EcoButton>
@@ -357,10 +379,10 @@ export function MultistepSignupFlow({
               </EcoButton>
             )}
             {reviewStep && !submitted ? (
-              <EcoButton type="button" variant="outline" onClick={() => moveToStep(0)}>Editar dados</EcoButton>
+              <EcoButton type="button" variant="outline" disabled={submitting} onClick={() => moveToStep(0)}>Editar dados</EcoButton>
             ) : null}
-            {!submitted && <EcoButton type="button" variant="outline" onClick={() => saveDraft(data)}>Salvar e continuar depois</EcoButton>}
-            <EcoButton type="button" variant="outline" onClick={clearDraft}>
+            {!submitted && <EcoButton type="button" variant="outline" disabled={submitting} onClick={() => saveDraft(data)}>Salvar e continuar depois</EcoButton>}
+            <EcoButton type="button" variant="outline" disabled={submitting} onClick={clearDraft}>
               <Trash2 size={17} />
               Limpar rascunho
             </EcoButton>

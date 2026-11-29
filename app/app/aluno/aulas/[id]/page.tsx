@@ -5,9 +5,12 @@ import { EcoVideoPlayer } from "@/features/video/eco-video-player";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { learningTracks } from "@/lib/mock-data/ecotuca";
+import { shouldEnforceAppAccess } from "@/lib/auth/runtime";
+import { EnrolledLearning } from "@/features/student/enrolled-learning";
 
 export default async function LessonPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
+  if (shouldEnforceAppAccess()) return <AppShell title="Aula" roleContext="student"><EnrolledLearning lessonId={id} /></AppShell>;
   const track = learningTracks.find((entry) => entry.lessons.some((lesson) => lesson.id === id));
   const lesson = track?.lessons.find((entry) => entry.id === id);
   if (!track || !lesson) notFound();

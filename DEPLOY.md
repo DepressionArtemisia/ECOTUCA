@@ -24,11 +24,13 @@ Para o Treyar e outras IAs, o acesso normal é pelo Git e pelo GitHub Actions. O
 
 ## Domínio, contas e e-mail
 
-A URL temporária usa HTTPS e marcação de não indexação. O modo da aplicação exige sessão e perfil aprovado. O registro público de contas Auth e o envio de inscrições reais estão desativados. Estudos, turmas e métricas ainda têm telas com dados de exemplo.
+A URL temporária redireciona para `https://ecotuca.com.br`. O modo aplicado exige sessão e perfil aprovado. O registro público direto do Auth permanece bloqueado. O formulário de candidatura tem seu próprio estado e depende de `ENABLE_SUPABASE_SIGNUP_WRITES=true` e `SUPABASE_SERVICE_ROLE_KEY` no ambiente privado do aplicativo.
 
 Com o domínio comprado, aponte o registro A para `187.77.40.205`. Atualize a configuração do Caddy, a URL pública e as URLs do Supabase Auth para o endereço definitivo. Recrie os serviços afetados e reconstrua o Next.js, pois as URLs públicas entram no build. Configure SMTP com remetente autorizado e confirme recuperação por `/nova-senha` antes da abertura de inscrições. Revise os termos e a proteção contra uso abusivo do formulário antes de ativar suas escritas.
 
 Crie as contas operacionais no Supabase via acesso administrativo por túnel SSH. Vincule cada UUID de Auth ao seu perfil em `public.profiles` com o papel e status aprovados. Não integre contas de demonstração à base da VPS.
+
+O endereço previsto para atendimento é `contato@ecotuca.com.br`. Após provisionar a caixa, confirme recebimento e envio. Configure os dados SMTP do Auth e o endereço público `ECOTUCA_CONTACT_EMAIL` no runtime. Só depois de validar recuperação pela caixa postal e troca de senha, configure `ECOTUCA_PASSWORD_EMAIL_ENABLED=true` e recrie o slot do aplicativo pelo fluxo de release. As variáveis ficam fora do repositório e seus valores não devem aparecer em logs. A aprovação de uma candidatura e o provisionamento de uma conta são etapas separadas.
 
 Referências oficiais do [Supabase autogerenciado](https://supabase.com/docs/guides/self-hosting/docker), do [HTTPS automático do Caddy](https://caddyserver.com/docs/automatic-https) e dos [ambientes do GitHub Actions](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments).
 
