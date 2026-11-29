@@ -5,6 +5,7 @@ import { BrandLogo } from "@/components/brand/brand-logo";
 import { BrandStripe } from "@/components/brand/brand-stripe";
 import { ThemeToggle } from "@/components/brand/theme-toggle";
 import { NavigationMenu, MenuIcon } from "@/components/layout/navigation-menu";
+import { AnalyticsPreferences } from "@/components/layout/analytics-preferences";
 
 const navigation = [
   { label: "A escola", href: "/sobre" },
@@ -118,6 +119,7 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
           </div>
         </div>
         <p className="site-container mt-10 border-t border-white/15 pt-6 text-sm text-[#cdb9b3]">Fotos do território sob licenças abertas, com autoria em <Link href="/creditos-imagens" className="underline underline-offset-4">Créditos das imagens</Link>.</p>
+        <AnalyticsPreferences />
       </footer>
     </div>
   );
