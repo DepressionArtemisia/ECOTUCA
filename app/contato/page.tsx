@@ -1,13 +1,10 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { BookOpen, Mail, MapPinned, UsersRound } from "lucide-react";
 import { PublicShell } from "@/components/layout/public-shell";
 import { RichPageHeader } from "@/components/layout/rich-page-header";
 
-export const metadata: Metadata = {
-  title: "Contato | ECOTUCA",
-  description: "Entre em contato com a ECOTUCA para falar sobre formação, parcerias e roteiros."
-};
+export const metadata = pageMetadata("/contato", "Contato com a coordenação | ECOTUCA", "Conheça o canal de contato da ECOTUCA para dúvidas sobre a formação, propostas de parceria e roteiros comunitários.");
 
 const topics = [
   { icon: BookOpen, title: "Inscrições e aulas", text: "Encontre orientações para se inscrever, entrar na plataforma e acompanhar a formação.", href: "/faq", action: "Consultar perguntas frequentes" },

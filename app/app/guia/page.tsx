@@ -55,7 +55,7 @@ export default function GuideDashboardPage() {
         <div className="mt-6 grid gap-4 lg:grid-cols-3">
           {[
             ["Briefing do roteiro", "Ponto de encontro, duração, narrativa e limites de circulacao."],
-            ["Cuidado comunitario", "Combinados de imagem, respeito aos moradores e segurança local."],
+            ["Cuidado comunitário", "Combinados de imagem, respeito aos moradores e segurança local."],
             ["Evidencias", "Fotos autorizadas, relatos, presença e retorno do visitante."]
           ].map(([item, text]) => (
             <PerifaCard key={item} tone="mint">

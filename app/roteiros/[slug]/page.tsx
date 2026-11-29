@@ -12,6 +12,8 @@ import { getMediaAssets } from "@/lib/mock-data/media-assets";
 import { minutesToLabel } from "@/lib/utils";
 import { guides, tourRoutes } from "@/lib/mock-data/ecotuca";
 
+export const metadata = { robots: { index: false } };
+
 export default async function RouteDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const route = tourRoutes.find((item) => item.slug === slug);
@@ -44,7 +46,7 @@ export default async function RouteDetailPage({ params }: { params: Promise<{ sl
         <div className="space-y-6">
           <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
             <Info icon={<Clock size={18} />} label="Duração" value={minutesToLabel(route.durationMinutes)} />
-            <Info icon={<Users size={18} />} label="Grupo" value={`Ate ${route.maxPeople} pessoas`} />
+            <Info icon={<Users size={18} />} label="Grupo" value={`Até ${route.maxPeople} pessoas`} />
             <Info icon={<MapPin size={18} />} label="Ponto" value={route.meetingPoint} />
             <Info icon={<ShieldCheck size={18} />} label="Valor demonstrativo" value={`R$ ${route.price}`} />
           </div>

@@ -1,40 +1,59 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, BookOpen, CircleHelp, Compass, House, MapPin, MessageCircle } from "lucide-react";
+import { BookOpen, CircleHelp, Compass, House, MapPin, MessageCircle, Route } from "lucide-react";
 import { BrandLogo } from "@/components/brand/brand-logo";
-import { OfficialLogo } from "@/components/brand/official-logo";
+import { BrandStripe } from "@/components/brand/brand-stripe";
 import { ThemeToggle } from "@/components/brand/theme-toggle";
-import { buttonVariants } from "@/components/ui/button";
-import { NavigationMenu } from "@/components/layout/navigation-menu";
+import { NavigationMenu, MenuIcon } from "@/components/layout/navigation-menu";
 
 const navigation = [
-  { label: "A formação", href: "/como-funciona", icon: BookOpen },
-  { label: "Roteiros", href: "/roteiros", icon: Compass },
-  { label: "O projeto", href: "/sobre", icon: MapPin },
-  { label: "Perguntas frequentes", href: "/faq", icon: CircleHelp }
+  { label: "A escola", href: "/sobre" },
+  { label: "Como funciona", href: "/como-funciona" },
+  { label: "Roteiros", href: "/roteiros" },
+  { label: "Dúvidas", href: "/faq" }
 ];
 
-const mobileNavigation = [
-  { label: "Início", href: "/", icon: House },
-  ...navigation,
-  { label: "Contato", href: "/contato", icon: MessageCircle }
-].map(({ label, href, icon: Icon }) => ({ label, href, icon: <Icon size={19} strokeWidth={1.75} /> }));
+const menuGroups = [
+  {
+    label: "Formação",
+    items: [
+      { label: "Início", href: "/", icon: <MenuIcon tone="yellow"><House size={18} strokeWidth={2.1} /></MenuIcon> },
+      { label: "A escola", href: "/sobre", icon: <MenuIcon tone="blue"><BookOpen size={18} strokeWidth={2.1} /></MenuIcon> },
+      { label: "Como funciona", href: "/como-funciona", icon: <MenuIcon tone="mint"><Route size={18} strokeWidth={2.1} /></MenuIcon> }
+    ]
+  },
+  {
+    label: "Território",
+    items: [
+      { label: "Roteiros Perifa Ecotour", href: "/roteiros", icon: <MenuIcon tone="orange"><Compass size={18} strokeWidth={2.1} /></MenuIcon> },
+      { label: "Créditos das imagens", href: "/creditos-imagens", icon: <MenuIcon tone="brown"><MapPin size={18} strokeWidth={2.1} /></MenuIcon> }
+    ]
+  },
+  {
+    label: "Ajuda",
+    items: [
+      { label: "Dúvidas", href: "/faq", icon: <MenuIcon tone="coral"><CircleHelp size={18} strokeWidth={2.1} /></MenuIcon> },
+      { label: "Contato", href: "/contato", icon: <MenuIcon tone="blue"><MessageCircle size={18} strokeWidth={2.1} /></MenuIcon> }
+    ]
+  }
+];
 
 const footerSections = [
   { title: "Formação", links: [
     { label: "Como funciona", href: "/como-funciona" },
     { label: "Inscrição de aluno", href: "/cadastro/aluno" },
-    { label: "Inscrição de professor", href: "/cadastro/professor" },
+    { label: "Quero ensinar", href: "/cadastro/professor" },
     { label: "Entrar", href: "/entrar" }
   ] },
   { title: "Projeto", links: [
-    { label: "Sobre a ECOTUCA", href: "/sobre" },
+    { label: "A escola", href: "/sobre" },
     { label: "Roteiros", href: "/roteiros" },
     { label: "Contato", href: "/contato" },
-    { label: "Perguntas frequentes", href: "/faq" }
+    { label: "Dúvidas", href: "/faq" }
   ] },
   { title: "Informações", links: [
     { label: "Privacidade", href: "/privacidade" },
-    { label: "Termos", href: "/termos" },
+    { label: "Termos de uso", href: "/termos" },
     { label: "Créditos das imagens", href: "/creditos-imagens" },
     { label: "Mapa do site", href: "/sitemap" }
   ] }
@@ -45,26 +64,32 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
     <div className="public-shell">
       <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
       <header className="site-header">
+        <BrandStripe />
         <div className="site-container site-header-row">
-          <BrandLogo />
+          <BrandLogo className="brand-logo-lg" />
           <nav className="hidden items-center gap-1 lg:flex" aria-label="Navegação principal">
             {navigation.map((item) => (
               <Link key={item.href} href={item.href} className="site-nav-link">{item.label}</Link>
             ))}
           </nav>
           <div className="flex min-w-0 items-center gap-2">
-            <ThemeToggle />
-            <Link href="/entrar" className={buttonVariants({ variant: "outline", size: "sm" })}>
-              Entrar <ArrowUpRight className="hidden sm:block" size={14} aria-hidden="true" />
-            </Link>
+            <div className="hidden lg:block"><ThemeToggle /></div>
+            <span className="hidden lg:block"><Link href="/entrar" className="site-nav-link">Entrar</Link></span>
+            <Link href="/cadastro/aluno" className="cta-primary cta-compact">Quero estudar</Link>
             <NavigationMenu
-              groups={[{ items: mobileNavigation }]}
+              groups={menuGroups}
               label="Menu do site"
-              title="ECOTUCA"
+              title="Menu"
               footer={
-                <div className="grid grid-cols-2 gap-2">
-                  <Link href="/entrar" className={buttonVariants({ variant: "outline" })}>Entrar</Link>
-                  <Link href="/cadastro" className={buttonVariants()}>Inscrever-se</Link>
+                <div className="grid gap-3">
+                  <div className="grid grid-cols-2 gap-2">
+                    <Link href="/entrar" className="cta-secondary cta-compact">Entrar</Link>
+                    <Link href="/cadastro/aluno" className="cta-primary cta-compact">Quero estudar</Link>
+                  </div>
+                  <div className="flex items-center justify-between gap-3 px-1">
+                    <span className="text-sm font-bold">Tema</span>
+                    <ThemeToggle />
+                  </div>
                 </div>
               }
             />
@@ -73,18 +98,16 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
       </header>
       <main id="conteudo" tabIndex={-1}>{children}</main>
       <footer className="site-footer">
-        <div className="site-container grid gap-9 lg:grid-cols-[1fr_1.45fr]">
+        <BrandStripe />
+        <div className="site-container grid gap-10 pt-14 lg:grid-cols-[1fr_1.45fr]">
           <div>
-            <div className="flex flex-wrap items-center gap-6">
-              <BrandLogo tone="negative" />
-              <OfficialLogo brand="perifa" tone="negative" size="sm" />
-            </div>
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-brand-cream/75">Escola de Ecoturismo do Complexo do Alemão, uma iniciativa da Perifa Ecotour.</p>
+            <Image src="/brand/official/from-manual/png/ecotuca-symbol-yellow-brown-from-manual.png" alt="ECOTUCA" width={616} height={609} className="h-20 w-20 rounded" />
+            <p className="mt-5 max-w-xs leading-relaxed text-[#e8d9d4]">Escola de Ecoturismo do Complexo do Alemão, uma iniciativa da Perifa Ecotour.</p>
           </div>
-          <div className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3">
             {footerSections.map((section) => (
               <div key={section.title}>
-                <h2 className="text-sm font-bold">{section.title}</h2>
+                <h2 className="font-bold text-brand-yellow">{section.title}</h2>
                 <ul className="mt-2">
                   {section.links.map((item) => (
                     <li key={item.href}><Link className="footer-link" href={item.href}>{item.label}</Link></li>
@@ -94,6 +117,7 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
             ))}
           </div>
         </div>
+        <p className="site-container mt-10 border-t border-white/15 pt-6 text-sm text-[#cdb9b3]">Fotos do território sob licenças abertas, com autoria em <Link href="/creditos-imagens" className="underline underline-offset-4">Créditos das imagens</Link>.</p>
       </footer>
     </div>
   );

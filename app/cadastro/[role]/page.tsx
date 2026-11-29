@@ -32,7 +32,8 @@ export async function generateMetadata({ params }: { params: Promise<{ role: str
   const roleData = roles[role as keyof typeof roles];
   return {
     title: roleData ? `Cadastro ${roleData.label} | ECOTUCA` : "Cadastro | ECOTUCA",
-    description: roleData?.description ?? "Cadastro segmentado ECOTUCA."
+    description: roleData?.description ?? "Cadastro segmentado ECOTUCA.",
+    robots: { index: false }
   };
 }
 

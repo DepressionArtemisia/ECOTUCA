@@ -1,4 +1,9 @@
+"use client";
+
 import Link from "next/link";
+import { useEffect, useState } from "react";
+import { useAuth } from "@/features/auth/auth-provider";
+import { loadTeacherOverview, type TeacherOverview } from "@/lib/data/teacher-overview";
 import { ArrowRight, ArrowUpRight, BookOpen, ClipboardCheck, UploadCloud, UsersRound } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
@@ -13,13 +18,17 @@ const shortcuts = [
 
 export function TeacherDashboard() {
   const pending = teacherEvaluations.filter((item) => item.status === "pending").length;
+  const { user } = useAuth();
+  const live = user?.source === "supabase" && Boolean(user.id);
+  const [overview, setOverview] = useState<TeacherOverview | null>(null);
+  useEffect(() => { if (live && user?.id) void loadTeacherOverview(user.id).then(setOverview); }, [live, user?.id]);
 
   return (
     <div className="workspace-grid">
       <header className="workspace-intro">
         <div>
-          <p className="section-label"><span /> Ensino</p>
-          <h1 className="text-display-lg mt-2">Área do professor</h1>
+          <p className="section-label">Ensino</p>
+          <h1 className="display-2 mt-2">Área do professor</h1>
           <p className="mt-3 max-w-[55ch] text-[var(--muted)]">Organize suas turmas, prepare materiais e acompanhe as entregas dos alunos.</p>
         </div>
         <Link href="/app/professor/avaliacoes" className={buttonVariants()}>Abrir avaliações <ArrowUpRight size={17} aria-hidden="true" /></Link>
@@ -36,7 +45,9 @@ export function TeacherDashboard() {
         ))}
       </section>
 
-      <section className="grid min-w-0 gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,.85fr)]" aria-label="Acompanhamento pedagógico">
+      {live && <LiveTeacher overview={overview} />}
+
+      {!live && <section className="grid min-w-0 gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,.85fr)]" aria-label="Acompanhamento pedagógico">
         <div className="brand-card p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-card-title">Progresso das trilhas</h2>
@@ -60,6 +71,50 @@ export function TeacherDashboard() {
             <Link href="/app/professor/comunidade" className="inline-action mt-2 text-sm"><BookOpen size={16} aria-hidden="true" /> Abrir comunidade</Link>
           </div>
         </div>
+      </section>}
+    </div>
+  );
+}
+
+function LiveTeacher({ overview }: { overview: TeacherOverview | null }) {
+  if (!overview) return <div className="h-48 animate-pulse rounded-[var(--radius-card)] bg-[var(--surface-alt)]" aria-busy="true" aria-label="Carregando turmas" />;
+  if (overview.state === "error") return <p role="alert" className="brand-card p-5 font-bold">{overview.message}</p>;
+  if (overview.state === "not_configured") {
+    return (
+      <section className="brand-card p-6">
+        <h2 className="text-xl font-bold">As turmas ainda não foram criadas na plataforma.</h2>
+        <p className="mt-2 max-w-[60ch] text-[var(--muted)]">Quando a coordenação montar as turmas e vincular você, os alunos e as entregas para revisar aparecem aqui.</p>
+      </section>
+    );
+  }
+  return (
+    <div className="grid min-w-0 gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+      <section className="brand-card p-6" aria-labelledby="minhas-turmas">
+        <h2 id="minhas-turmas" className="text-xl font-bold">Suas turmas</h2>
+        {overview.cohorts.length ? (
+          <ul className="mt-3 divide-y divide-[var(--border-soft)]">
+            {overview.cohorts.map((cohort) => (
+              <li key={cohort.id} className="flex flex-wrap items-baseline justify-between gap-2 py-3">
+                <span className="font-bold">{cohort.name}</span>
+                <span className="text-sm text-[var(--muted)]">{cohort.students} aluno{cohort.students === 1 ? "" : "s"}{cohort.toReview ? `, ${cohort.toReview} para revisar` : ""}</span>
+              </li>
+            ))}
+          </ul>
+        ) : <p className="mt-3 text-[var(--muted)]">Você ainda não está vinculado a uma turma. Fale com a coordenação.</p>}
+      </section>
+      <section className="brand-card p-6" aria-labelledby="para-revisar">
+        <h2 id="para-revisar" className="text-xl font-bold">Entregas para revisar</h2>
+        {overview.queue.length ? (
+          <ul className="mt-3 divide-y divide-[var(--border-soft)]">
+            {overview.queue.slice(0, 6).map((item) => (
+              <li key={item.id} className="py-3">
+                <p className="font-bold">{item.assignment}</p>
+                <p className="text-sm text-[var(--muted)]">{item.student}, {item.cohort}, enviada em {new Date(item.submittedAt).toLocaleDateString("pt-BR")}</p>
+              </li>
+            ))}
+          </ul>
+        ) : <p className="mt-3 text-[var(--muted)]">Nenhuma entrega esperando devolutiva.</p>}
+        <Link href="/app/professor/avaliacoes" className="text-link mt-3 inline-block text-sm">Abrir avaliações</Link>
       </section>
     </div>
   );

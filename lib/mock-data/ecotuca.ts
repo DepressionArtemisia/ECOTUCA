@@ -77,7 +77,7 @@ export const guides: Guide[] = [
     email: "guia@ecotuca.local",
     bio: "Jovem guia em formação, morador do Complexo do Alemão, com foco em biodiversidade, memória local e educação ambiental.",
     specialties: ["Serra da Misericórdia", "Biodiversidade", "Memória do território"],
-    languages: ["Portugues", "Espanhol basico"],
+    languages: ["Português", "Espanhol básico"],
     rating: 4.9,
     avatar: "/brand/symbol-perifa.png",
     certificates: ["Guia Local ECOTUCA", "Agenda 2030 aplicada", "Primeiros cuidados em trilha"]
@@ -86,9 +86,9 @@ export const guides: Guide[] = [
     id: "mariana-costa",
     name: "Mariana Costa",
     email: "professora@ecotuca.local",
-    bio: "Educadora ambiental e facilitadora das trilhas de Agenda 2030 e empreendedorismo comunitario.",
+    bio: "Educadora ambiental e facilitadora das trilhas de Agenda 2030 e empreendedorismo comunitário.",
     specialties: ["Agenda 2030", "Educação ambiental", "Formação de jovens"],
-    languages: ["Portugues"],
+    languages: ["Português"],
     rating: 4.8,
     avatar: "/brand/symbol-ecotuca.png",
     certificates: ["Educação socioambiental", "Metodologias participativas"]
@@ -103,7 +103,7 @@ export const tourRoutes: TourRoute[] = [
     subtitle: "Biodiversidade, educação ambiental e leitura do território.",
     shortDescription: "Roteiro demonstrativo sobre biodiversidade, mirantes, memória local e cuidado ambiental.",
     description:
-      "Uma vivência territorial que conecta biodiversidade, história local, mirantes e educação ambiental sem prometer operação final antes da validação comunitaria.",
+      "Uma vivência territorial que conecta biodiversidade, história local, mirantes e educação ambiental sem prometer operação final antes da validação comunitária.",
     longDescription:
       "A Serra da Misericórdia aparece na narrativa ECOTUCA como patrimonio vivo da Zona Norte: natureza urbana, memória de luta ambiental, possibilidades de caminhada educativa e protagonismo de jovens guias. O roteiro e uma proposta de demonstração para mostrar como o app pode organizar formação, hospitalidade, preparo do visitante e prestação de contas antes de publicar uma rota definitiva.",
     location: "Complexo do Alemão, Rio de Janeiro",
@@ -123,9 +123,9 @@ export const tourRoutes: TourRoute[] = [
     mediaAssetIds: ["complexo-alemao-panorama", "visao-do-complexo", "panorama-zona-norte-penha"],
     guideId: "rafael-silva",
     featured: true,
-    tags: ["biodiversidade", "mirante", "territorio", "validação comunitaria"],
+    tags: ["biodiversidade", "mirante", "territorio", "validação comunitária"],
     validationStatus: "precisa-validacao",
-    validationNote: "Roteiro em validação comunitaria. Operação final depende de agenda, percurso e aprovação local.",
+    validationNote: "Roteiro em validação comunitária. Operação final depende de agenda, percurso e aprovação local.",
     whyItMatters:
       "Mostra que a formação de guias pode transformar a Serra da Misericórdia em sala de aula viva, valorizando Mata Atlantica remanescente, história local e renda responsável.",
     visitorExperience: ["Leitura ambiental do território", "Mirantes e fotografia com contexto", "Conversa sobre preservacao", "Roda de fechamento com aprendizados"],
@@ -133,7 +133,7 @@ export const tourRoutes: TourRoute[] = [
     recommendations: ["Levar água", "Usar tenis fechado", "Protetor solar", "Chegar 15 min antes", "Evitar lixo descartavel"],
     careNotes: ["Não publicar ponto sensível sem validação", "Confirmar clima e condições do percurso", "Respeitar moradores e espacos comunitarios"],
     accessibility: "Trechos de subida e solo irregular; pode exigir versão adaptada sob consulta.",
-    bestTime: "Manha, entre 8h e 11h",
+    bestTime: "Manhã, entre 8h e 11h",
     safetyNotes: "Orientações de segurança confirmadas pela equipe antes da visita."
   },
   {
@@ -143,7 +143,7 @@ export const tourRoutes: TourRoute[] = [
     subtitle: "Caminhada guiada sobre memória, cotidiano e transformacao social.",
     shortDescription: "Percurso demonstrativo para apresentar o território por narrativas locais, cultura e educação.",
     description:
-      "Caminhada urbana pensada para apresentar pertencimento, vida comunitaria, cultura periférica e práticas sustentaveis com cuidado etico.",
+      "Caminhada urbana pensada para apresentar pertencimento, vida comunitária, cultura periférica e práticas sustentaveis com cuidado etico.",
     longDescription:
       "Este roteiro demonstra como a Perifa Ecotour pode organizar visitas respeitosas em que moradores e guias formados contam a propria história. A experiência evita olhar exotizante e prioriza memória, hospitalidade, educação ambiental e combinados claros com a comunidade.",
     location: "Complexo do Alemão",
@@ -253,7 +253,7 @@ export const tourRoutes: TourRoute[] = [
     recommendations: ["Levar água", "Autorizacao para menores em grupos escolares", "Combinar objetivos da visita com antecedencia"],
     careNotes: ["Não usar rosto real de aluno sem termo de imagem", "Separar demo de operação real", "Validar presença de professor responsável"],
     accessibility: "Pode ser adaptado para versão mais curta.",
-    bestTime: "Manha",
+    bestTime: "Manhã",
     safetyNotes: "Agenda confirmada com parceiros locais e equipe pedagógica."
   },
   {
@@ -292,7 +292,7 @@ export const tourRoutes: TourRoute[] = [
     recommendations: ["Perguntas bem-vindas", "Evitar lixo descartavel", "Levar caderno ou celular para registro"],
     careNotes: ["Não coletar plantas ou animais", "Não divulgar trilha sem autorizacao", "Checar responsáveis por grupo escolar"],
     accessibility: "Trechos planejados para grupos mistos.",
-    bestTime: "Manha ou tarde",
+    bestTime: "Manhã ou tarde",
     safetyNotes: "Monitoria do projeto durante toda a vivência e preparo confirmado antes da visita."
   },
   {
@@ -463,7 +463,7 @@ export const adminMetrics: Metric[] = [
 export const notices = [
   "Nova turma de Guia Local começa em breve",
   "Material sobre Agenda 2030 disponível",
-  "Roteiro Serra da Misericórdia atualizado para validação comunitaria",
+  "Roteiro Serra da Misericórdia atualizado para validação comunitária",
   "Parabens! Você concluiu 60% da trilha Formação de Guia Local"
 ];
 
@@ -556,7 +556,7 @@ export const studentActivities: StudentActivity[] = [
     dueDate: "28/06",
     status: "revision",
     evidenceType: "Texto curto",
-    teacherFeedback: "Revisar a conexão entre indicador e acao local.",
+    teacherFeedback: "Revisar a conexão entre indicador e ação local.",
     progressPercent: 55,
     tone: "coral"
   },
@@ -594,7 +594,7 @@ export const teacherEvaluations: TeacherEvaluation[] = [
     status: "revision",
     priority: "media",
     evidence: "Texto curto",
-    feedbackHint: "Pedir exemplo de indicador mensuravel e acao local correspondente."
+    feedbackHint: "Pedir exemplo de indicador mensurável e ação local correspondente."
   },
   {
     id: "avaliacao-03",

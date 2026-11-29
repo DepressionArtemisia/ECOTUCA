@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { PublicShell } from "@/components/layout/public-shell";
 import { RichPageHeader } from "@/components/layout/rich-page-header";
 import { FaqAccordion } from "@/components/content/faq-accordion";
 
-export const metadata: Metadata = { title: "Perguntas frequentes | ECOTUCA" };
+export const metadata = pageMetadata("/faq", "Perguntas frequentes sobre a formação | ECOTUCA", "Tire dúvidas sobre inscrição, acesso, aulas e certificado na escola de ecoturismo do Complexo do Alemão.");
 
 const items = [
   { question: "Quem pode se inscrever para estudar?", answer: "A formação é voltada a jovens interessados em ecoturismo, educação ambiental e cultura do Complexo do Alemão. A coordenação avalia as inscrições e orienta sobre os critérios de cada turma." },

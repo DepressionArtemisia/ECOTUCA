@@ -17,7 +17,7 @@ export const studentSections = [
         name: "vinculoAlemao",
         label: "Mora, estuda, trabalha ou atua no Complexo do Alemão?",
         kind: "radio" as const,
-        options: ["Moro", "Estudo", "Trabalho", "Atuo em projeto/coletivo", "Tenho outro vinculo", "Nao tenho vinculo direto"],
+        options: ["Moro", "Estudo", "Trabalho", "Atuo em projeto/coletivo", "Tenho outro vínculo", "Não tenho vínculo direto"],
         required: true,
         fullWidth: true
       }
@@ -38,14 +38,14 @@ export const studentSections = [
         name: "querSerGuia",
         label: "Tem interesse em ser guia local?",
         kind: "radio" as const,
-        options: ["Sim", "Talvez", "Ainda nao sei", "Nao"],
+        options: ["Sim", "Talvez", "Ainda não sei", "Não"],
         required: true
       },
       {
         name: "temasInteresse",
         label: "Quais temas interessam?",
         kind: "checkboxGroup" as const,
-        options: ["Educacao ambiental", "Turismo comunitario", "Serra da Misericordia", "Agenda 2030", "Empreendedorismo", "Comunicacao", "Cultura local", "Hospitalidade"],
+        options: ["Educação ambiental", "Turismo comunitário", "Serra da Misericórdia", "Agenda 2030", "Empreendedorismo", "Comunicação", "Cultura local", "Hospitalidade"],
         required: true
       },
       {
@@ -65,35 +65,35 @@ export const studentSections = [
         label: "Escolaridade",
         kind: "select" as const,
         required: true,
-        options: ["Ensino fundamental", "Ensino medio", "EJA", "Ensino tecnico", "Ensino superior", "Outro"]
+        options: ["Ensino fundamental", "Ensino médio", "EJA", "Ensino técnico", "Ensino superior", "Outro"]
       },
       {
         name: "estudaAtualmente",
         label: "Esta estudando atualmente?",
         kind: "radio" as const,
         required: true,
-        options: ["Sim", "Nao", "Pretendo voltar"]
+        options: ["Sim", "Não", "Pretendo voltar"]
       },
       {
         name: "disponibilidade",
         label: "Disponibilidade",
         kind: "checkboxGroup" as const,
         required: true,
-        options: ["Manha", "Tarde", "Noite", "Fins de semana"]
+        options: ["Manhã", "Tarde", "Noite", "Fins de semana"]
       },
       {
         name: "temCelularInternet",
         label: "Tem celular com internet?",
         kind: "radio" as const,
         required: true,
-        options: ["Sim", "As vezes", "Nao"]
+        options: ["Sim", "As vezes", "Não"]
       },
       {
         name: "temComputador",
         label: "Tem computador?",
         kind: "radio" as const,
         required: true,
-        options: ["Sim", "Compartilhado", "Nao"]
+        options: ["Sim", "Compartilhado", "Não"]
       },
       {
         name: "experienciasPrevias",
@@ -117,7 +117,7 @@ export const studentSections = [
         name: "menorIdade",
         label: "E menor de idade?",
         kind: "radio" as const,
-        options: ["Sim", "Nao"],
+        options: ["Sim", "Não"],
         required: true
       },
       {

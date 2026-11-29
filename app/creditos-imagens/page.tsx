@@ -1,13 +1,10 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { CreditList } from "@/components/content/credit-list";
 import { PublicShell } from "@/components/layout/public-shell";
 import { RichPageHeader } from "@/components/layout/rich-page-header";
 import { mediaAssets } from "@/lib/mock-data/media-assets";
 
-export const metadata: Metadata = {
-  title: "Créditos de imagens | ECOTUCA",
-  description: "Créditos, licenças e status das imagens utilizadas no MVP ECOTUCA / Perifa Ecotour."
-};
+export const metadata = pageMetadata("/creditos-imagens", "Créditos das imagens | ECOTUCA", "Consulte a autoria, as fontes e as licenças das fotografias utilizadas pela ECOTUCA.");
 
 export default function CreditosImagensPage() {
   return (

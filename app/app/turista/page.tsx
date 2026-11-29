@@ -54,7 +54,7 @@ export default function TouristPage() {
         </div>
         <div className="mt-6 grid gap-4 lg:grid-cols-3">
           {[
-            ["Antes da visita", "Leia orientações, combine horário e entenda a proposta comunitaria."],
+            ["Antes da visita", "Leia orientações, combine horário e entenda a proposta comunitária."],
             ["Durante o roteiro", "Siga o guia, respeite moradores, imagens e áreas sensíveis."],
             ["Depois", "Registre retorno, avalie a experiência e apoie a continuidade do projeto."]
           ].map(([item, text]) => (

@@ -30,7 +30,7 @@ export function getAppAccessRequirement(pathname: string): AccessRequirement | n
 
   if (path === "/app/aguardando-aprovacao") {
     return {
-      label: "Status de aprovacao",
+      label: "Status de aprovação",
       roles: allAppRoles,
       statuses: ["pending", "approved", "rejected", "suspended", "inactive"]
     };

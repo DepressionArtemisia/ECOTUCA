@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Leaf, MapPinned, Users } from "lucide-react";
 import { PublicShell } from "@/components/layout/public-shell";
@@ -6,10 +6,7 @@ import { RichPageHeader } from "@/components/layout/rich-page-header";
 import { buttonVariants } from "@/components/ui/button";
 import { getMediaAsset } from "@/lib/mock-data/media-assets";
 
-export const metadata: Metadata = {
-  title: "O projeto | ECOTUCA e Perifa Ecotour",
-  description: "Conheça a Escola de Ecoturismo do Complexo do Alemão e a iniciativa de turismo comunitário que deu origem à ECOTUCA."
-};
+export const metadata = pageMetadata("/sobre", "Sobre a ECOTUCA | Escola de Ecoturismo", "Conheça a escola de ecoturismo do Complexo do Alemão e a iniciativa Perifa Ecotour.");
 
 const territory = getMediaAsset("visao-do-complexo");
 

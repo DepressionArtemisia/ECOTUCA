@@ -6,13 +6,14 @@ import { LoginForm } from "@/features/auth/login-form";
 
 export const metadata: Metadata = {
   title: "Entrar | ECOTUCA",
-  description: "Acesse sua conta na plataforma de ensino ECOTUCA."
+  description: "Acesse sua conta na plataforma de ensino ECOTUCA.",
+  robots: { index: false, follow: false }
 };
 
 export default function LoginPage() {
   return (
     <PublicShell>
-      <div className="site-container grid items-start gap-6 py-10 lg:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] lg:py-16">
+      <div className="site-container grid grid-cols-1 items-start gap-6 py-10 lg:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] lg:py-16">
         <LoginForm />
         <aside className="brand-card p-6 sm:p-9">
           <h2 className="text-section-title">Primeira vez por aqui?</h2>

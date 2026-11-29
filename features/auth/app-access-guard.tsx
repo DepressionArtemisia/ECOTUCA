@@ -80,7 +80,7 @@ function AccessStatePanel({
       </p>
       <div className="mt-5 rounded-lg bg-brand-mint/20 p-4 text-sm font-black text-brand-brown dark:bg-white/10 dark:text-brand-cream">
         <ShieldCheck className="mb-2" size={20} />
-        A plataforma abre áreas internas somente para contas aprovadas e com perfil compativel.
+        A plataforma abre áreas internas somente para contas aprovadas e com perfil compatível.
       </div>
       {children}
     </section>
@@ -104,7 +104,7 @@ function accessDeniedCopy(decision: AccessDecision) {
   if (decision.reason === "role_denied") {
     return {
       title: "Perfil sem permissão",
-      text: `Esta area pertence a ${decision.requirement?.label ?? "outro perfil"} e exige uma conta autorizada para seguir.`,
+      text: `Esta área pertence a ${decision.requirement?.label ?? "outro perfil"} e exige uma conta autorizada para seguir.`,
       action: "Entrar com outra conta",
       href: "/entrar"
     };

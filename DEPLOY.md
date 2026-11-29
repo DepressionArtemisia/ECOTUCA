@@ -2,7 +2,7 @@
 
 ## Entrega de versões
 
-O repositório é `DepressionArtemisia/ECOTUCA`. A VPS usa o endereço temporário `https://srv2201668.hstgr.cloud` até o domínio definitivo. A revisão pública pode ser conferida em `/api/health`.
+O repositório é `DepressionArtemisia/ECOTUCA`. O domínio oficial é `https://ecotuca.com.br`. O endereço de homologação é `https://srv2201668.hstgr.cloud`. Confira a revisão atual em `/api/health`.
 
 1. Atualize `main` local com `git fetch origin`. Preserve alterações em andamento e crie uma branch a partir de `origin/main`.
 2. Faça commits por assunto, rode `npm ci`, `npm run lint` e `npm run build`, e abra um pull request.
@@ -31,3 +31,11 @@ Com o domínio comprado, aponte o registro A para `187.77.40.205`. Atualize a co
 Crie as contas operacionais no Supabase via acesso administrativo por túnel SSH. Vincule cada UUID de Auth ao seu perfil em `public.profiles` com o papel e status aprovados. Não integre contas de demonstração à base da VPS.
 
 Referências oficiais do [Supabase autogerenciado](https://supabase.com/docs/guides/self-hosting/docker), do [HTTPS automático do Caddy](https://caddyserver.com/docs/automatic-https) e dos [ambientes do GitHub Actions](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments).
+
+## Configurar ecotuca.com.br
+
+1. Na zona DNS da Hostinger, aponte o registro A de `@` para `187.77.40.205`. Mantenha `www` como CNAME de `ecotuca.com.br`. Preserve os registros de e-mail e os demais serviços. Confira a resolução dos dois nomes antes de trocar o Caddy.
+2. Na VPS, copie a versão de `deploy/switch-domain.sh` revisada para a operação e rode `bash switch-domain.sh ecotuca.com.br` como root. O script valida DNS e HTTPS, guarda backups, atualiza Caddy e Supabase e registra o novo host depois das verificações. A API do Supabase no endereço de homologação continua disponível durante a transição.
+3. Publique um novo commit na `main` para reconstruir o app com o domínio. O build usa `host.env` para as URLs públicas do site e do backend. Se o mesmo SHA já estiver ativo, o deploy comum pula o rebuild. Nesse caso, publique um novo commit via PR ou faça o rebuild operacional previsto em `deploy/release.sh`.
+4. Valide `https://ecotuca.com.br/api/health`, home, login, Auth, `robots.txt`, `sitemap.xml`, URLs canônicas e redirecionamento do `www`. O domínio oficial permite indexação pública. Rotas internas, de entrada, formulários e propostas individuais em validação têm metadados próprios de exclusão.
+5. Para acompanhar a indexação, verifique a propriedade com a conta responsável e envie `https://ecotuca.com.br/sitemap.xml` no Google Search Console.

@@ -119,7 +119,7 @@ export function WorkspaceShell({ children, title, roleContext }: {
             <BrandLogo className="shrink-0 lg:hidden" />
             <div className="hidden min-w-0 lg:block">
               <p className="workspace-label">{role.name}</p>
-              {title ? <p className="truncate text-sm font-bold">{title}</p> : null}
+              {title && title !== role.name ? <p className="truncate text-sm font-bold">{title}</p> : null}
             </div>
             <div className="flex shrink-0 items-center gap-2">
               {showDemo ? <div className="hidden sm:block"><DemoSessionPill /></div> : null}

@@ -27,17 +27,17 @@ export const touristSections = [
         name: "roteiroInteresse",
         label: "Roteiro de interesse",
         kind: "select" as const,
-        options: ["Serra da Misericordia", "Vivencia Perifa Ecotour", "Roteiro educativo", "Roteiro personalizado", "Ainda nao sei"],
+        options: ["Serra da Misericórdia", "Vivência Perifa Ecotour", "Roteiro educativo", "Roteiro personalizado", "Ainda não sei"],
         required: true
       },
       { name: "dataDesejada", label: "Data desejada", kind: "date" as const, required: true },
       { name: "quantidadePessoas", label: "Quantidade de pessoas", placeholder: "Ex.: 8", required: true },
-      { name: "faixaEtaria", label: "Faixa etaria do grupo", placeholder: "Ex.: adultos, jovens, turma de ensino medio" },
+      { name: "faixaEtaria", label: "Faixa etaria do grupo", placeholder: "Ex.: adultos, jovens, turma de ensino médio" },
       {
         name: "temasInteresse",
         label: "Temas que mais interessam",
         kind: "checkboxGroup" as const,
-        options: ["Turismo comunitario", "Educacao ambiental", "Biodiversidade", "Cultura local", "Agenda 2030", "Fotografia", "Historia e memoria", "Empreendedorismo social"],
+        options: ["Turismo comunitário", "Educação ambiental", "Biodiversidade", "Cultura local", "Agenda 2030", "Fotografia", "História e memória", "Empreendedorismo social"],
         required: true
       },
       { name: "objetivoVisita", label: "Objetivo da visita", kind: "textarea" as const, placeholder: "Conte o que espera viver, aprender ou apresentar ao grupo.", required: true }
@@ -53,7 +53,7 @@ export const touristSections = [
         name: "experienciaFavela",
         label: "Já participou de roteiro em favela/periferia?",
         kind: "radio" as const,
-        options: ["Sim", "Nao", "Ainda nao, mas tenho interesse"],
+        options: ["Sim", "Não", "Ainda não, mas tenho interesse"],
         required: true
       },
       {

@@ -22,7 +22,7 @@ export function SignupReviewCard({
           <div key={key} className="rounded-lg border border-brand-brown/10 bg-white/70 p-3 dark:border-brand-yellow/15 dark:bg-white/5">
             <dt className="text-xs font-black uppercase text-[var(--muted)] dark:text-[var(--muted)]">{key}</dt>
             <dd className="mt-1 text-sm font-bold">
-              {Array.isArray(value) ? value.join(", ") : typeof value === "boolean" ? (value ? "Sim" : "Nao") : value}
+              {Array.isArray(value) ? value.join(", ") : typeof value === "boolean" ? (value ? "Sim" : "Não") : value}
             </dd>
           </div>
         ))}

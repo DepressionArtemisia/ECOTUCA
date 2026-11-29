@@ -12,13 +12,13 @@ O site público tem composição editorial, títulos de peso, fotografia documen
 - Amarelo `#FCC224` identifica a ação principal, seleção atual e pontos de atenção. Use texto marrom sobre amarelo. Mantenha uma ação principal por grupo.
 - Azul `#335595` identifica links e informação. O tema escuro usa azul claro para legibilidade.
 - Menta `#2ACCB5` sinaliza progresso e confirmação. Coral `#E9635D` sinaliza correção, recusa ou alerta. Laranja `#FE9440` é um acento editorial e territorial. Para estados escritos, use o componente Badge com os pares de cor definidos.
-- Tema claro com fundo `#FAF7F0`, superfície `#FFFDF8`, superfície secundária `#F2EBE0` e texto auxiliar `#69554F`.
-- Tema escuro com fundo `#211714`, superfície `#2D201B`, superfície secundária `#392924` e texto auxiliar `#D3BFB4`.
+- Tema claro com fundo e superfície `#FFFFFF`, superfície secundária `#F7F3F1` e texto auxiliar `#5A403B`.
+- Tema escuro com fundo `#1F1210`, superfície `#2A1A16`, superfície secundária `#36231E` e texto auxiliar `#D3BFB4`.
 - Tokens semânticos e valores de contraste em `app/globals.css`. Use `--foreground`, `--muted`, `--card`, `--surface-alt`, `--control-border`, `--link-text` e `--accent-text` ao estender a interface.
 
 ## Tipografia e densidade
 
-- Título editorial em Archivo Black, com escala fluida e caixa normal. A home usa 46–116 px com espaçamento de letras próprio. Cabeçalhos internos usam peso de exibição somente em títulos principais.
+- Títulos editoriais em Lilita One, com escala fluida e caixa normal. Cabeçalhos internos usam a fonte de exibição em títulos principais.
 - DM Sans Variable em texto, controles e dados. Corpo de 16–20 px, texto auxiliar de 14 px e rótulos curtos de 12–14 px. Campos mantêm 16 px no celular para evitar zoom ao digitar no iOS.
 - Troika e Lufga são as direções do manual. O checkout usa alternativas locais distribuídas sob SIL OFL enquanto os arquivos licenciados para web estiverem pendentes.
 - Parágrafos ficam em torno de 45–70 caracteres por linha. Use números tabulares nas tabelas e indicadores.

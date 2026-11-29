@@ -15,7 +15,7 @@ export const guideSections = [
         name: "vinculoTerritorial",
         label: "Qual e o seu vínculo com o território?",
         kind: "radio" as const,
-        options: ["Moro", "Trabalho", "Atuo em projeto/coletivo", "Sou guia formado", "Tenho outro vinculo"],
+        options: ["Moro", "Trabalho", "Atuo em projeto/coletivo", "Sou guia formado", "Tenho outro vínculo"],
         required: true
       },
       { name: "miniBio", label: "Mini bio territorial", kind: "textarea" as const, placeholder: "Conte sua trajetoria, relação com o território e experiência com visitantes.", required: true }
@@ -29,14 +29,14 @@ export const guideSections = [
         name: "especialidades",
         label: "Especialidades",
         kind: "checkboxGroup" as const,
-        options: ["Serra da Misericordia", "Memoria local", "Biodiversidade", "Cultura periferica", "Fotografia", "Gastronomia", "Educacao ambiental", "Agenda 2030"],
+        options: ["Serra da Misericórdia", "Memoria local", "Biodiversidade", "Cultura periferica", "Fotografia", "Gastronomia", "Educação ambiental", "Agenda 2030"],
         required: true
       },
       {
         name: "tiposRoteiro",
         label: "Tipos de roteiro que pode conduzir",
         kind: "checkboxGroup" as const,
-        options: ["Trilha ambiental", "Vivencia cultural", "Roteiro educativo", "Visita tecnica", "Roda de conversa", "Experiencia para escola", "Experiencia para parceiro"],
+        options: ["Trilha ambiental", "Vivência cultural", "Roteiro educativo", "Visita tecnica", "Roda de conversa", "Experiência para escola", "Experiência para parceiro"],
         required: true
       },
       { name: "roteiroPrincipal", label: "Roteiro principal que gostaria de cadastrar", kind: "textarea" as const, placeholder: "Nome, duração, narrativa e pontos importantes.", required: true },
@@ -48,23 +48,23 @@ export const guideSections = [
     title: "Operação e disponibilidade",
     description: "Apoia agenda, idiomas, preço de referência e preparo operacional antes de publicar qualquer experiência.",
     fields: [
-      { name: "disponibilidade", label: "Disponibilidade", kind: "checkboxGroup" as const, required: true, options: ["Manha", "Tarde", "Noite", "Fins de semana", "Datas sob combinacao"] },
-      { name: "idiomas", label: "Idiomas", kind: "checkboxGroup" as const, options: ["Portugues", "Ingles", "Espanhol", "Frances", "Outro"], required: true },
+      { name: "disponibilidade", label: "Disponibilidade", kind: "checkboxGroup" as const, required: true, options: ["Manhã", "Tarde", "Noite", "Fins de semana", "Datas sob combinacao"] },
+      { name: "idiomas", label: "Idiomas", kind: "checkboxGroup" as const, options: ["Português", "Inglês", "Espanhol", "Frances", "Outro"], required: true },
       { name: "tamanhoGrupo", label: "Tamanho de grupo recomendado", placeholder: "Ex.: até 12 pessoas", required: true },
       { name: "duracaoMedia", label: "Duração media", placeholder: "Ex.: 2h30", required: true },
       { name: "valorReferencia", label: "Valor de referência ou faixa", placeholder: "Ex.: a definir com a coordenação" },
-      { name: "certificados", label: "Cursos, certificados ou autorizacoes relevantes", kind: "textarea" as const, placeholder: "Ex.: guia, primeiros socorros, educação ambiental, turismo comunitario." },
+      { name: "certificados", label: "Cursos, certificados ou autorizacoes relevantes", kind: "textarea" as const, placeholder: "Ex.: guia, primeiros socorros, educação ambiental, turismo comunitário." },
       { name: "necessidadesOperacao", label: "O que precisa para operar bem?", kind: "textarea" as const, placeholder: "Ex.: apoio de comunicação, equipamento, transporte, seguro, roteiro impresso." }
     ]
   },
   {
-    title: "Autorizacoes e cuidado comunitario",
+    title: "Autorizações e cuidado comunitário",
     description: "Confirma entendimento sobre imagem, moradores, segurança e validação pela coordenação.",
     fields: [
       { name: "aceiteContato", label: "Aceito receber contato da coordenação para validar perfil, roteiro e agenda.", kind: "consent" as const, required: true },
       { name: "aceiteDados", label: "Autorizo o uso dos dados para análise de cadastro, perfil de guia e organização operacional.", kind: "consent" as const, required: true },
       { name: "cienciaValidacao", label: "Estou ciente de que nenhum roteiro será publicado sem validação da coordenação.", kind: "consent" as const, required: true },
-      { name: "cuidadoImagem", label: "Comprometo-me a respeitar combinados de imagem, privacidade de moradores e segurança comunitaria.", kind: "consent" as const, required: true },
+      { name: "cuidadoImagem", label: "Comprometo-me a respeitar combinados de imagem, privacidade de moradores e segurança comunitária.", kind: "consent" as const, required: true },
       { name: "observacoes", label: "Observacoes finais", kind: "textarea" as const, placeholder: "Inclua informações que ajudem a coordenação a analisar o perfil." }
     ]
   }
