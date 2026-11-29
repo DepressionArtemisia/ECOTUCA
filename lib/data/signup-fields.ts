@@ -21,6 +21,25 @@ export type SignupData = Record<string, SignupValue>;
 export type SignupRole = "student" | "teacher" | "guide" | "tourist";
 
 const email = z.string().email().max(254);
+const saoPauloDate = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit" });
+
+export function signupAge(birthDate: SignupValue | undefined) {
+  if (typeof birthDate !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(birthDate)) return null;
+  const dateParts = Object.fromEntries(saoPauloDate.formatToParts().map(({ type, value }) => [type, Number(value)]));
+  const [birthYear, birthMonth, birthDay] = birthDate.split("-").map(Number);
+  const { year, month, day } = dateParts;
+  return year - birthYear - (month < birthMonth || (month === birthMonth && day < birthDay) ? 1 : 0);
+}
+
+export function studentEligibilityIssue(data: SignupData) {
+  const age = signupAge(data.dataNascimento);
+  if (age === null) return null;
+  if (age < 16) return "A turma aceita estudantes a partir de 16 anos.";
+  if (data.menorIdade && data.menorIdade !== (age < 18 ? "Sim" : "Não")) {
+    return "A resposta sobre ser menor de idade deve corresponder à data de nascimento.";
+  }
+  return null;
+}
 
 export function isVisible(field: SignupField, data: SignupData) {
   return !field.showWhen || data[field.showWhen.field] === field.showWhen.value;

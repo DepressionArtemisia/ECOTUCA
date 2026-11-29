@@ -41,15 +41,18 @@ export function ApprovalQueue() {
   async function review(row: ApprovalQueueItem, decision: ReviewDecision) {
     if (saving !== null) return;
     if (decision === "rejected" && !window.confirm(`Recusar a solicitação de ${row.name}?`)) return;
+    const needsGuardian = decision === "approved" && row.guardianConfirmationRequired === true;
+    const guardianConfirmed = needsGuardian && window.confirm("Confirme somente se a coordenação já falou com o responsável e registrou a autorização para a participação do estudante.");
+    if (needsGuardian && !guardianConfirmed) return;
     setSaving(row.id);
     try {
-      const recorded = preview || await setApprovalStatus(row, decision);
+      const recorded = preview || await setApprovalStatus(row, decision, guardianConfirmed);
       setRows((current) => current.filter((item) => item.id !== row.id || item.kind !== row.kind));
       setMessage(!recorded ? "Esta solicitação já foi revisada. A fila foi atualizada."
         : preview ? "Decisão simulada nesta demonstração."
           : decision === "rejected" ? "Solicitação recusada."
             : row.kind === "profile" ? "Acesso liberado para este perfil."
-              : "Inscrição aprovada. A coordenação ainda precisa criar e comunicar o acesso.");
+              : "Inscrição aprovada. As inscrições recebidas por este fluxo entram na fila de envio do convite.");
       if (!preview) setAttempt((value) => value + 1);
     } catch {
       setMessage("A decisão não foi registrada. Tente novamente.");
@@ -63,7 +66,7 @@ export function ApprovalQueue() {
       <header className="brand-card p-5 sm:p-8">
         <p className="section-label"><span /> Coordenação</p>
         <h1 className="text-display-lg mt-3">Aprovações</h1>
-        <p className="mt-3 max-w-[62ch] text-[var(--muted)]">Revise as inscrições e os perfis pendentes. Ao aprovar uma inscrição, combine com a pessoa como ela receberá o acesso.</p>
+        <p className="mt-3 max-w-[62ch] text-[var(--muted)]">Revise as inscrições e os perfis pendentes. Para estudantes de 16 ou 17 anos, confirme a participação com o responsável antes de aprovar.</p>
         {!authLoading && preview && <Badge className="mt-3" tone="yellow">Fila de demonstração</Badge>}
         {!preview && <EcoButton className="mt-4" variant="outline" disabled={loading || saving !== null} onClick={() => setAttempt((value) => value + 1)}>Atualizar fila</EcoButton>}
       </header>
@@ -80,12 +83,14 @@ export function ApprovalQueue() {
           <div className="min-w-0 [overflow-wrap:anywhere]">
             <h2 className="text-xl font-bold">{row.name}</h2>
             <p className="text-sm text-[var(--muted)]">{row.email}</p>
+            {row.kind === "signup_application" && <p className="text-xs text-[var(--muted)]">Protocolo {row.id}</p>}
             {row.phone && <p className="text-sm text-[var(--muted)]">{row.phone}</p>}
             {row.submittedAt && <p className="mt-1 text-sm text-[var(--muted)]">Recebida em {submittedAt.format(new Date(row.submittedAt))}</p>}
             {row.highlight && <p className="mt-2 max-w-[60ch] text-sm">{row.highlight}</p>}
             <div className="mt-3 flex flex-wrap gap-2">
               <Badge>{roles[row.role]}</Badge>
               <Badge tone="yellow">{row.kind === "signup_application" ? "Nova inscrição" : "Perfil com conta criada"}</Badge>
+              {row.guardianConfirmationRequired && <Badge tone="coral">Confirmação do responsável</Badge>}
             </div>
             {!!row.answers?.length && (
               <details className="mt-4">

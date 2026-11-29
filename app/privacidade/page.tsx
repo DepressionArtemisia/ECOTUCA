@@ -6,7 +6,8 @@ import { RichPageHeader } from "@/components/layout/rich-page-header";
 export const metadata: Metadata = { title: "Privacidade | ECOTUCA" };
 const contents = [
   { title: "Inscrição e acompanhamento", body: "Quando as inscrições estão abertas, a coordenação usa as respostas do formulário para avaliar a candidatura e organizar a turma. O formulário pede identificação, contato, vínculo com o território e disponibilidade, de acordo com o perfil." },
-  { title: "Menores de idade e responsáveis", body: "O formulário de aluno pede dados de contato de um responsável quando a pessoa informa que é menor de idade. Ao preencher, forneça apenas o que for solicitado e evite incluir documentos ou informações sensíveis em campos livres." },
+  { title: "Menores de idade e responsáveis", body: "A turma aceita estudantes a partir de 16 anos. Para quem tem 16 ou 17 anos, o formulário pede dados de contato de um responsável e a coordenação confirma a participação com ele antes de liberar o acesso. Evite incluir documentos ou informações sensíveis em campos livres." },
+  { title: "E-mails e proteção do formulário", body: "Usamos o endereço informado para entregar o protocolo, comunicar a decisão e orientar o acesso. A equipe consulta as respostas no painel de acesso restrito. Um identificador derivado do endereço de rede ajuda a limitar envios repetidos e é removido após um dia." },
   { title: "Sessão, tema e rascunhos", body: "O navegador guarda dados da sessão para manter o acesso e lembra o tema escolhido. Se você salvar um rascunho, as respostas ficam no aparelho. Em dispositivos compartilhados, limpe o rascunho e saia da conta ao terminar." },
   { title: "Medição de visitas", body: "O Google Analytics é opcional e carrega nas páginas institucionais em que a medição está disponível, depois que você permite. É possível recusar ou mudar a escolha no rodapé." },
   { title: "Imagem e materiais", body: "A equipe trata autorizações de uso de imagem separadamente. Antes de enviar um material, confira se você tem permissão para compartilhar o conteúdo." },
@@ -27,7 +28,7 @@ export default function PrivacidadePage() {
         </div>
         <div className="flex flex-wrap gap-4">
           <a href="#preferencias-analytics" className="inline-action text-sm">Preferências de privacidade</a>
-          <Link href="/contato" className="inline-action text-sm">Consultar canal de atendimento</Link>
+          <Link href="/contato" className="inline-action text-sm">Falar com a coordenação sobre privacidade</Link>
         </div>
         <p className="text-sm text-[var(--muted)]">Aviso preliminar. A versão completa da política está em revisão.</p>
       </div>

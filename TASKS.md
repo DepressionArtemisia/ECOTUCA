@@ -14,7 +14,8 @@
 - [x] Validar recebimento de inscrições, decisões auditadas e atualização do estado do perfil.
 - [x] Validar envio e download privado de PDF entre professor e coordenação.
 - [x] Abrir trilhas e aulas reais a partir de UUIDs de matrícula.
-- [ ] Provisionar a caixa de atendimento, configurar SMTP e testar recuperação real.
+- [ ] Homologar recebimento, recuperação real e avisos no Gmail da coordenação.
+- [ ] Confirmar o nome do controlador dos dados e aprovar a política antes da abertura pública.
 - [ ] Abrir inscrições após validar o atendimento, a coleta de dados e a proteção contra envios automatizados.
 - [x] Exibir notificações e certificados reais e exportar os totais da coordenação.
 - [ ] Ativar a migração de turmas em operação de banco própria e conectar atividades e devolutivas.

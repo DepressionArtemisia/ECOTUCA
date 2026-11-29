@@ -43,7 +43,8 @@ export async function generateMetadata({ params }: { params: Promise<{ role: str
 export default async function RegisterRolePage({ params }: { params: Promise<{ role: string }> }) {
   const { role } = await params;
   if (!(Object.hasOwn(roles, role))) notFound();
-  if (signupAvailability() === "closed") {
+  const availability = signupAvailability();
+  if (availability === "closed" || (availability === "open" && (role === "guia" || role === "turista"))) {
     return (
       <PublicShell>
         <section className="site-container py-8 sm:py-12">

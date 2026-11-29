@@ -105,7 +105,7 @@ export const studentSections = [
         name: "acessibilidade",
         label: "Precisa de recurso de acessibilidade?",
         kind: "textarea" as const,
-        placeholder: "Ex.: Libras, letra ampliada, apoio de deslocamento, outro cuidado."
+        placeholder: "Informe apenas o recurso necessário. Evite incluir diagnósticos ou documentos."
       }
     ]
   },
@@ -115,7 +115,7 @@ export const studentSections = [
     fields: [
       {
         name: "menorIdade",
-        label: "E menor de idade?",
+        label: "Você tem 16 ou 17 anos?",
         kind: "radio" as const,
         options: ["Sim", "Não"],
         required: true

@@ -30,7 +30,7 @@ Com o domínio comprado, aponte o registro A para `187.77.40.205`. Atualize a co
 
 Crie as contas operacionais no Supabase via acesso administrativo por túnel SSH. Vincule cada UUID de Auth ao seu perfil em `public.profiles` com o papel e status aprovados. Não integre contas de demonstração à base da VPS.
 
-O endereço previsto para atendimento é `contato@ecotuca.com.br`. Após provisionar a caixa, confirme recebimento e envio. Configure os dados SMTP do Auth e o endereço público `ECOTUCA_CONTACT_EMAIL` no runtime. Só depois de validar recuperação pela caixa postal e troca de senha, configure `ECOTUCA_PASSWORD_EMAIL_ENABLED=true` e recrie o slot do aplicativo pelo fluxo de release. As variáveis ficam fora do repositório e seus valores não devem aparecer em logs. A aprovação de uma candidatura e o provisionamento de uma conta são etapas separadas.
+O contato institucional e remetente transacional é `contato@ecotuca.com.br`. A coordenação recebe alertas no endereço configurado como `ECOTUCA_ADMIN_MAIL_TO`. A publicação do frontend não aplica a migração nem atualiza o processamento de e-mails. Siga o [roteiro de e-mail e inscrições](docs/production-platform/SIGNUP_EMAIL_OPERATIONS.md).
 
 Referências oficiais do [Supabase autogerenciado](https://supabase.com/docs/guides/self-hosting/docker), do [HTTPS automático do Caddy](https://caddyserver.com/docs/automatic-https) e dos [ambientes do GitHub Actions](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments).
 

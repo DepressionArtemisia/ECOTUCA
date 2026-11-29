@@ -15,6 +15,7 @@ export type ApprovalQueueItem = {
   submittedAt?: string;
   answers?: { name: string; label: string; value: string }[];
   kind: "signup_application" | "profile";
+  guardianConfirmationRequired?: boolean;
 };
 
 export async function getApprovalQueue(preview: boolean): Promise<ApprovalQueueItem[]> {
@@ -30,11 +31,11 @@ export async function getApprovalQueue(preview: boolean): Promise<ApprovalQueueI
   ];
 }
 
-export async function setApprovalStatus(item: ApprovalQueueItem, decision: ReviewDecision) {
+export async function setApprovalStatus(item: ApprovalQueueItem, decision: ReviewDecision, guardianConfirmed: boolean) {
   const supabase = createSupabaseBrowserClient();
   if (!supabase) throw new Error("A conexão com a plataforma está indisponível.");
   const result = item.kind === "signup_application"
-    ? await supabase.rpc("review_signup_application", { application_id: item.id, decision })
+    ? await supabase.rpc("review_signup_application", { application_id: item.id, decision, guardian_confirmed: guardianConfirmed })
     : await supabase.rpc("review_pending_profile", { profile_id: item.id, decision });
   if (result.error) throw result.error;
   return result.data === true;

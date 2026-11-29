@@ -10,7 +10,7 @@ export default function NewPasswordPage() {
       <div className="site-container py-10 sm:py-16">
         <section className="brand-card mx-auto max-w-xl p-6 sm:p-9">
           <h1 className="text-section-title">Crie uma nova senha</h1>
-          <p className="mt-3 text-[var(--muted)]">Escolha uma senha com pelo menos oito caracteres.</p>
+          <p className="mt-3 text-[var(--muted)]">Use um link de convite ou de recuperação para criar uma senha com pelo menos 12 caracteres.</p>
           <PasswordForm reset />
         </section>
       </div>
