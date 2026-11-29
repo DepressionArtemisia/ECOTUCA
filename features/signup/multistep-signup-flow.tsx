@@ -302,7 +302,7 @@ export function MultistepSignupFlow({
           <FormStepper steps={steps} current={current} />
         </div>
 
-        <form className="mt-6 brand-card p-5 sm:p-6" noValidate onSubmit={(event) => { event.preventDefault(); if (submitting || submitted) return; if (reviewStep) void submitApplication(); else continueToNextStep(); }}>
+        <form method="post" className="mt-6 brand-card p-5 sm:p-6" noValidate onSubmit={(event) => { event.preventDefault(); if (!hydrated || submitting || submitted) return; if (reviewStep) void submitApplication(); else continueToNextStep(); }}>
           {!reviewStep ? (
             <>
               <div className="flex flex-wrap items-start justify-between gap-3">
@@ -368,7 +368,7 @@ export function MultistepSignupFlow({
               Voltar
             </EcoButton>
             {!reviewStep ? (
-              <EcoButton type="submit">
+              <EcoButton type="submit" disabled={!hydrated}>
                 Continuar
                 <ArrowRight size={17} />
               </EcoButton>

@@ -15,6 +15,7 @@
 - As páginas de trilha e aula consultam a matrícula e resolvem UUIDs reais no modo aplicado. O player continua atendendo vídeo do YouTube e a aula pode mostrar material textual.
 - Quando a configuração de recuperação por e-mail está inativa, o site informa a indisponibilidade. A interface de troca de senha usa o mínimo de 12 caracteres configurado no Auth.
 - Notificações e certificados da conta usam os registros do Supabase. O relatório da coordenação exporta os totais atuais em CSV. A série mensal continua indisponível e os exemplos ficam no modo de demonstração.
+- O teste em produção encontrou um envio nativo do login antes de o JavaScript estar pronto. Os formulários declaram POST, e login, recuperação e inscrição aguardam a hidratação para habilitar o envio. A reprodução usou somente uma conta sintética, removida depois do teste.
 
 ## Homologação
 

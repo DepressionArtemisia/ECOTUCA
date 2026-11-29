@@ -39,7 +39,7 @@ export function RouteInterestForm({ routeSlug }: { routeSlug: string }) {
       <h2 className="text-card-title">Simular interesse na visita</h2>
       <p className="mt-2 text-sm text-[var(--muted)]">Use dados fictícios para conhecer o fluxo de solicitação.</p>
       {!submitted && (
-        <form className="mt-4 space-y-3" onSubmit={submit}>
+        <form method="post" className="mt-4 space-y-3" onSubmit={submit}>
           <label className="block text-sm font-bold">Nome
             <input name="name" required maxLength={120} className="field-control mt-1 w-full" />
           </label>
