@@ -159,7 +159,8 @@ function Notices({ notices }: { notices: { id: string; title: string; message?: 
 
 function DashboardSkeleton() {
   return (
-    <div className="grid gap-5 lg:grid-cols-3" aria-busy="true" aria-label="Carregando seu painel">
+    <div className="grid gap-5 lg:grid-cols-3" role="status">
+      <span className="sr-only">Carregando seu painel…</span>
       <div className="h-64 animate-pulse rounded-[var(--radius-card)] bg-[var(--surface-alt)] lg:col-span-2" />
       <div className="h-64 animate-pulse rounded-[var(--radius-card)] bg-[var(--surface-alt)]" />
     </div>

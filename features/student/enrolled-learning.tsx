@@ -22,10 +22,10 @@ export function EnrolledLearning({ trackId, lessonId }: { trackId?: string; less
     let active = true;
     setTracks(null);
     setFailed(false);
-    loadEnrolledTracks(userId).then((items) => { if (active) setTracks(items); })
+    loadEnrolledTracks(userId, lessonId).then((items) => { if (active) setTracks(items); })
       .catch(() => { if (active) setFailed(true); });
     return () => { active = false; };
-  }, [userId, attempt]);
+  }, [userId, lessonId, attempt]);
 
   if (!userId) return <p className="brand-card p-5">Entre com uma conta de aluno para consultar as trilhas da sua matrícula.</p>;
   if (failed) return <section className="brand-card p-5"><p role="alert">Não foi possível carregar as trilhas.</p><EcoButton className="mt-3" variant="outline" onClick={() => setAttempt((value) => value + 1)}>Tentar novamente</EcoButton></section>;

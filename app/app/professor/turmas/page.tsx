@@ -5,6 +5,8 @@ import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { demoUsers, learningTracks, studentActivities } from "@/lib/mock-data/ecotuca";
+import { TeacherCohorts } from "@/features/coursework/teacher-cohorts";
+import { shouldEnforceAppAccess } from "@/lib/auth/runtime";
 
 const classes = [
   {
@@ -24,6 +26,8 @@ const classes = [
 ];
 
 export default function TeacherClassesPage() {
+  if (shouldEnforceAppAccess()) return <AppShell title="Turmas" roleContext="teacher"><TeacherCohorts /></AppShell>;
+
   const students = demoUsers.filter((user) => user.role === "student");
   const summaryItems = [
     { label: "Alunos acompanhados", value: "46", icon: UsersRound },

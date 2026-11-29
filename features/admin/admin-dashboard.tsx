@@ -126,7 +126,7 @@ export function AdminDashboard({ indicatorsOnly = false }: { indicatorsOnly?: bo
 }
 
 function LiveCounts({ overview }: { overview: AdminOverview | null }) {
-  if (!overview) return <div className="h-36 animate-pulse rounded-[var(--radius-card)] bg-[var(--surface-alt)]" aria-busy="true" aria-label="Carregando números" />;
+  if (!overview) return <div className="h-36 animate-pulse rounded-[var(--radius-card)] bg-[var(--surface-alt)]" role="status"><span className="sr-only">Carregando indicadores…</span></div>;
   if (overview.state === "error") return <p role="alert" className="brand-card p-5 font-bold">{overview.message}</p>;
   const bar: Record<string, string> = { yellow: "#FCC224", coral: "#E9635D", blue: "#335595", mint: "#2ACCB5", orange: "#FE9440" };
   return (

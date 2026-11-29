@@ -21,7 +21,13 @@ export function TeacherDashboard() {
   const { user } = useAuth();
   const live = user?.source === "supabase" && Boolean(user.id);
   const [overview, setOverview] = useState<TeacherOverview | null>(null);
-  useEffect(() => { if (live && user?.id) void loadTeacherOverview(user.id).then(setOverview); }, [live, user?.id]);
+  useEffect(() => {
+    if (!live) return;
+    let active = true;
+    setOverview(null);
+    void loadTeacherOverview().then((result) => { if (active) setOverview(result); });
+    return () => { active = false; };
+  }, [live, user?.id]);
 
   return (
     <div className="workspace-grid">
@@ -77,7 +83,7 @@ export function TeacherDashboard() {
 }
 
 function LiveTeacher({ overview }: { overview: TeacherOverview | null }) {
-  if (!overview) return <div className="h-48 animate-pulse rounded-[var(--radius-card)] bg-[var(--surface-alt)]" aria-busy="true" aria-label="Carregando turmas" />;
+  if (!overview) return <div className="h-48 animate-pulse rounded-[var(--radius-card)] bg-[var(--surface-alt)]" role="status"><span className="sr-only">Carregando turmas…</span></div>;
   if (overview.state === "error") return <p role="alert" className="brand-card p-5 font-bold">{overview.message}</p>;
   if (overview.state === "not_configured") {
     return (
@@ -96,7 +102,7 @@ function LiveTeacher({ overview }: { overview: TeacherOverview | null }) {
             {overview.cohorts.map((cohort) => (
               <li key={cohort.id} className="flex flex-wrap items-baseline justify-between gap-2 py-3">
                 <span className="font-bold">{cohort.name}</span>
-                <span className="text-sm text-[var(--muted)]">{cohort.students} aluno{cohort.students === 1 ? "" : "s"}{cohort.toReview ? `, ${cohort.toReview} para revisar` : ""}</span>
+                <span className="text-sm text-[var(--muted)]">{cohort.students} {cohort.students === 1 ? "aluno ativo" : "alunos ativos"}</span>
               </li>
             ))}
           </ul>
@@ -109,7 +115,7 @@ function LiveTeacher({ overview }: { overview: TeacherOverview | null }) {
             {overview.queue.slice(0, 6).map((item) => (
               <li key={item.id} className="py-3">
                 <p className="font-bold">{item.assignment}</p>
-                <p className="text-sm text-[var(--muted)]">{item.student}, {item.cohort}, enviada em {new Date(item.submittedAt).toLocaleDateString("pt-BR")}</p>
+                <p className="text-sm text-[var(--muted)]">{item.student}, {item.cohort}, enviada em {new Date(item.submitted_at).toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" })}</p>
               </li>
             ))}
           </ul>

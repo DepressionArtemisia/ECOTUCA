@@ -33,15 +33,16 @@ export function AppAccessGuard({ children }: { children: React.ReactNode }) {
   });
 
   if (decision.allowed) return <>{children}</>;
-  return <AccessDeniedPanel decision={decision} />;
+  return <AccessDeniedPanel decision={decision} pathname={pathname} />;
 }
 
-function AccessDeniedPanel({ decision }: { decision: AccessDecision }) {
+function AccessDeniedPanel({ decision, pathname }: { decision: AccessDecision; pathname: string }) {
   const copy = accessDeniedCopy(decision);
+  const href = copy.href === "/entrar" ? `/entrar?next=${encodeURIComponent(pathname)}` : copy.href;
   return (
     <AccessStatePanel badge="Acesso restrito" title={copy.title} text={copy.text}>
       <div className="mt-6 flex flex-wrap gap-2">
-        <Link href={copy.href} className={buttonVariants({ variant: "primary" })}>
+        <Link href={href} className={buttonVariants({ variant: "primary" })}>
           {copy.action}
           <ArrowRight size={17} />
         </Link>

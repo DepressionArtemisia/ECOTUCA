@@ -63,6 +63,7 @@ const roles = {
       { label: "Visão geral", href: "/app/admin", icon: Home },
       { label: "Aprovações", href: "/app/admin/aprovacoes", icon: ClipboardCheck },
       { label: "Usuários", href: "/app/admin/usuarios", icon: UsersRound },
+      { label: "Turmas", href: "/app/admin/turmas", icon: CalendarDays },
       { label: "Trilhas", href: "/app/admin/trilhas", icon: BookOpen },
       { label: "Conteúdos", href: "/app/admin/conteudos", icon: UploadCloud },
       { label: "Roteiros", href: "/app/admin/roteiros", icon: MapPinned },
