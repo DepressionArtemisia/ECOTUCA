@@ -1,5 +1,13 @@
 # Tasks
 
+## Prontidão do site oficial
+
+- [x] Exibir o estado real das inscrições e informar o significado do protocolo.
+- [x] Corrigir contraste e navegação por teclado nas preferências de privacidade.
+- [ ] Confirmar entidade responsável, canal de atendimento, bases e critérios de retenção, com atenção a crianças e adolescentes.
+- [ ] Aprovar as regras da turma. Se houver seleção por edital, divulgar vagas, critérios, prazos, divulgação do resultado e recurso.
+- [ ] Validar o e-mail institucional, as contas operacionais e a abertura das inscrições.
+
 ## Auditoria dos fluxos — 29/11/2026
 
 - [x] Informar inscrição fechada antes do preenchimento e mostrar recibo após gravação confirmada.

@@ -42,8 +42,8 @@ const menuGroups = [
 const footerSections = [
   { title: "Formação", links: [
     { label: "Como funciona", href: "/como-funciona" },
-    { label: "Inscrição de aluno", href: "/cadastro/aluno" },
-    { label: "Quero ensinar", href: "/cadastro/professor" },
+    { label: "Inscrições", href: "/cadastro" },
+    { label: "Quero ensinar", href: "/cadastro#professor" },
     { label: "Entrar", href: "/entrar" }
   ] },
   { title: "Projeto", links: [
@@ -76,7 +76,7 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
           <div className="flex min-w-0 items-center gap-2">
             <div className="hidden lg:block"><ThemeToggle /></div>
             <span className="hidden lg:block"><Link href="/entrar" className="site-nav-link">Entrar</Link></span>
-            <Link href="/cadastro/aluno" className="cta-primary cta-compact">Quero estudar</Link>
+            <Link href="/cadastro" className="cta-primary cta-compact">Quero estudar</Link>
             <NavigationMenu
               groups={menuGroups}
               label="Menu do site"
@@ -85,7 +85,7 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
                 <div className="grid gap-3">
                   <div className="grid grid-cols-2 gap-2">
                     <Link href="/entrar" className="cta-secondary cta-compact">Entrar</Link>
-                    <Link href="/cadastro/aluno" className="cta-primary cta-compact">Quero estudar</Link>
+                    <Link href="/cadastro" className="cta-primary cta-compact">Quero estudar</Link>
                   </div>
                   <div className="flex items-center justify-between gap-3 px-1">
                     <span className="text-sm font-bold">Tema</span>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { buttonVariants } from "@/components/ui/button";
 import { canonicalOrigin } from "@/lib/seo";
@@ -9,6 +9,7 @@ const containerId = "GTM-MHMWKVTK";
 const preferenceKey = "ecotuca:analytics";
 const measuredPages = new Set(["/", "/sobre", "/como-funciona", "/roteiros", "/faq", "/contato", "/privacidade", "/termos", "/creditos-imagens", "/sitemap"]);
 const advertisingDisabled = { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" } as const;
+const consentButton = buttonVariants({ variant: "outline" });
 
 type Preference = "allow" | "decline";
 type TagWindow = Window & { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void };
@@ -48,6 +49,9 @@ export function AnalyticsPreferences() {
   const [officialSite, setOfficialSite] = useState(false);
   const [preference, setPreference] = useState<Preference | null>(null);
   const [editing, setEditing] = useState(false);
+  const focusChoice = useRef(false);
+  const settingsButton = useRef<HTMLButtonElement>(null);
+  const declineButton = useRef<HTMLButtonElement>(null);
   const eligible = officialSite && measuredPages.has(pathname);
 
   useEffect(() => {
@@ -73,8 +77,16 @@ export function AnalyticsPreferences() {
     };
   }, [eligible, preference]);
 
+  useEffect(() => {
+    if (!focusChoice.current) return;
+    focusChoice.current = false;
+    if (editing) declineButton.current?.focus();
+    else settingsButton.current?.focus();
+  }, [editing, preference]);
+
   function choose(value: Preference) {
     try { localStorage.setItem(preferenceKey, value); } catch {}
+    focusChoice.current = true;
     setPreference(value);
     setEditing(false);
   }
@@ -84,13 +96,13 @@ export function AnalyticsPreferences() {
   return (
     <div id="preferencias-analytics" className="site-container mt-6 text-sm">
       {preference !== null && !editing ? (
-        <button type="button" className="min-h-11 underline underline-offset-4" onClick={() => setEditing(true)}>Preferências de privacidade</button>
+        <button ref={settingsButton} type="button" className="min-h-11 underline underline-offset-4" onClick={() => { focusChoice.current = true; setEditing(true); }}>Preferências de privacidade</button>
       ) : (
         <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-white/20 p-4">
           <p className="max-w-xl text-[#e8d9d4]">Com sua permissão, usamos o Google Analytics para entender como as páginas públicas são acessadas.</p>
           <div className="flex flex-wrap gap-2">
-            <button type="button" className={buttonVariants({ variant: "outline", className: "border-white/50 text-white hover:text-brand-brown" })} onClick={() => choose("decline")}>Recusar</button>
-            <button type="button" className={buttonVariants({ variant: "primary" })} onClick={() => choose("allow")}>Permitir analytics</button>
+            <button ref={declineButton} type="button" className={consentButton} onClick={() => choose("decline")}>Recusar</button>
+            <button type="button" className={consentButton} onClick={() => choose("allow")}>Permitir analytics</button>
           </div>
         </div>
       )}

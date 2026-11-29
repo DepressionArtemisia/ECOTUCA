@@ -7,7 +7,7 @@ import { buttonVariants } from "@/components/ui/button";
 export const metadata = pageMetadata("/como-funciona", "Como funciona a formação | ECOTUCA", "Entenda a inscrição, a análise da coordenação, as trilhas e a jornada de formação em ecoturismo da ECOTUCA.");
 
 const steps = [
-  { title: "Inscreva-se", description: "Escolha o perfil de aluno ou professor. Preencha as etapas com seu contato e sua disponibilidade e revise as respostas antes de enviar." },
+  { title: "Confira as inscrições", description: "Quando houver um formulário aberto, escolha o perfil de aluno ou professor e revise as informações antes de enviar." },
   { title: "Aguarde a análise", description: "A coordenação confere as informações e entra em contato para explicar a próxima etapa. Tenha em mãos o protocolo da inscrição." },
   { title: "Comece a formação", description: "Quando receber acesso, entre para acompanhar as trilhas e realizar as atividades. Professores acompanham as turmas e orientam as entregas." },
   { title: "Conclua as etapas do curso", description: "A coordenação e os professores acompanham a conclusão das atividades e orientam sobre a certificação de cada turma." }
@@ -28,7 +28,7 @@ export default function ComoFuncionaPage() {
           ))}
         </ol>
         <div className="flex flex-wrap gap-2">
-          <Link className={buttonVariants()} href="/cadastro">Escolher meu perfil</Link>
+          <Link className={buttonVariants()} href="/cadastro">Consultar inscrições</Link>
           <Link className={buttonVariants({ variant: "outline" })} href="/faq">Ver perguntas frequentes</Link>
         </div>
       </div>

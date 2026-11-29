@@ -1,5 +1,9 @@
 # Status
 
+## Transparência das inscrições
+
+A página pública de inscrições mostra a situação atual antes da escolha de perfil. Os avisos de privacidade e uso descrevem as funções já implementadas. A abertura depende das definições da coordenação e da validação do e-mail. Veja os [itens de lançamento](docs/progress-reports/STEP_30_PRONTIDAO_SITE_OFICIAL.md).
+
 ## Auditoria dos fluxos — 29/11/2026
 
 O ensaio de navegador confirmou, em uma instância privada do app na VPS, a inscrição de aluno e professora com escrita no Supabase, o protocolo, a fila de coordenação, a aprovação com auditoria, a atualização de um perfil pendente, a aula vinculada à matrícula e o envio privado de PDF com download pela coordenação. Os registros sintéticos foram removidos. Consulte [o relatório da auditoria](docs/progress-reports/STEP_29_AUDITORIA_FLUXOS.md) para conhecer os limites do ensaio.
