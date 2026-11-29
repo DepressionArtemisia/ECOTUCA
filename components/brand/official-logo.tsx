@@ -158,7 +158,7 @@ export function OfficialLogo({
           <span className="leading-tight">
             <span className="brand-display block text-xl">{label}</span>
             <span className="block text-[11px] font-black uppercase text-brand-brown/70">
-              {brand === "ecotuca" ? "Escola de ecoturismo" : "Ecoturismo comunitario"}
+              {brand === "ecotuca" ? "Escola de ecoturismo" : "Ecoturismo comunitário"}
             </span>
           </span>
         ) : null}

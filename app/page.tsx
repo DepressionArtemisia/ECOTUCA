@@ -1,109 +1,174 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight, Compass, Leaf, MapPin, UsersRound } from "lucide-react";
+import type { CSSProperties } from "react";
 import { PublicShell } from "@/components/layout/public-shell";
-import { OfficialLogo } from "@/components/brand/official-logo";
-import { buttonVariants } from "@/components/ui/button";
+import { TerritoryStack } from "@/components/brand/territory-stack";
 import { getMediaAsset } from "@/lib/mock-data/media-assets";
+import { canonicalOrigin, pageMetadata, siteDescription, siteTitle } from "@/lib/seo";
 
-const territory = getMediaAsset("complexo-alemao-panorama");
+export const metadata = pageMetadata("/", siteTitle, siteDescription);
 
-const curriculum = [
-  { title: "Formação de guia local", description: "Aprenda a planejar percursos, orientar grupos e contar a história do território com cuidado.", icon: Compass },
-  { title: "Meio ambiente e biodiversidade", description: "Leia a paisagem, reconheça a natureza urbana e relacione o cuidado com o território à Agenda 2030.", icon: Leaf },
-  { title: "Turismo comunitário e renda", description: "Desenvolva experiências que valorizam o trabalho local e ajudam a gerar renda na comunidade.", icon: UsersRound }
+const website = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "ECOTUCA",
+  url: canonicalOrigin,
+  description: siteDescription,
+  inLanguage: "pt-BR"
+};
+
+const panorama = getMediaAsset("complexo-alemao-panorama");
+const laje = getMediaAsset("complexo-alemao-public-domain");
+
+const trails = [
+  {
+    tone: "trail-blue",
+    title: "Formação de guia local",
+    text: "Planejar um percurso, conduzir um grupo com segurança e contar a história do território com a própria voz.",
+    topics: ["Hospitalidade", "Segurança", "Narrativa"]
+  },
+  {
+    tone: "trail-mint",
+    title: "Meio ambiente e biodiversidade",
+    text: "Ecologia urbana, a Serra da Misericórdia, água e resíduos, e os cuidados de quem leva gente para a trilha.",
+    topics: ["Serra", "Água", "Resíduos"]
+  },
+  {
+    tone: "trail-orange",
+    title: "Agenda 2030 e empreendedorismo",
+    text: "Turismo responsável, renda que fica no bairro e como mostrar o resultado do seu trabalho para quem apoia.",
+    topics: ["ODS", "Renda local", "Impacto"]
+  }
+];
+
+const places = [
+  ["Serra da Misericórdia", "natureza e memória"],
+  ["Mirantes do Alemão", "leitura da paisagem"],
+  ["Igreja da Penha", "história e cidade"],
+  ["Estações do teleférico", "memória da mobilidade"]
 ];
 
 const steps = [
-  { title: "Envie sua inscrição", description: "Conte um pouco sobre você, seus interesses e sua disponibilidade." },
-  { title: "Aguarde o retorno", description: "A coordenação analisa a inscrição e orienta você sobre o acesso à turma." },
-  { title: "Estude e pratique", description: "Avance pelas trilhas, faça as atividades e receba orientações dos professores." },
-  { title: "Conclua sua formação", description: "Cumpra as etapas do curso para se qualificar à certificação." }
+  { step: "#E9635D", stepText: "#B8433E", title: "Faça sua inscrição", text: "Conte quem você é, onde mora e quanto tempo tem por semana para estudar." },
+  { step: "#FCC224", stepText: "#9A6B00", title: "Aguarde a análise", text: "A coordenação lê cada inscrição e responde pelo contato que você informou." },
+  { step: "#335595", stepText: "#335595", title: "Estude e pratique", text: "Aulas curtas na plataforma, atividades no território e devolutiva de quem ensina." },
+  { step: "#2ACCB5", stepText: "#0F7A6B", title: "Conclua a trilha", text: "Com todas as etapas cumpridas, você recebe o certificado da trilha." }
+];
+
+const routes = [
+  { slug: "serra-da-misericordia", title: "Serra da Misericórdia", text: "Natureza, memória e mirantes, com guia formado na ECOTUCA.", image: getMediaAsset("panorama-zona-norte-penha") },
+  { slug: "mirantes-e-memorias-do-complexo", title: "Mirantes da Penha e do Alemão", text: "Paisagem, fotografia e a relação entre os dois morros.", image: getMediaAsset("igreja-da-penha") },
+  { slug: "caminho-verde-do-alemao", title: "Caminhos do Alemão", text: "O território contado por quem vive nele: cultura, memória e cotidiano.", image: getMediaAsset("visao-do-complexo") }
 ];
 
 export default function HomePage() {
   return (
     <PublicShell>
-      <section className="home-hero">
-        <div className="site-container home-hero-grid">
-          <div className="home-intro">
-            <p className="section-label"><span /> Escola de ecoturismo</p>
-            <h1 className="home-title">O território <em>ensina.</em></h1>
-            <p className="home-lead">Formação em ecoturismo para jovens do Complexo do Alemão. Aprenda com o lugar onde você vive e descubra caminhos para atuar como guia local.</p>
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <Link href="/cadastro/aluno" className={buttonVariants({ size: "lg" })}>
-                Quero estudar <ArrowUpRight size={18} aria-hidden="true" />
-              </Link>
-              <Link href="#trilhas" className="inline-action">
-                Ver as trilhas <ArrowDown size={16} aria-hidden="true" />
-              </Link>
-            </div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(website).replace(/</g, "\\u003c") }} />
+      <section className="site-container hero" aria-labelledby="titulo">
+        <div className="hero-copy">
+          <p className="hero-kicker" style={{ "--d": ".05s" } as CSSProperties}>Escola de Ecoturismo do Complexo do Alemão</p>
+          <h1 id="titulo" className="home-title" style={{ "--d": ".12s" } as CSSProperties}>O território ensina.</h1>
+          <p className="hero-lead" style={{ "--d": ".2s" } as CSSProperties}>
+            A ECOTUCA forma jovens do Alemão para receber quem chega: ler a paisagem, cuidar do grupo e contar a história do lugar com a própria voz. As aulas ficam na plataforma. A prática acontece nas ruas, mirantes e trilhas do bairro.
+          </p>
+          <div className="mt-9 flex flex-wrap gap-3" style={{ "--d": ".28s" } as CSSProperties}>
+            <Link href="/cadastro/aluno" className="cta-primary">Quero estudar</Link>
+            <Link href="#trilhas" className="cta-secondary">Ver as trilhas</Link>
           </div>
-          <figure className="territory-figure">
-            <div className="territory-photo">
-              <Image src={territory.src} alt={territory.alt} fill priority sizes="(max-width: 767px) 100vw, 650px" className="object-cover" />
-              <div className="territory-pin"><MapPin size={15} aria-hidden="true" /> Zona Norte, Rio de Janeiro</div>
-            </div>
-            <figcaption>
-              <span>Complexo do Alemão</span>
-              <Link href="/creditos-imagens" className="underline decoration-current/30 underline-offset-4">Foto de Acediscovery</Link>
-            </figcaption>
-          </figure>
+          <dl className="hero-facts" style={{ "--d": ".36s" } as CSSProperties}>
+            <div><dt>Para quem</dt><dd>Jovens do Complexo do Alemão e arredores</dd></div>
+            <div><dt>Como entrar</dt><dd>Inscrição online e análise da coordenação</dd></div>
+            <div><dt>Ao concluir</dt><dd>Certificado de cada trilha concluída</dd></div>
+          </dl>
+        </div>
+        <figure>
+          <TerritoryStack src={panorama.src} alt="Casas coloridas empilhadas em volta de uma vista do Complexo do Alemão" />
+          <figcaption className="hero-caption">
+            <span>Complexo do Alemão, Zona Norte do Rio</span>
+            <Link href="/creditos-imagens" className="underline underline-offset-4">Foto: {panorama.author}, {panorama.license}</Link>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section id="trilhas" className="site-container pb-[clamp(4rem,8vw,7.5rem)]" aria-labelledby="trilhas-titulo">
+        <div className="split-head">
+          <h2 id="trilhas-titulo" className="display-2">Três trilhas, o mesmo chão.</h2>
+          <p>Cada trilha junta aulas curtas na plataforma, atividades no território e devolutiva dos professores. Você avança no seu ritmo e a turma caminha junto.</p>
+        </div>
+        <div>
+          {trails.map((trail) => (
+            <Link key={trail.title} href="/como-funciona" className={`trail-band ${trail.tone}`}>
+              <h3>{trail.title}</h3>
+              <p>{trail.text}</p>
+              <ul aria-label="Temas">{trail.topics.map((topic) => <li key={topic}>{topic}</li>)}</ul>
+            </Link>
+          ))}
         </div>
       </section>
 
-      <section className="home-curriculum" id="trilhas" aria-labelledby="trilhas-titulo">
-        <div className="site-container">
-          <div className="section-heading">
-            <div>
-              <p className="section-label"><span /> Trilhas de aprendizagem</p>
-              <h2 className="text-section-title mt-3" id="trilhas-titulo">O que você vai aprender</h2>
-            </div>
-            <p>Aulas e atividades que aproximam o estudo da prática no território.</p>
-          </div>
-          <div className="curriculum-grid">
-            {curriculum.map(({ title, description, icon: Icon }) => (
-              <article key={title}>
-                <Icon size={24} strokeWidth={1.7} aria-hidden="true" />
-                <h3>{title}</h3>
-                <p>{description}</p>
-              </article>
-            ))}
+      <section className="territory" aria-labelledby="territorio-titulo">
+        <div className="territory-grid">
+          <Image src={laje.src} alt="Vista de uma laje no Alemão, com casas descendo o morro até as montanhas" width={1600} height={1452} sizes="(max-width: 959px) 100vw, 58vw" />
+          <div className="territory-copy">
+            <h2 id="territorio-titulo" className="display-2 text-brand-yellow">A sala de aula tem vista.</h2>
+            <p className="mt-6 max-w-[30em] text-lg leading-relaxed">Parte da formação acontece fora da tela. A turma sobe, observa, anota e volta com perguntas. O bairro é conteúdo, e quem mora nele é referência.</p>
+            <ul className="place-list">
+              {places.map(([name, theme]) => <li key={name}><span className="font-bold">{name}</span><span>{theme}</span></li>)}
+            </ul>
           </div>
         </div>
       </section>
 
-      <section className="home-path" aria-labelledby="jornada-titulo">
-        <div className="site-container">
-          <div className="section-heading">
-            <div>
-              <p className="section-label"><span /> Sua jornada</p>
-              <h2 className="text-section-title mt-3" id="jornada-titulo">Da inscrição ao certificado</h2>
-            </div>
-            <Link href="/como-funciona" className="inline-action">Como funciona a formação <ArrowRight size={18} aria-hidden="true" /></Link>
+      <section className="site-container section-pad" aria-labelledby="jornada-titulo">
+        <h2 id="jornada-titulo" className="display-2 max-w-[11em]">Da inscrição ao certificado.</h2>
+        <ol className="steps">
+          {steps.map((item, index) => (
+            <li key={item.title} style={{ "--step": item.step, "--step-text": item.stepText } as CSSProperties}>
+              <b aria-hidden="true">{index + 1}</b>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="perifa-band" aria-labelledby="perifa-titulo">
+        <div className="site-container section-pad perifa-grid">
+          <div>
+            <h2 id="perifa-titulo" className="sr-only">Perifa Ecotour</h2>
+            <Image src="/brand/official/from-manual/png/perifa-ecotour-horizontal-from-manual.png" alt="Perifa Ecotour" width={1298} height={758} className="h-auto w-[min(20rem,80%)]" />
+            <p className="mt-8 max-w-[26em] text-lg leading-relaxed">A ECOTUCA é a escola da Perifa Ecotour. Quem se forma aqui guia visitantes pelo Alemão, com o olhar de quem vive no território.</p>
+            <Link href="/roteiros" className="cta-secondary mt-8">Conhecer os roteiros</Link>
           </div>
-          <ol className="journey-grid">
-            {steps.map((step, index) => (
-              <li key={step.title}>
-                <span className="journey-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-                <h3>{step.title}</h3>
-                <p>{step.description}</p>
+          <ul>
+            {routes.map((route) => (
+              <li key={route.slug}>
+                <Link href={`/roteiros/${route.slug}`} className="route-row">
+                  <Image src={route.image.src} alt="" width={272} height={200} sizes="136px" />
+                  <div>
+                    <h3>{route.title}</h3>
+                    <p>{route.text}</p>
+                    <span className="status-chip">Em validação com a comunidade</span>
+                  </div>
+                </Link>
               </li>
             ))}
-          </ol>
+          </ul>
         </div>
       </section>
 
-      <section className="site-container home-invitation" aria-label="Outras formas de participar">
-        <div>
-          <h2 className="text-section-title">Outras formas de participar</h2>
-          <p>Educadores podem colaborar com a formação. Visitantes podem conhecer as propostas de roteiro da Perifa Ecotour.</p>
-          <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
-            <Link href="/cadastro/professor" className="inline-action">Quero ensinar <ArrowUpRight size={16} aria-hidden="true" /></Link>
-            <Link href="/roteiros" className="inline-action">Conhecer os roteiros <ArrowUpRight size={16} aria-hidden="true" /></Link>
-          </div>
+      <section className="site-container section-pad invite-grid" aria-label="Outras formas de participar">
+        <div style={{ "--line": "#335595" } as CSSProperties}>
+          <h2 className="display-3">Você ensina?</h2>
+          <p>Educadores, guias e pesquisadores podem colaborar com aulas, materiais e saídas de campo.</p>
+          <Link href="/cadastro/professor" className="text-link text-lg">Quero ensinar na ECOTUCA</Link>
         </div>
-        <OfficialLogo brand="perifa" size="lg" />
+        <div style={{ "--line": "#E9635D" } as CSSProperties}>
+          <h2 className="display-3">Quer ser parceiro?</h2>
+          <p>Escolas, universidades e organizações podem propor turmas, visitas educativas e apoio à formação.</p>
+          <Link href="/contato" className="text-link text-lg">Falar com a coordenação</Link>
+        </div>
       </section>
     </PublicShell>
   );

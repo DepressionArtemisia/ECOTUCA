@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PublicShell } from "@/components/layout/public-shell";
 import { PasswordForm } from "@/features/auth/password-form";
 
-export const metadata: Metadata = { title: "Recuperar senha | ECOTUCA" };
+export const metadata: Metadata = { title: "Recuperar senha | ECOTUCA", robots: { index: false } };
 
 export default function RecoverPasswordPage() {
   return (

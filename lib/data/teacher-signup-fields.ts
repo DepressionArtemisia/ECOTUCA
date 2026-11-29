@@ -22,7 +22,7 @@ export const teacherSections = [
         label: "Área de atuação",
         kind: "checkboxGroup" as const,
         required: true,
-        options: ["Educacao ambiental", "Turismo", "Agenda 2030", "Empreendedorismo", "Cultura local", "Comunicacao", "Tecnologia", "Gestao social", "Outro"]
+        options: ["Educação ambiental", "Turismo", "Agenda 2030", "Empreendedorismo", "Cultura local", "Comunicação", "Tecnologia", "Gestao social", "Outro"]
       },
       { name: "experienciaJovens", label: "Experiência com jovens", kind: "textarea" as const, placeholder: "Ex.: oficinas, aulas, mentoria, projetos de juventude.", required: true },
       { name: "experienciaTerritorio", label: "Experiência com território/favela/projetos sociais", kind: "textarea" as const, placeholder: "Conte experiências com periferia, comunidade ou movimentos locais." },
@@ -30,7 +30,7 @@ export const teacherSections = [
         name: "trilhaAtuacao",
         label: "Trilha onde pode atuar",
         kind: "checkboxGroup" as const,
-        options: ["Guia local", "Biodiversidade", "Agenda 2030", "Empreendedorismo", "Comunicacao", "Hospitalidade", "Outra"],
+        options: ["Guia local", "Biodiversidade", "Agenda 2030", "Empreendedorismo", "Comunicação", "Hospitalidade", "Outra"],
         required: true
       },
       {
@@ -47,19 +47,19 @@ export const teacherSections = [
     description: "Organiza o que pode virar aula, material, fórum ou acompanhamento.",
     fields: [
       { name: "conteudos", label: "Quais conteúdos pode oferecer?", kind: "textarea" as const, placeholder: "Ex.: roteiro de leitura de paisagem, ODS, turismo responsável.", required: true },
-      { name: "videosProntos", label: "Tem vídeos prontos?", kind: "radio" as const, options: ["Sim", "Nao", "Posso gravar com apoio"], required: true },
-      { name: "pdfsProntos", label: "Tem PDFs/apostilas?", kind: "radio" as const, options: ["Sim", "Nao", "Tenho rascunhos"], required: true },
-      { name: "apoioGravacao", label: "Precisa de apoio para gravacao?", kind: "radio" as const, options: ["Sim", "Nao", "Talvez"], required: true },
-      { name: "podeForum", label: "Pode responder fórum?", kind: "radio" as const, options: ["Sim", "Com agenda combinada", "Nao"], required: true },
-      { name: "podeAvaliar", label: "Pode avaliar atividades?", kind: "radio" as const, options: ["Sim", "Com rubrica simples", "Nao"], required: true },
-      { name: "podeAcompanharTurmas", label: "Pode acompanhar turmas?", kind: "radio" as const, options: ["Sim", "Pontualmente", "Nao"], required: true }
+      { name: "videosProntos", label: "Tem vídeos prontos?", kind: "radio" as const, options: ["Sim", "Não", "Posso gravar com apoio"], required: true },
+      { name: "pdfsProntos", label: "Tem PDFs/apostilas?", kind: "radio" as const, options: ["Sim", "Não", "Tenho rascunhos"], required: true },
+      { name: "apoioGravacao", label: "Precisa de apoio para gravacao?", kind: "radio" as const, options: ["Sim", "Não", "Talvez"], required: true },
+      { name: "podeForum", label: "Pode responder fórum?", kind: "radio" as const, options: ["Sim", "Com agenda combinada", "Não"], required: true },
+      { name: "podeAvaliar", label: "Pode avaliar atividades?", kind: "radio" as const, options: ["Sim", "Com rubrica simples", "Não"], required: true },
+      { name: "podeAcompanharTurmas", label: "Pode acompanhar turmas?", kind: "radio" as const, options: ["Sim", "Pontualmente", "Não"], required: true }
     ]
   },
   {
     title: "Disponibilidade e autorizacao",
     description: "Combinados para contato, agenda e validação pela coordenação.",
     fields: [
-      { name: "disponibilidade", label: "Disponibilidade", kind: "checkboxGroup" as const, required: true, options: ["Manha", "Tarde", "Noite", "Fins de semana", "Sob demanda"] },
+      { name: "disponibilidade", label: "Disponibilidade", kind: "checkboxGroup" as const, required: true, options: ["Manhã", "Tarde", "Noite", "Fins de semana", "Sob demanda"] },
       { name: "formatoPreferido", label: "Formato", kind: "checkboxGroup" as const, required: true, options: ["Presencial", "Online", "Hibrido"] },
       { name: "aceiteDados", label: "Autorizo o uso dos dados para análise de cadastro e contato da coordenação.", kind: "consent" as const, required: true },
       { name: "cienciaValidacao", label: "Estou ciente de que a participação depende de validação da coordenação.", kind: "consent" as const, required: true },

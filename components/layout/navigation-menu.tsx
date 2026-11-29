@@ -7,6 +7,10 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import styles from "./navigation-menu.module.css";
 
+export function MenuIcon({ tone, children }: { tone: "yellow" | "blue" | "mint" | "orange" | "coral" | "brown"; children: ReactNode }) {
+  return <span className={cn(styles.tile, styles[tone])}>{children}</span>;
+}
+
 type NavigationGroup = {
   label?: string;
   items: { label: string; href: string; icon: ReactNode }[];
@@ -71,7 +75,7 @@ export function NavigationMenu({ groups, label, title, activeHref, footer }: {
         aria-controls={id}
         onClick={openMenu}
       >
-        <Menu size={21} strokeWidth={1.85} aria-hidden="true" />
+        <Menu size={21} strokeWidth={2.2} aria-hidden="true" />
       </button>
       <dialog
         ref={dialog}
@@ -114,7 +118,9 @@ export function NavigationMenu({ groups, label, title, activeHref, footer }: {
                       >
                         <span className={styles.itemIcon} aria-hidden="true">{icon}</span>
                         <span className="min-w-0">{itemLabel}</span>
-                        <ChevronRight className={styles.chevron} size={17} strokeWidth={1.75} aria-hidden="true" />
+                        {(activeHref ?? pathname) === href
+                          ? <span className={styles.current}>Você está aqui</span>
+                          : <ChevronRight className={styles.chevron} size={17} strokeWidth={1.75} aria-hidden="true" />}
                       </Link>
                     </li>
                   ))}

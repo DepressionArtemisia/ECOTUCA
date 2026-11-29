@@ -1,13 +1,10 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { PublicShell } from "@/components/layout/public-shell";
 import { RichPageHeader } from "@/components/layout/rich-page-header";
 import { buttonVariants } from "@/components/ui/button";
 
-export const metadata: Metadata = {
-  title: "Inscrições | ECOTUCA",
-  description: "Envie sua inscrição para estudar ou ensinar na escola de ecoturismo do Complexo do Alemão."
-};
+export const metadata = pageMetadata("/cadastro", "Como se inscrever na ECOTUCA | Alunos e professores", "Entenda como funciona a inscrição para estudar ou ensinar na escola de ecoturismo do Complexo do Alemão.");
 
 const roles = [
   { title: "Quero estudar", description: "Para jovens que querem conhecer o ecoturismo, cuidar do território e aprender a conduzir roteiros locais.", href: "/cadastro/aluno", label: "Inscrição de aluno" },

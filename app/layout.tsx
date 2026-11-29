@@ -1,13 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource/archivo-black/latin-400.css";
-import "@fontsource/archivo-black/latin-ext-400.css";
+import "@fontsource/lilita-one/latin-400.css";
+import "@fontsource/lilita-one/latin-ext-400.css";
 import "@fontsource-variable/dm-sans";
 import "./globals.css";
 import { Providers } from "@/components/providers";
+import { canonicalOrigin, siteDescription, siteTitle } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "ECOTUCA | Plataforma de ensino em ecoturismo",
-  description: "Plataforma de ensino ECOTUCA para trilhas, aulas, atividades, certificados e impacto no Complexo do Alemão.",
+  metadataBase: new URL(canonicalOrigin),
+  title: siteTitle,
+  description: siteDescription,
   manifest: "/manifest.webmanifest",
   icons: {
     icon: "/favicon.ico",
@@ -16,7 +18,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#FAF7F0" }, { media: "(prefers-color-scheme: dark)", color: "#211714" }],
+  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#FFFFFF" }, { media: "(prefers-color-scheme: dark)", color: "#1F1210" }],
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover"

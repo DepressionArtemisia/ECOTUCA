@@ -5,6 +5,8 @@ import { RouteCard } from "@/components/cards/route-card";
 import { Badge } from "@/components/ui/badge";
 import { guides, tourRoutes } from "@/lib/mock-data/ecotuca";
 
+export const metadata = { robots: { index: false } };
+
 export default async function GuidePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const guide = guides.find((item) => item.id === id);

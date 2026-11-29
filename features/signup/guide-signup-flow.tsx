@@ -16,7 +16,7 @@ export function GuideSignupFlow() {
         "Perfil analisado pela coordenação Perifa Ecotour.",
         "Roteiros precisam de narrativa, segurança e combinados territoriais.",
         "Agenda, valores e grupos são validados antes de publicar.",
-        "Imagem de moradores e pontos sensíveis exige cuidado comunitario.",
+        "Imagem de moradores e pontos sensíveis exige cuidado comunitário.",
         "Acesso completo depende de aprovação."
       ]}
       analysisTitle="Como entra na vitrine"

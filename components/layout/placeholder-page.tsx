@@ -5,7 +5,7 @@ import { EcoLink } from "@/components/brand/eco-button";
 export function PlaceholderPage({
   title,
   description,
-  area = "Módulo em construcao"
+  area = "Módulo em construção"
 }: {
   title: string;
   description: string;

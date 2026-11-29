@@ -1,13 +1,10 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { PublicShell } from "@/components/layout/public-shell";
 import { RichPageHeader } from "@/components/layout/rich-page-header";
 import { RouteBrowser } from "@/features/routes/route-browser";
 import { getMediaAsset } from "@/lib/mock-data/media-assets";
 
-export const metadata: Metadata = {
-  title: "Roteiros | Perifa Ecotour",
-  description: "Conheça propostas de roteiros comunitários na Serra da Misericórdia e no Complexo do Alemão."
-};
+export const metadata = pageMetadata("/roteiros", "Roteiros comunitários no Complexo do Alemão | ECOTUCA", "Conheça as propostas de roteiros da Perifa Ecotour para o Complexo do Alemão e a Serra da Misericórdia, em validação com a comunidade.");
 
 const territory = getMediaAsset("panorama-zona-norte-penha");
 

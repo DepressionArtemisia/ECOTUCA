@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { PublicShell } from "@/components/layout/public-shell";
 import { RichPageHeader } from "@/components/layout/rich-page-header";
 import { buttonVariants } from "@/components/ui/button";
 
-export const metadata: Metadata = { title: "Como funciona | ECOTUCA", description: "Veja como entrar e participar da formação em ecoturismo da ECOTUCA." };
+export const metadata = pageMetadata("/como-funciona", "Como funciona a formação | ECOTUCA", "Entenda a inscrição, a análise da coordenação, as trilhas e a jornada de formação em ecoturismo da ECOTUCA.");
 
 const steps = [
   { title: "Inscreva-se", description: "Escolha o perfil de aluno ou professor. Preencha as etapas com seu contato e sua disponibilidade e revise as respostas antes de enviar." },

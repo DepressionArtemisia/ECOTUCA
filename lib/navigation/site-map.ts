@@ -37,7 +37,7 @@ export const siteMapSections: SiteMapSection[] = [
     icon: MonitorSmartphone,
     items: [
       { label: "Roteiros", href: "/roteiros", description: "Vitrine de experiências territoriais e ambientais.", status: "ready", audiences: ["public", "tourist", "guide", "meeting"], visibility: "public" },
-      { label: "Serra da Misericórdia", href: "/roteiros/serra-da-misericordia", description: "Detalhe do roteiro territorial usado como contexto educativo.", status: "ready", audiences: ["public", "tourist", "guide", "meeting"], visibility: "public" },
+      { label: "Serra da Misericórdia", href: "/roteiros/serra-da-misericordia", description: "Proposta de roteiro territorial em validação.", status: "ready", audiences: ["public", "tourist", "guide", "meeting"], visibility: "public", indexable: false },
       { label: "Preview executivo", href: "/demo", description: "Central interna para revisão guiada do produto.", status: "preview", audiences: ["meeting", "technical"], visibility: "meeting", indexable: false },
       { label: "Preview mobile", href: "/demo-mobile", description: "Mockup navegável do app PWA mobile.", status: "preview", audiences: ["meeting", "student", "tourist"], visibility: "meeting", indexable: false },
       { label: "Status técnico", href: "/demo/status", description: "Diagnostico visivel apenas para equipe técnica.", status: "technical", audiences: ["technical", "admin"], visibility: "technical", indexable: false }
@@ -64,7 +64,7 @@ export const siteMapSections: SiteMapSection[] = [
       { label: "Certificados do aluno", href: "/app/aluno/certificados", description: "Status de certificação e codigos digitais.", status: "ready", audiences: ["student", "admin"], visibility: "internal", indexable: false },
       { label: "Aula destaque", href: "/app/aluno/aulas/aula-guia-01", description: "Videoaula com progresso de exibicao.", status: "ready", audiences: ["student", "meeting"], visibility: "internal", indexable: false },
       { label: "Professor", href: "/app/professor", description: "Painel pedagógico e acompanhamento de turmas.", status: "ready", audiences: ["teacher", "meeting"], visibility: "internal", indexable: false },
-      { label: "Turmas do professor", href: "/app/professor/turmas", description: "Turmas, progresso medio e alunos em atencao.", status: "ready", audiences: ["teacher", "admin"], visibility: "internal", indexable: false },
+      { label: "Turmas do professor", href: "/app/professor/turmas", description: "Turmas, progresso médio e alunos em atenção.", status: "ready", audiences: ["teacher", "admin"], visibility: "internal", indexable: false },
       { label: "Conteúdos do professor", href: "/app/professor/conteudos", description: "Criacao de aulas, materiais e curadoria pedagógica.", status: "ready", audiences: ["teacher", "admin", "meeting"], visibility: "internal", indexable: false },
       { label: "Avaliações do professor", href: "/app/professor/avaliacoes", description: "Fila de atividades para feedback pedagógico.", status: "ready", audiences: ["teacher", "student"], visibility: "internal", indexable: false },
       { label: "Guia", href: "/app/guia", description: "Perfil, agenda e roteiros do guia.", status: "preview", audiences: ["guide", "meeting"], visibility: "internal", indexable: false },

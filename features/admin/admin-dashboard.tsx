@@ -7,6 +7,9 @@ import { MetricCard } from "@/components/cards/metric-card";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { adminMetrics, bookingChartData, completionByTrack, impactChartData } from "@/lib/mock-data/ecotuca";
+import { useEffect, useState } from "react";
+import { useAuth } from "@/features/auth/auth-provider";
+import { loadAdminOverview, type AdminOverview } from "@/lib/data/admin-overview";
 
 const shortcuts = [
   { title: "Aprovações", description: "Revise inscrições e libere o acesso a perfis pendentes.", href: "/app/admin/aprovacoes", icon: ClipboardCheck },
@@ -17,12 +20,17 @@ const tooltipStyle = { backgroundColor: "var(--card)", borderColor: "var(--contr
 const axes = { tick: { fontSize: 12 }, tickLine: false, axisLine: false };
 
 export function AdminDashboard({ indicatorsOnly = false }: { indicatorsOnly?: boolean }) {
+  const { user } = useAuth();
+  const live = user?.source === "supabase";
+  const [overview, setOverview] = useState<AdminOverview | null>(null);
+  useEffect(() => { if (live) void loadAdminOverview().then(setOverview); }, [live]);
+
   return (
     <div className="workspace-grid">
       <header className="workspace-intro">
         <div>
-          <p className="section-label"><span /> Coordenação</p>
-          <h1 className="text-display-lg mt-2">{indicatorsOnly ? "Indicadores de impacto" : "Visão geral"}</h1>
+          <p className="section-label">Coordenação</p>
+          <h1 className="display-2 mt-2">{indicatorsOnly ? "Indicadores de impacto" : "Visão geral"}</h1>
           <p className="mt-3 max-w-[60ch] text-[var(--muted)]">{indicatorsOnly
             ? "Acompanhe a participação dos alunos, o avanço nas trilhas e a emissão de certificados."
             : "Acompanhe as inscrições, o andamento da formação e os dados de prestação de contas."}</p>
@@ -44,6 +52,9 @@ export function AdminDashboard({ indicatorsOnly = false }: { indicatorsOnly?: bo
         </section>
       )}
 
+      {live && <LiveCounts overview={overview} />}
+
+      {!live && (<>
       <section aria-labelledby="indicadores-resumo">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <h2 id="indicadores-resumo" className="text-section-title">{indicatorsOnly ? "Resumo do período" : "Acompanhamento da formação"}</h2>
@@ -109,6 +120,33 @@ export function AdminDashboard({ indicatorsOnly = false }: { indicatorsOnly?: bo
           </section>
         </div>
       )}
+      </>)}
     </div>
+  );
+}
+
+function LiveCounts({ overview }: { overview: AdminOverview | null }) {
+  if (!overview) return <div className="h-36 animate-pulse rounded-[var(--radius-card)] bg-[var(--surface-alt)]" aria-busy="true" aria-label="Carregando números" />;
+  if (overview.state === "error") return <p role="alert" className="brand-card p-5 font-bold">{overview.message}</p>;
+  const bar: Record<string, string> = { yellow: "#FCC224", coral: "#E9635D", blue: "#335595", mint: "#2ACCB5", orange: "#FE9440" };
+  return (
+    <section aria-labelledby="agora">
+      <h2 id="agora" className="text-xl font-bold">Agora na plataforma</h2>
+      <ul className="mt-3 grid min-w-0 gap-3 sm:grid-cols-2 xl:grid-cols-5">
+        {overview.counts.map((item) => {
+          const body = (<>
+            <span className="text-sm font-bold text-[var(--muted)]">{item.label}</span>
+            <span className="mt-2 block font-headline text-5xl leading-none">{item.value}</span>
+            <span className="mt-2 block text-sm text-[var(--muted)]">{item.detail}</span>
+          </>);
+          return (
+            <li key={item.key} className="brand-card overflow-hidden" style={{ borderTop: `6px solid ${bar[item.tone]}` }}>
+              {item.href ? <Link href={item.href} className="block p-5 hover:bg-[var(--surface-alt)]">{body}</Link> : <div className="p-5">{body}</div>}
+            </li>
+          );
+        })}
+      </ul>
+      <p className="mt-3 text-sm text-[var(--muted)]">Os gráficos mensais entram quando houver um mês completo de uso.</p>
+    </section>
   );
 }

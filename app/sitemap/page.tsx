@@ -1,12 +1,9 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { PublicShell } from "@/components/layout/public-shell";
 import { RichPageHeader } from "@/components/layout/rich-page-header";
 import { SiteMapExplorer } from "@/components/navigation/site-map-explorer";
 
-export const metadata: Metadata = {
-  title: "Mapa do site | ECOTUCA",
-  description: "Mapa visual das principais páginas públicas, cadastros, áreas internas e páginas de transparência da plataforma ECOTUCA."
-};
+export const metadata = pageMetadata("/sitemap", "Mapa do site | ECOTUCA", "Encontre as páginas da escola de ecoturismo do Complexo do Alemão, da formação aos roteiros comunitários.");
 
 export default function SiteMapPage() {
   return (
