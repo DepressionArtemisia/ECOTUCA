@@ -32,7 +32,7 @@ export default function RootLayout({
     <html lang="pt-BR" suppressHydrationWarning>
       <head>
         <meta name="theme-color" content="#FFFFFF" />
-        <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("ecotuca-theme")==="dark"){document.documentElement.classList.add("dark");document.querySelector('meta[name="theme-color"]')?.setAttribute("content","#1F1210")}}catch{}` }} />
+        <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("ecotuca-theme")==="dark")document.documentElement.classList.add("dark")}catch{}` }} />
       </head>
       <body>
         <Providers>{children}</Providers>
