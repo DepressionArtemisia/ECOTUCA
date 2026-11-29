@@ -30,6 +30,11 @@ jobs:
         env:
           NEXT_TELEMETRY_DISABLED: '1'
           NEXT_PUBLIC_ACCESS_CONTROL_MODE: enforce
+          NEXT_PUBLIC_DISABLE_AUTH_FALLBACK: 'true'
+          NEXT_PUBLIC_SHOW_DEMO_CONTROLS: 'false'
+          NEXT_PUBLIC_SITE_URL: https://ecotuca.com.br
+          NEXT_PUBLIC_SUPABASE_URL: https://ecotuca.com.br
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-build-placeholder
       - run: |
           for script in deploy/*.sh; do bash -n "$script"; done
           python3 -m py_compile deploy/smoke-vps.py
