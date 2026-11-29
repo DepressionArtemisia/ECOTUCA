@@ -5,6 +5,7 @@ import { PublicShell } from "@/components/layout/public-shell";
 import { RichPageHeader } from "@/components/layout/rich-page-header";
 
 export const metadata = pageMetadata("/contato", "Contato com a coordenação | ECOTUCA", "Conheça o canal de contato da ECOTUCA para dúvidas sobre a formação, propostas de parceria e roteiros comunitários.");
+export const dynamic = "force-dynamic";
 
 const topics = [
   { icon: BookOpen, title: "Inscrições e aulas", text: "Encontre orientações para se inscrever, entrar na plataforma e acompanhar a formação.", href: "/faq", action: "Consultar perguntas frequentes" },

@@ -2,8 +2,11 @@ import { AppShell } from "@/components/layout/app-shell";
 import { TrackCard } from "@/components/cards/track-card";
 import { Badge } from "@/components/ui/badge";
 import { learningTracks } from "@/lib/mock-data/ecotuca";
+import { shouldEnforceAppAccess } from "@/lib/auth/runtime";
+import { EnrolledLearning } from "@/features/student/enrolled-learning";
 
 export default function StudentTracksPage() {
+  if (shouldEnforceAppAccess()) return <AppShell title="Minhas trilhas"><EnrolledLearning /></AppShell>;
   return (
     <AppShell title="Trilhas de aprendizagem">
       <section className="mx-auto max-w-7xl">

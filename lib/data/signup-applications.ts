@@ -1,5 +1,9 @@
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import type { UserRole } from "@/types/domain";
+import { studentSections } from "@/lib/data/student-signup-fields";
+import { teacherSections } from "@/lib/data/teacher-signup-fields";
+import { guideSections } from "@/lib/data/guide-signup-fields";
+import { touristSections } from "@/lib/data/tourist-signup-fields";
 
 export type SignupApplicationStatus = "pending" | "approved" | "rejected" | "archived";
 
@@ -12,7 +16,11 @@ export type SignupApplicationQueueItem = {
   phone: string;
   submittedAt: string;
   highlight: string;
+  answers: { name: string; label: string; value: string }[];
 };
+
+const sections = { student: studentSections, teacher: teacherSections, guide: guideSections, tourist: touristSections };
+const contactFields = new Set(["nomeCompleto", "email", "telefone"]);
 
 type SignupApplicationRow = {
   id: string;
@@ -48,7 +56,15 @@ function toQueueItem(row: SignupApplicationRow): SignupApplicationQueueItem {
     email: row.applicant_email ?? "E-mail não informado",
     phone: row.applicant_phone ?? "",
     submittedAt: row.submitted_at ?? "",
-    highlight: getHighlight(row.payload)
+    highlight: getHighlight(row.payload),
+    answers: (sections[row.role] ?? []).flatMap(({ fields }) => fields.flatMap(({ name, label }) => {
+      if (contactFields.has(name)) return [];
+      const value = row.payload?.[name];
+      const display = typeof value === "boolean" ? (value ? "Sim" : "Não")
+        : typeof value === "string" ? value.trim()
+          : Array.isArray(value) ? value.filter((item) => typeof item === "string").join(", ") : "";
+      return display ? [{ name, label, value: display }] : [];
+    }))
   };
 }
 

@@ -84,10 +84,11 @@ export function PasswordForm({ reset = false }: { reset?: boolean }) {
           {reset ? (
             <>
               <label className="block text-sm font-bold">Nova senha
-                <input className="field-control mt-2 w-full" name="password" type="password" autoComplete="new-password" minLength={8} required />
+                <input className="field-control mt-2 w-full" name="password" type="password" autoComplete="new-password" minLength={12} aria-describedby="password-length" required />
               </label>
+              <p id="password-length" className="text-sm text-[var(--muted)]">Use pelo menos 12 caracteres.</p>
               <label className="block text-sm font-bold">Confirme a nova senha
-                <input className="field-control mt-2 w-full" name="confirmation" type="password" autoComplete="new-password" minLength={8} required />
+                <input className="field-control mt-2 w-full" name="confirmation" type="password" autoComplete="new-password" minLength={12} required />
               </label>
             </>
           ) : (

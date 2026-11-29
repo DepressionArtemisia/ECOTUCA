@@ -7,6 +7,9 @@ import { GuideSignupFlow } from "@/features/signup/guide-signup-flow";
 import { StudentSignupFlow } from "@/features/signup/student-signup-flow";
 import { TeacherSignupFlow } from "@/features/signup/teacher-signup-flow";
 import { TouristSignupFlow } from "@/features/signup/tourist-signup-flow";
+import { signupAvailability } from "@/lib/data/signup-availability";
+
+export const dynamic = "force-dynamic";
 
 const roles = {
   aluno: {
@@ -40,6 +43,22 @@ export async function generateMetadata({ params }: { params: Promise<{ role: str
 export default async function RegisterRolePage({ params }: { params: Promise<{ role: string }> }) {
   const { role } = await params;
   if (!(Object.hasOwn(roles, role))) notFound();
+  if (signupAvailability() === "closed") {
+    return (
+      <PublicShell>
+        <section className="site-container py-8 sm:py-12">
+          <div className="brand-card max-w-2xl p-5 sm:p-8">
+            <h1 className="text-section-title">Inscrições temporariamente fechadas</h1>
+            <p className="mt-3 text-[var(--muted)]">Acompanhe as informações da ECOTUCA para saber quando haverá novas inscrições. Quem já recebeu acesso pode entrar na plataforma.</p>
+            <div className="mt-4 flex flex-wrap gap-4">
+              <Link href="/como-funciona" className="inline-action">Conhecer a formação</Link>
+              <Link href="/entrar" className="inline-action">Entrar na plataforma</Link>
+            </div>
+          </div>
+        </section>
+      </PublicShell>
+    );
+  }
 
   return (
     <PublicShell>
