@@ -14,19 +14,20 @@
 - [x] Validar recebimento de inscrições, decisões auditadas e atualização do estado do perfil.
 - [x] Validar envio e download privado de PDF entre professor e coordenação.
 - [x] Abrir trilhas e aulas reais a partir de UUIDs de matrícula.
-- [ ] Homologar recebimento, recuperação real e avisos no Gmail da coordenação.
+- [x] Homologar recebimento, recuperação real e avisos no Gmail da coordenação.
 - [ ] Confirmar o nome do controlador dos dados e aprovar a política antes da abertura pública.
 - [ ] Abrir inscrições após validar o atendimento, a coleta de dados e a proteção contra envios automatizados.
 - [x] Exibir notificações e certificados reais e exportar os totais da coordenação.
-- [ ] Ativar a migração de turmas em operação de banco própria e conectar atividades e devolutivas.
+- [x] Conectar gestão de turmas, atividades escritas e devolutivas aos dados da plataforma.
+- [ ] Definir formatos e regras caso as entregas pedagógicas passem a aceitar anexos.
 - [ ] Implementar emissão de certificados e série mensal de relatórios.
 
 ## Domínio oficial e redesign Morro de cor
 
 - [x] Integrar o redesign e definir SEO para `ecotuca.com.br`.
 - [x] Confirmar DNS, HTTPS e redirecionamentos no domínio oficial.
-- [ ] Homologar e aplicar a migração de turmas em operação de banco própria.
-- [ ] Integrar telas de aula e trilha aos UUIDs reais apresentados no painel do aluno.
+- [x] Homologar a migração de turmas em restauração isolada.
+- [x] Integrar telas de aula e trilha aos UUIDs reais apresentados no painel do aluno.
 
 ## Publicação na VPS — 26/11/2026
 

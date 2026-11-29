@@ -1,8 +1,12 @@
 import { AdminShell } from "@/components/layout/admin-shell";
 import { TrackCard } from "@/components/cards/track-card";
 import { learningTracks } from "@/lib/mock-data/ecotuca";
+import { TrackDirectory } from "@/features/admin/track-directory";
+import { shouldEnforceAppAccess } from "@/lib/auth/runtime";
 
 export default function AdminTracksPage() {
+  if (shouldEnforceAppAccess()) return <AdminShell><TrackDirectory /></AdminShell>;
+
   return (
     <AdminShell>
       <header className="mb-5">

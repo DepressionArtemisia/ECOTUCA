@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { EcoButton } from "@/components/brand/eco-button";
 import { useAuth } from "@/features/auth/auth-provider";
 import { accountHome } from "@/lib/data/auth";
+import { getAccessDecision, getAppAccessRequirement } from "@/lib/auth/access-policy";
 
 export function LoginForm() {
   const router = useRouter();
@@ -26,8 +27,17 @@ export function LoginForm() {
     setMessage("");
     try {
       const result = await login(String(form.get("email")).trim(), String(form.get("password")));
-      if (result.ok) router.push(accountHome(result.user));
-      else setMessage(result.message);
+      if (!result.ok) {
+        setMessage(result.message);
+        return;
+      }
+      const next = new URLSearchParams(window.location.search).get("next");
+      const destination = next?.startsWith("/app/") && !next.includes("\\") ? new URL(next, window.location.origin) : null;
+      const user = result.user ?? null;
+      const allowed = destination?.origin === window.location.origin
+        && getAppAccessRequirement(destination.pathname)
+        && getAccessDecision(user, destination.pathname).allowed;
+      router.replace(allowed ? destination.pathname + destination.search + destination.hash : accountHome(user));
     } catch {
       setMessage("Não foi possível entrar agora. Tente novamente.");
     } finally {

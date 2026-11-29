@@ -1,5 +1,9 @@
 # AI Handoff
 
+## Fluxo pedagógico oficial
+
+`lib/data/coursework.ts` concentra o acesso do navegador às turmas e avaliações. O banco exige matrícula, aplica o prazo da atividade e verifica a versão da resposta quando o professor registra uma devolutiva. As operações de preparação do banco e os testes estão em [STEP 32](docs/progress-reports/STEP_32_AUDITORIA_FLUXO_PEDAGOGICO.md).
+
 ## Fluxo oficial de e-mail e inscrições
 
 O SMTP da Hostinger atende os e-mails do site e o Supabase Auth. Use o [roteiro de operação](docs/production-platform/SIGNUP_EMAIL_OPERATIONS.md) para atualizar a fila, os modelos, o SMTP ou a configuração de abertura. O Gmail da coordenação recebe alertas resumidos. As respostas do formulário são lidas no painel autenticado.

@@ -3,6 +3,8 @@ import { PerifaCard } from "@/components/brand/perifa-card";
 import { AppShell } from "@/components/layout/app-shell";
 import { Badge } from "@/components/ui/badge";
 import { teacherEvaluations } from "@/lib/mock-data/ecotuca";
+import { TeacherReviews } from "@/features/coursework/teacher-reviews";
+import { shouldEnforceAppAccess } from "@/lib/auth/runtime";
 import type { TeacherEvaluationStatus } from "@/types/domain";
 
 const statusCopy: Record<TeacherEvaluationStatus, { label: string; tone: "yellow" | "coral" | "blue" | "mint" }> = {
@@ -18,6 +20,8 @@ const priorityTone = {
 } as const;
 
 export default function TeacherEvaluationsPage() {
+  if (shouldEnforceAppAccess()) return <AppShell title="Avaliações" roleContext="teacher"><TeacherReviews /></AppShell>;
+
   const pendingCount = teacherEvaluations.filter((item) => item.status === "pending").length;
   const summaryItems = [
     { label: "Pendentes", value: String(pendingCount), icon: TimerReset },

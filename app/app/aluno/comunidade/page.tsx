@@ -2,8 +2,12 @@ import { MessageCircle } from "lucide-react";
 import { AppShell } from "@/components/layout/app-shell";
 import { Badge } from "@/components/ui/badge";
 import { forumTopics } from "@/lib/mock-data/ecotuca";
+import { CommunityTopics } from "@/features/coursework/community-topics";
+import { shouldEnforceAppAccess } from "@/lib/auth/runtime";
 
 export default function StudentCommunityPage() {
+  if (shouldEnforceAppAccess()) return <AppShell title="Comunidade" roleContext="student"><CommunityTopics /></AppShell>;
+
   return (
     <AppShell title="Comunidade">
       <section className="mx-auto max-w-5xl">

@@ -72,6 +72,7 @@ export const siteMapSections: SiteMapSection[] = [
       { label: "Admin", href: "/app/admin", description: "Indicadores, aprovação e gestão educacional.", status: "ready", audiences: ["admin", "meeting"], visibility: "internal", indexable: false },
       { label: "Aprovações", href: "/app/admin/aprovacoes", description: "Fila de cadastros pendentes.", status: "ready", audiences: ["admin", "technical", "meeting"], visibility: "internal", indexable: false },
       { label: "Usuários", href: "/app/admin/usuarios", description: "Gestão de usuários, papeis e status.", status: "ready", audiences: ["admin"], visibility: "internal", indexable: false },
+      { label: "Turmas", href: "/app/admin/turmas", description: "Criação de turmas e vínculo de alunos e professores.", status: "ready", audiences: ["admin"], visibility: "internal", indexable: false },
       { label: "Conteúdos admin", href: "/app/admin/conteudos", description: "Curadoria de conteúdos antes da publicação.", status: "ready", audiences: ["admin", "teacher"], visibility: "internal", indexable: false },
       { label: "Relatórios", href: "/app/admin/relatorios", description: "Prestação de contas e indicadores mensais.", status: "ready", audiences: ["admin", "technical"], visibility: "internal", indexable: false }
     ]

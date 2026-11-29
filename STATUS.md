@@ -1,5 +1,9 @@
 # Status
 
+## Auditoria do fluxo pedagógico
+
+A coordenação pode criar turmas e vincular perfis aprovados. O professor publica atividades e registra devolutivas. O aluno envia respostas escritas, recebe avisos e consulta o retorno no painel. Veja os testes e dependências em [STEP 32](docs/progress-reports/STEP_32_AUDITORIA_FLUXO_PEDAGOGICO.md).
+
 ## Inscrições e e-mail institucional
 
 O fluxo registra o protocolo e enfileira comprovante, alerta à coordenação, convite ou retorno. A idade mínima para aluno é 16 anos. Aos 16 ou 17, a coordenação deve confirmar a participação com o responsável. Consulte o [roteiro de operação](docs/production-platform/SIGNUP_EMAIL_OPERATIONS.md) e o [relatório da rodada](docs/progress-reports/STEP_31_EMAIL_INSCRICOES.md).

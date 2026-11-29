@@ -5,6 +5,8 @@ import { AppShell } from "@/components/layout/app-shell";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { studentActivities } from "@/lib/mock-data/ecotuca";
+import { StudentAssignments } from "@/features/coursework/student-assignments";
+import { shouldEnforceAppAccess } from "@/lib/auth/runtime";
 import type { StudentActivityStatus } from "@/types/domain";
 
 const statusCopy: Record<StudentActivityStatus, { label: string; tone: "yellow" | "coral" | "blue" | "mint" }> = {
@@ -15,6 +17,8 @@ const statusCopy: Record<StudentActivityStatus, { label: string; tone: "yellow" 
 };
 
 export default function StudentActivitiesPage() {
+  if (shouldEnforceAppAccess()) return <AppShell title="Atividades" roleContext="student"><StudentAssignments /></AppShell>;
+
   const pendingCount = studentActivities.filter((activity) => activity.status === "todo" || activity.status === "revision").length;
   const reviewedCount = studentActivities.filter((activity) => activity.status === "reviewed").length;
 
