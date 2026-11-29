@@ -41,7 +41,7 @@ export function ContentUploadDemo() {
   }
 
   return (
-    <form onSubmit={submit} className="brand-card p-5 sm:p-7">
+    <form method="post" onSubmit={submit} className="brand-card p-5 sm:p-7">
       <h2 className="text-card-title">Enviar material de apoio</h2>
       <p className="mt-2 text-sm text-[var(--muted)]">Envie um PDF de até 50 MB para revisão. Compartilhe somente arquivos que você tem autorização para usar.</p>
       <label className="mt-4 block text-sm font-bold">Arquivo PDF

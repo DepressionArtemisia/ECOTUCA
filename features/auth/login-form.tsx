@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Eye, EyeOff, LogIn } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { EcoButton } from "@/components/brand/eco-button";
 import { useAuth } from "@/features/auth/auth-provider";
@@ -14,9 +14,13 @@ export function LoginForm() {
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => { setReady(true); }, []);
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!ready || loading) return;
     const form = new FormData(event.currentTarget);
     setLoading(true);
     setMessage("");
@@ -32,7 +36,7 @@ export function LoginForm() {
   }
 
   return (
-    <form onSubmit={submit} className="brand-card p-6 sm:p-9">
+    <form method="post" onSubmit={submit} className="brand-card p-6 sm:p-9">
       <h1 className="text-display-lg">Entrar</h1>
       <p className="mt-3 text-[var(--muted)]">Use o e-mail informado no seu cadastro.</p>
       <div className="mt-6 space-y-4">
@@ -50,7 +54,7 @@ export function LoginForm() {
       </div>
       {message && <p className="mt-4 text-sm font-semibold" role="alert">{message}</p>}
       <div className="mt-6 flex flex-wrap items-center gap-3">
-        <EcoButton type="submit" disabled={loading}><LogIn size={17} />{loading ? "Entrando…" : "Entrar"}</EcoButton>
+        <EcoButton type="submit" disabled={!ready || loading}><LogIn size={17} />{loading ? "Entrando…" : "Entrar"}</EcoButton>
         <Link href="/recuperar-senha" className="inline-action text-sm">Esqueci minha senha</Link>
       </div>
     </form>

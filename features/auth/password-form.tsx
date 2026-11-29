@@ -10,6 +10,9 @@ export function PasswordForm({ reset = false }: { reset?: boolean }) {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [saved, setSaved] = useState(false);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => { setReady(true); }, []);
 
   useEffect(() => {
     if (!reset) return;
@@ -38,6 +41,7 @@ export function PasswordForm({ reset = false }: { reset?: boolean }) {
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!ready || busy) return;
     const values = new FormData(event.currentTarget);
     const supabase = createSupabaseBrowserClient();
     if (!supabase) {
@@ -80,7 +84,7 @@ export function PasswordForm({ reset = false }: { reset?: boolean }) {
   return (
     <div className="mt-5">
       {!saved && (
-        <form onSubmit={submit} className="space-y-4">
+        <form method="post" onSubmit={submit} className="space-y-4">
           {reset ? (
             <>
               <label className="block text-sm font-bold">Nova senha
@@ -96,7 +100,7 @@ export function PasswordForm({ reset = false }: { reset?: boolean }) {
               <input className="field-control mt-2 w-full" name="email" type="email" autoComplete="email" required />
             </label>
           )}
-          <EcoButton type="submit" disabled={busy}>{busy ? "Aguarde…" : reset ? "Salvar nova senha" : "Enviar link de recuperação"}</EcoButton>
+          <EcoButton type="submit" disabled={!ready || busy}>{busy ? "Aguarde…" : reset ? "Salvar nova senha" : "Enviar link de recuperação"}</EcoButton>
         </form>
       )}
       {message && <p className="mt-4 rounded-lg bg-[var(--surface-alt)] p-3 text-sm" role="status">{message}</p>}
