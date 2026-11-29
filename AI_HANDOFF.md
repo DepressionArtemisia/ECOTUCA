@@ -1,5 +1,9 @@
 # AI Handoff
 
+## Transparência das inscrições
+
+A página `/cadastro` usa `signupAvailability()` no servidor e é a entrada pública dos botões de participação. Os textos públicos são preliminares e as decisões ainda abertas estão nos [itens de lançamento](docs/progress-reports/STEP_30_PRONTIDAO_SITE_OFICIAL.md).
+
 ## Auditoria dos fluxos — 29/11/2026
 
 O [relatório da auditoria](docs/progress-reports/STEP_29_AUDITORIA_FLUXOS.md) reúne evidências de inscrição, aprovação, upload e trilhas com dados sintéticos. O domínio público usa as flags de runtime em [DEPLOY.md](DEPLOY.md). A coordenação consulta arquivos novos em `/app/admin/conteudos`, no mesmo armazenamento privado usado pelos professores.

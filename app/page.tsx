@@ -65,7 +65,7 @@ const steps = [
   { step: "#E9635D", stepText: "#B8433E", title: "Faça sua inscrição", text: "Conte quem você é, onde mora e quanto tempo tem por semana para estudar." },
   { step: "#FCC224", stepText: "#9A6B00", title: "Aguarde a análise", text: "A coordenação lê cada inscrição e responde pelo contato que você informou." },
   { step: "#335595", stepText: "#335595", title: "Estude e pratique", text: "Aulas curtas na plataforma, atividades no território e devolutiva de quem ensina." },
-  { step: "#2ACCB5", stepText: "#0F7A6B", title: "Conclua a trilha", text: "Com todas as etapas cumpridas, você recebe o certificado da trilha." }
+  { step: "#2ACCB5", stepText: "#0F7A6B", title: "Conclua a trilha", text: "A coordenação orienta sobre os critérios de certificação da turma." }
 ];
 
 const routes = [
@@ -86,7 +86,7 @@ export default function HomePage() {
             A ECOTUCA forma jovens do Alemão para receber quem chega: ler a paisagem, cuidar do grupo e contar a história do lugar com a própria voz. As aulas ficam na plataforma. A prática acontece nas ruas, mirantes e trilhas do bairro.
           </p>
           <div className="mt-9 flex flex-wrap gap-3" style={{ "--d": ".28s" } as CSSProperties}>
-            <Link href="/cadastro/aluno" className="cta-primary">Quero estudar</Link>
+            <Link href="/cadastro" className="cta-primary">Quero estudar</Link>
             <Link href="#trilhas" className="cta-secondary">Ver as trilhas</Link>
           </div>
           <dl className="hero-facts" style={{ "--d": ".36s" } as CSSProperties}>
@@ -175,7 +175,7 @@ export default function HomePage() {
         <div style={{ "--line": "#335595" } as CSSProperties}>
           <h2 className="display-3">Você ensina?</h2>
           <p>Educadores, guias e pesquisadores podem colaborar com aulas, materiais e saídas de campo.</p>
-          <Link href="/cadastro/professor" className="text-link text-lg">Quero ensinar na ECOTUCA</Link>
+          <Link href="/cadastro#professor" className="text-link text-lg">Quero ensinar na ECOTUCA</Link>
         </div>
         <div style={{ "--line": "#E9635D" } as CSSProperties}>
           <h2 className="display-3">Quer ser parceiro?</h2>

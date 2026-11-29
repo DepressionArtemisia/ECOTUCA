@@ -4,10 +4,11 @@ import { RichPageHeader } from "@/components/layout/rich-page-header";
 
 export const metadata: Metadata = { title: "Termos de uso | ECOTUCA" };
 const rules = [
-  "Use seus próprios dados na inscrição. A coordenação avalia o pedido antes de liberar o acesso.",
+  "Quando houver inscrições abertas, forneça dados corretos e guarde o protocolo. O protocolo confirma o recebimento. O acesso depende da análise da coordenação e das orientações da turma.",
   "Mantenha sua senha em segurança e saia da conta ao terminar de usar um aparelho compartilhado.",
   "Respeite alunos, professores e moradores. Compartilhe fotos, vídeos e materiais somente quando houver autorização.",
-  "Siga as orientações da turma para entregas, avaliações e certificação. Confirme com a equipe as condições de cada visita."
+  "Siga as orientações da turma para entregas, avaliações e certificação. Consulte os critérios comunicados pela coordenação.",
+  "Os roteiros no site apresentam propostas de percurso. A realização de uma visita depende de validação local e confirmação da equipe."
 ];
 
 export default function TermosPage() {
