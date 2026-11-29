@@ -6,7 +6,8 @@ import { EcoButton } from "@/components/brand/eco-button";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
 export function PasswordForm({ reset = false }: { reset?: boolean }) {
-  const [recovery, setRecovery] = useState<"checking" | "ready" | "unavailable">("checking");
+  const [recovery, setRecovery] = useState<"checking" | "confirm" | "ready" | "unavailable">("checking");
+  const [mailToken, setMailToken] = useState<{ hash: string; invite: boolean } | null>(null);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [saved, setSaved] = useState(false);
@@ -16,6 +17,13 @@ export function PasswordForm({ reset = false }: { reset?: boolean }) {
 
   useEffect(() => {
     if (!reset) return;
+    const fragment = new URLSearchParams(window.location.hash.slice(1));
+    const token = fragment.get("invite") || fragment.get("recovery");
+    if (token && /^[a-f\d]{32,128}$/i.test(token)) {
+      setMailToken({ hash: token, invite: fragment.has("invite") });
+      setRecovery("confirm");
+      return;
+    }
     const supabase = createSupabaseBrowserClient();
     if (!supabase) {
       setRecovery("unavailable");
@@ -38,6 +46,24 @@ export function PasswordForm({ reset = false }: { reset?: boolean }) {
       subscription.unsubscribe();
     };
   }, [reset]);
+
+  async function confirmLink() {
+    if (!mailToken || busy) return;
+    const supabase = createSupabaseBrowserClient();
+    if (!supabase) return;
+    setBusy(true);
+    try {
+      const { data, error } = await supabase.auth.verifyOtp({ token_hash: mailToken.hash, type: "recovery" });
+      if (error || !data.session) throw error ?? new Error("Session unavailable");
+      window.history.replaceState(null, "", window.location.pathname);
+      setMailToken(null);
+      setRecovery("ready");
+    } catch {
+      setRecovery("unavailable");
+    } finally {
+      setBusy(false);
+    }
+  }
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -77,6 +103,12 @@ export function PasswordForm({ reset = false }: { reset?: boolean }) {
   }
 
   if (reset && recovery === "checking") return <p className="mt-5" role="status">Verificando o link…</p>;
+  if (reset && recovery === "confirm") return (
+    <div className="mt-5 space-y-3">
+      <p>Confirme o pedido para continuar com segurança.</p>
+      <EcoButton type="button" onClick={confirmLink} disabled={busy}>{mailToken?.invite ? "Confirmar convite" : "Confirmar recuperação"}</EcoButton>
+    </div>
+  );
   if (reset && recovery === "unavailable") {
     return <p className="mt-5">Este link está inválido ou expirado. <Link href="/recuperar-senha" className="underline underline-offset-4">Solicite outro link</Link>.</p>;
   }

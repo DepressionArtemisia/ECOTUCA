@@ -1,5 +1,9 @@
 # AI Handoff
 
+## Fluxo oficial de e-mail e inscrições
+
+O SMTP da Hostinger atende os e-mails do site e o Supabase Auth. Use o [roteiro de operação](docs/production-platform/SIGNUP_EMAIL_OPERATIONS.md) para atualizar a fila, os modelos, o SMTP ou a configuração de abertura. O Gmail da coordenação recebe alertas resumidos. As respostas do formulário são lidas no painel autenticado.
+
 ## Transparência das inscrições
 
 A página `/cadastro` usa `signupAvailability()` no servidor e é a entrada pública dos botões de participação. Os textos públicos são preliminares e as decisões ainda abertas estão nos [itens de lançamento](docs/progress-reports/STEP_30_PRONTIDAO_SITE_OFICIAL.md).

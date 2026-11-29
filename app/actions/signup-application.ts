@@ -1,8 +1,11 @@
 "use server";
 
 import { z } from "zod";
+import { createHmac } from "node:crypto";
+import { isIP } from "node:net";
+import { headers } from "next/headers";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
-import { getInvalidFields, isVisible } from "@/lib/data/signup-fields";
+import { getInvalidFields, isVisible, studentEligibilityIssue } from "@/lib/data/signup-fields";
 import { studentSections } from "@/lib/data/student-signup-fields";
 import { teacherSections } from "@/lib/data/teacher-signup-fields";
 import { guideSections } from "@/lib/data/guide-signup-fields";
@@ -36,6 +39,8 @@ export async function submitSignupApplication(input: SignupApplicationInput): Pr
   const { id, role, data } = parsed.data;
   const fields = formSections[role].flatMap((section) => [...section.fields]);
   if (getInvalidFields(fields, data).length) return invalid;
+  const eligibilityIssue = role === "student" ? studentEligibilityIssue(data) : null;
+  if (eligibilityIssue) return { ...invalid, message: eligibilityIssue };
   const payload = Object.fromEntries(fields.filter((field) => isVisible(field, data) && data[field.name] !== undefined)
     .map(({ name }) => [name, typeof data[name] === "string" ? data[name].trim() : data[name]]));
 
@@ -48,33 +53,29 @@ export async function submitSignupApplication(input: SignupApplicationInput): Pr
   }
 
   const supabase = createSupabaseAdminClient();
-  if (!supabase) return { ok: false, mode: "supabase", message: "As inscrições estão temporariamente indisponíveis." };
+  const fingerprintKey = process.env.ECOTUCA_SIGNUP_FINGERPRINT_KEY;
+  const clientIp = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim();
+  if (!supabase || !fingerprintKey || !clientIp || !isIP(clientIp)) {
+    return { ok: false, mode: "supabase", message: "As inscrições estão temporariamente indisponíveis." };
+  }
+  if (role === "guide" || role === "tourist") return invalid;
 
-  const { data: inserted, error } = await supabase.from("signup_applications").upsert({
-    id,
-    role,
-    status: "pending",
-    applicant_name: String(payload.nomeCompleto).trim(),
-    applicant_email: String(payload.email).trim().toLowerCase(),
-    applicant_phone: typeof payload.telefone === "string" ? payload.telefone.trim() : null,
-    payload,
-    source: "public_signup",
-    policy_version: "2026-06-17",
-    consent_version: "2026-06-17"
-  }, { onConflict: "id", ignoreDuplicates: true }).select("id").maybeSingle();
+  const { data: result, error } = await supabase.rpc("submit_signup_with_receipt", {
+    p_id: id, p_role: role, p_name: String(payload.nomeCompleto),
+    p_email: String(payload.email).toLowerCase(),
+    p_phone: typeof payload.telefone === "string" ? payload.telefone : null,
+    p_payload: payload,
+    p_fingerprint: createHmac("sha256", fingerprintKey).update(clientIp).digest("hex")
+  });
   if (error) {
     return { ok: false, mode: "supabase", message: "Não foi possível enviar a inscrição. Tente novamente." };
   }
-  if (!inserted) {
-    const { data: previous } = await supabase.from("signup_applications").select("role, payload").eq("id", id).maybeSingle();
-    const samePayload = previous?.role === role && previous.payload && Object.keys(previous.payload).length === Object.keys(payload).length
-      && Object.entries(payload).every(([key, value]) => JSON.stringify(previous.payload[key]) === JSON.stringify(value));
-    if (!samePayload) return { ok: false, mode: "supabase", message: "Não foi possível confirmar o protocolo. Reabra o formulário e tente novamente." };
-  }
+  if (result === "limited") return { ok: false, mode: "supabase", message: "O limite temporário de envios foi atingido. Aguarde uma hora e tente novamente, se precisar." };
+  if (result !== "accepted") return { ok: false, mode: "supabase", message: "Não foi possível confirmar o protocolo. Reabra o formulário e tente novamente." };
   return {
     ok: true,
     mode: "supabase",
     id,
-    message: "Guarde o protocolo e aguarde o retorno da coordenação pelo contato informado. O acesso é criado depois da análise."
+    message: "Guarde o protocolo. Enviaremos um comprovante ao e-mail informado. O acesso é liberado pela coordenação após a análise."
   };
 }

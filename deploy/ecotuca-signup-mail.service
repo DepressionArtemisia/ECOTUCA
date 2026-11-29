@@ -1,0 +1,12 @@
+[Unit]
+Description=ECOTUCA transactional signup email
+After=docker.service network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/ecotuca/mail/signup-mail.py
+TimeoutStartSec=240
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true

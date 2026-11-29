@@ -16,6 +16,7 @@ export type SignupApplicationQueueItem = {
   phone: string;
   submittedAt: string;
   highlight: string;
+  guardianConfirmationRequired: boolean;
   answers: { name: string; label: string; value: string }[];
 };
 
@@ -57,6 +58,7 @@ function toQueueItem(row: SignupApplicationRow): SignupApplicationQueueItem {
     phone: row.applicant_phone ?? "",
     submittedAt: row.submitted_at ?? "",
     highlight: getHighlight(row.payload),
+    guardianConfirmationRequired: row.role === "student" && row.payload?.menorIdade === "Sim",
     answers: (sections[row.role] ?? []).flatMap(({ fields }) => fields.flatMap(({ name, label }) => {
       if (contactFields.has(name)) return [];
       const value = row.payload?.[name];

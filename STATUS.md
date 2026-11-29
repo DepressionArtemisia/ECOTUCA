@@ -1,5 +1,9 @@
 # Status
 
+## Inscrições e e-mail institucional
+
+O fluxo registra o protocolo e enfileira comprovante, alerta à coordenação, convite ou retorno. A idade mínima para aluno é 16 anos. Aos 16 ou 17, a coordenação deve confirmar a participação com o responsável. Consulte o [roteiro de operação](docs/production-platform/SIGNUP_EMAIL_OPERATIONS.md) e o [relatório da rodada](docs/progress-reports/STEP_31_EMAIL_INSCRICOES.md).
+
 ## Transparência das inscrições
 
 A página pública de inscrições mostra a situação atual antes da escolha de perfil. Os avisos de privacidade e uso descrevem as funções já implementadas. A abertura depende das definições da coordenação e da validação do e-mail. Veja os [itens de lançamento](docs/progress-reports/STEP_30_PRONTIDAO_SITE_OFICIAL.md).

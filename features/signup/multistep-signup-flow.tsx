@@ -10,7 +10,7 @@ import { ConsentCheckbox } from "@/components/forms/consent-checkbox";
 import { FormStepper } from "@/components/forms/form-stepper";
 import { SignupReviewCard } from "@/components/forms/signup-review-card";
 import { Badge } from "@/components/ui/badge";
-import { getInvalidFields, isRequired, isVisible, type SignupData, type SignupField, type SignupRole, type SignupSection, type SignupValue } from "@/lib/data/signup-fields";
+import { getInvalidFields, isRequired, isVisible, studentEligibilityIssue, type SignupData, type SignupField, type SignupRole, type SignupSection, type SignupValue } from "@/lib/data/signup-fields";
 
 function makeInitialData(sections: SignupSection[]) {
   return sections.reduce<SignupData>((acc, section) => {
@@ -239,6 +239,11 @@ export function MultistepSignupFlow({
   function continueToNextStep() {
     if (!requiredReady) {
       setStepError(`Confira os campos: ${missingFields.map((field) => field.label).join(", ")}.`);
+      return;
+    }
+    const eligibilityIssue = applicationRole === "student" ? studentEligibilityIssue(data) : null;
+    if (eligibilityIssue) {
+      setStepError(eligibilityIssue);
       return;
     }
     setStepError("");
