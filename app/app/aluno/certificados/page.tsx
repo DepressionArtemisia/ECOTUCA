@@ -2,8 +2,11 @@ import { Award, QrCode } from "lucide-react";
 import { AppShell } from "@/components/layout/app-shell";
 import { PerifaCard } from "@/components/brand/perifa-card";
 import { Badge } from "@/components/ui/badge";
+import { AccountCertificates } from "@/features/auth/account-records";
+import { shouldEnforceAppAccess } from "@/lib/auth/runtime";
 
 export default function CertificatesPage() {
+  if (shouldEnforceAppAccess()) return <AppShell title="Certificados"><AccountCertificates /></AppShell>;
   return (
     <AppShell title="Certificados">
       <section className="mx-auto max-w-5xl">

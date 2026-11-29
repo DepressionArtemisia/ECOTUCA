@@ -14,6 +14,7 @@
 - Um PDF válido é armazenado com caminho privado e registrado para consulta pelo admin. O reenvio do mesmo arquivo na mesma seleção reutiliza o mesmo identificador. O admin baixa pela sessão, sujeito às regras do Storage.
 - As páginas de trilha e aula consultam a matrícula e resolvem UUIDs reais no modo aplicado. O player continua atendendo vídeo do YouTube e a aula pode mostrar material textual.
 - Quando a configuração de recuperação por e-mail está inativa, o site informa a indisponibilidade. A interface de troca de senha usa o mínimo de 12 caracteres configurado no Auth.
+- Notificações e certificados da conta usam os registros do Supabase. O relatório da coordenação exporta os totais atuais em CSV. A série mensal continua indisponível e os exemplos ficam no modo de demonstração.
 
 ## Homologação
 
