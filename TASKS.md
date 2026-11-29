@@ -8,7 +8,9 @@
 - [x] Abrir trilhas e aulas reais a partir de UUIDs de matrícula.
 - [ ] Provisionar a caixa de atendimento, configurar SMTP e testar recuperação real.
 - [ ] Abrir inscrições após validar o atendimento, a coleta de dados e a proteção contra envios automatizados.
-- [ ] Homologar turmas e conectar atividades, devolutivas, certificados e relatórios às suas respectivas bases.
+- [x] Exibir notificações e certificados reais e exportar os totais da coordenação.
+- [ ] Ativar a migração de turmas em operação de banco própria e conectar atividades e devolutivas.
+- [ ] Implementar emissão de certificados e série mensal de relatórios.
 
 ## Domínio oficial e redesign Morro de cor
 

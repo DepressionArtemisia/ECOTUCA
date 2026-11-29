@@ -2,10 +2,13 @@ import { AdminShell } from "@/components/layout/admin-shell";
 import { Badge } from "@/components/ui/badge";
 import { ReportActions } from "@/features/admin/report-actions";
 import { adminReportRows, adminReportSnapshots } from "@/lib/mock-data/ecotuca";
+import { CurrentReport } from "@/features/admin/current-report";
+import { shouldEnforceAppAccess } from "@/lib/auth/runtime";
 
 const columns = ["Período", "Alunos", "Aulas concluídas", "Certificados", "Aprovações pendentes", "Suporte"];
 
 export default function AdminReportsPage() {
+  if (shouldEnforceAppAccess()) return <AdminShell><CurrentReport /></AdminShell>;
   return (
     <AdminShell>
       <div className="workspace-grid">

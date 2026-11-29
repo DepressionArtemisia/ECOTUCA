@@ -54,7 +54,7 @@ export async function loadStudentOverview(userId: string): Promise<StudentOvervi
       .order("created_at", { ascending: false }).limit(4)
   ]);
 
-  if (enrollments.error || progress.error) {
+  if (enrollments.error || progress.error || certificates.error || notifications.error) {
     return { state: "error", message: "Não foi possível carregar suas trilhas agora." };
   }
 

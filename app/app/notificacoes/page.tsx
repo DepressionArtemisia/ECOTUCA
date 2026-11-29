@@ -1,8 +1,11 @@
 import { AppShell } from "@/components/layout/app-shell";
 import { Badge } from "@/components/ui/badge";
 import { notices } from "@/lib/mock-data/ecotuca";
+import { AccountNotices } from "@/features/auth/account-records";
+import { shouldEnforceAppAccess } from "@/lib/auth/runtime";
 
 export default function NotificationsPage() {
+  if (shouldEnforceAppAccess()) return <AppShell title="Notificações"><AccountNotices /></AppShell>;
   return (
     <AppShell title="Notificações">
       <section className="mx-auto max-w-4xl">
