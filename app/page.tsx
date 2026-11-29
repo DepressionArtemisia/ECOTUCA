@@ -62,7 +62,7 @@ const places = [
 ];
 
 const steps = [
-  { step: "#E9635D", stepText: "#B8433E", title: "Faça sua inscrição", text: "Conte quem você é, onde mora e quanto tempo tem por semana para estudar." },
+  { step: "#E9635D", stepText: "#B8433E", title: "Confira as inscrições", text: "Quando houver inscrições abertas, apresente seu vínculo com o território e sua disponibilidade." },
   { step: "#FCC224", stepText: "#9A6B00", title: "Aguarde a análise", text: "A coordenação lê cada inscrição e responde pelo contato que você informou." },
   { step: "#335595", stepText: "#335595", title: "Estude e pratique", text: "Aulas curtas na plataforma, atividades no território e devolutiva de quem ensina." },
   { step: "#2ACCB5", stepText: "#0F7A6B", title: "Conclua a trilha", text: "A coordenação orienta sobre os critérios de certificação da turma." }
@@ -92,7 +92,7 @@ export default function HomePage() {
           <dl className="hero-facts" style={{ "--d": ".36s" } as CSSProperties}>
             <div><dt>Para quem</dt><dd>Jovens do Complexo do Alemão e arredores</dd></div>
             <div><dt>Como entrar</dt><dd>Inscrição online e análise da coordenação</dd></div>
-            <div><dt>Ao concluir</dt><dd>Certificado de cada trilha concluída</dd></div>
+            <div><dt>Ao concluir</dt><dd>Certificação conforme as regras da turma</dd></div>
           </dl>
         </div>
         <figure>
