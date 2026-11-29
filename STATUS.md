@@ -1,5 +1,9 @@
 # Status
 
+## Morro de cor e domínio oficial
+
+O redesign do Claude foi integrado ao checkout com a home editorial, a navegação móvel e os painéis. O domínio confirmado é `ecotuca.com.br`. O SEO usa esse endereço em URLs canônicas, redes sociais, robots e sitemap. A operação DNS, HTTPS e Auth segue [DEPLOY.md](DEPLOY.md#configurar-ecotucacombr). Os estados de inscrição, e-mail e banco dependem dos passos próprios registrados no [relatório da rodada](docs/progress-reports/STEP_28_REDESIGN_DOMINIO_BANCO.md).
+
 ## VPS e entrega contínua — 26/11/2026
 
 O runbook em [DEPLOY.md](DEPLOY.md) documenta o endereço temporário da Hostinger, o stack Supabase dedicado, a publicação por commit e a troca futura de domínio. Auth exige perfil aprovado. O ensaio na VPS confirmou login HTTPS, revisão auditada, isolamento do Storage e restauração do dump em banco descartável. SMTP e abertura de inscrições seguem a homologação operacional. Evidências em [STEP 26](docs/progress-reports/STEP_26_PUBLICACAO_VPS.md).

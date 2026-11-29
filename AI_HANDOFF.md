@@ -1,5 +1,9 @@
 # AI Handoff
 
+## Morro de cor e ecotuca.com.br
+
+Veja o [relatório da rodada](docs/progress-reports/STEP_28_REDESIGN_DOMINIO_BANCO.md) e [DEPLOY.md](DEPLOY.md#configurar-ecotucacombr). Para SEO, `lib/seo.ts` centraliza o domínio oficial e os metadados. O release recebe a URL de Auth de `/opt/ecotuca/host.env`. Migrações de banco continuam em operação própria.
+
 ## Continuidade do deploy — 26/11/2026
 
 Inicie por [DEPLOY.md](DEPLOY.md). O checkout usa GitHub Actions para verificar PRs e publicar `main` na VPS. Compare o SHA do workflow com `/api/health`. Para o Treyar ou outro agente, o fluxo é branch, commit, PR, validação e integração. Segredos ficam no ambiente GitHub e nas configurações privadas da VPS.

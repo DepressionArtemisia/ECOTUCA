@@ -1,5 +1,12 @@
 # Tasks
 
+## Domínio oficial e redesign Morro de cor
+
+- [x] Integrar o redesign e definir SEO para `ecotuca.com.br`.
+- [ ] Confirmar DNS, HTTPS, redirecionamentos e SHA público no domínio oficial.
+- [ ] Homologar e aplicar a migração de turmas em operação de banco própria.
+- [ ] Integrar telas de aula e trilha aos UUIDs reais apresentados no painel do aluno.
+
 ## Publicação na VPS — 26/11/2026
 
 - [x] Versionar Dockerfile, entrega contínua, backup local e runbook para mudança de operador.
