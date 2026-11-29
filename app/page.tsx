@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 import { PublicShell } from "@/components/layout/public-shell";
 import { TerritoryStack } from "@/components/brand/territory-stack";
 import { getMediaAsset } from "@/lib/mock-data/media-assets";
-import { canonicalOrigin, pageMetadata, siteDescription, siteTitle } from "@/lib/seo";
+import { canonicalOrigin, pageMetadata, siteDescription, siteTitle, socialImage } from "@/lib/seo";
 
 export const metadata = pageMetadata("/", siteTitle, siteDescription);
 
@@ -14,7 +14,20 @@ const website = {
   name: "ECOTUCA",
   url: canonicalOrigin,
   description: siteDescription,
-  inLanguage: "pt-BR"
+  inLanguage: "pt-BR",
+  publisher: {
+    "@type": "Organization",
+    "@id": `${canonicalOrigin}/#ecotuca`,
+    name: "ECOTUCA",
+    alternateName: "Escola de Ecoturismo do Complexo do Alemão",
+    url: canonicalOrigin,
+    logo: new URL(socialImage.url, canonicalOrigin).href,
+    areaServed: {
+      "@type": "Place",
+      name: "Complexo do Alemão",
+      containedInPlace: { "@type": "City", name: "Rio de Janeiro" }
+    }
+  }
 };
 
 const panorama = getMediaAsset("complexo-alemao-panorama");
