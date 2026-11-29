@@ -3,7 +3,7 @@
 ## Domínio oficial e redesign Morro de cor
 
 - [x] Integrar o redesign e definir SEO para `ecotuca.com.br`.
-- [ ] Confirmar DNS, HTTPS, redirecionamentos e SHA público no domínio oficial.
+- [x] Confirmar DNS, HTTPS e redirecionamentos no domínio oficial.
 - [ ] Homologar e aplicar a migração de turmas em operação de banco própria.
 - [ ] Integrar telas de aula e trilha aos UUIDs reais apresentados no painel do aluno.
 

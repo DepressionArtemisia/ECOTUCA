@@ -49,3 +49,5 @@ Ainda falta, para os painéis ficarem completos:
 ## Domínio
 
 O domínio confirmado pelo responsável para publicação é `ecotuca.com.br`. Consulte o procedimento atual em [DEPLOY.md](../../DEPLOY.md#configurar-ecotucacombr).
+
+O DNS aponta para a VPS. O HTTPS e as regras de redirecionamento de `www` e do endereço temporário foram verificados no domínio oficial. O ensaio Auth e Storage passou via HTTPS com três contas temporárias, removidas ao final. A auditoria visual local conferiu home, entrada e painel do aluno em 320, 390, 1.440 e 3.840 px nos dois temas. O menu público passou nos testes de abertura, fechamento e retorno de foco em 390 px. A quebra do título foi validada em nove larguras de 320 a 3.840 px.

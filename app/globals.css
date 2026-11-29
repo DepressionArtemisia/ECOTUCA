@@ -393,6 +393,8 @@ html { scroll-behavior: smooth; scroll-padding-top: calc(5.25rem + env(safe-area
 }
 
 .hero { display: grid; gap: clamp(2.5rem, 5vw, 4.5rem); align-items: center; padding-block: clamp(1.5rem, 5vw, 4.5rem) clamp(3.5rem, 8vw, 7rem); }
+.hero-copy { container-type: inline-size; }
+.hero .home-title { font-size: clamp(2.75rem, 18cqi, 8.6rem); }
 .hero-kicker { color: var(--link-text); font-weight: 700; font-size: clamp(.95rem, 1.2vw, 1.05rem); }
 .hero-lead { max-width: 33em; margin-top: 1.6rem; font-size: clamp(1.06rem, 1.5vw, 1.3rem); line-height: 1.55; }
 .hero-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1.25rem 1.5rem; margin-top: clamp(2rem, 4vw, 3.25rem); padding-top: 1.6rem; border-top: 2px solid var(--foreground); }

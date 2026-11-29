@@ -68,7 +68,7 @@ export default function HomePage() {
       <section className="site-container hero" aria-labelledby="titulo">
         <div className="hero-copy">
           <p className="hero-kicker" style={{ "--d": ".05s" } as CSSProperties}>Escola de Ecoturismo do Complexo do Alemão</p>
-          <h1 id="titulo" className="home-title" style={{ "--d": ".12s" } as CSSProperties}>O território ensina.</h1>
+          <h1 id="titulo" className="home-title" style={{ "--d": ".12s" } as CSSProperties}>O território<br />ensina.</h1>
           <p className="hero-lead" style={{ "--d": ".2s" } as CSSProperties}>
             A ECOTUCA forma jovens do Alemão para receber quem chega: ler a paisagem, cuidar do grupo e contar a história do lugar com a própria voz. As aulas ficam na plataforma. A prática acontece nas ruas, mirantes e trilhas do bairro.
           </p>
