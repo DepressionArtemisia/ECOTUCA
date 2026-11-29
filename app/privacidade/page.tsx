@@ -7,6 +7,7 @@ export const metadata: Metadata = { title: "Privacidade | ECOTUCA" };
 const contents = [
   { title: "Inscrição e acompanhamento", body: "Os formulários pedem dados de contato, disponibilidade e informações necessárias para avaliar a inscrição e organizar a turma. Para menores de idade, o formulário também solicita o contato de um responsável." },
   { title: "Rascunho no navegador", body: "Ao escolher salvar seu rascunho, os dados ficam neste navegador. Em um aparelho compartilhado, use a opção Limpar rascunho quando terminar." },
+  { title: "Medição de visitas", body: "Se você permitir, usamos o Google Analytics para medir o uso das páginas públicas. Você pode alterar sua escolha em Preferências de privacidade no rodapé." },
   { title: "Imagem e materiais", body: "A equipe trata autorizações de uso de imagem separadamente. Antes de enviar um material, confira se você tem permissão para compartilhar o conteúdo." },
   { title: "Dúvidas sobre seus dados", body: "Use o canal da coordenação para perguntar sobre o uso de suas informações ou a correção de dados de cadastro." }
 ];
