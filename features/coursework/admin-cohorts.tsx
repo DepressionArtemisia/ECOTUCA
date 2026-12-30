@@ -5,6 +5,7 @@ import { useState, type FormEvent } from "react";
 import { EcoButton } from "@/components/brand/eco-button";
 import { useAuth } from "@/features/auth/auth-provider";
 import { addCohortMember, createCohort, listCohortOptions, listCohorts } from "@/lib/data/coursework";
+import { CohortProgress } from "./cohort-progress";
 import { CourseworkState } from "./coursework-state";
 
 export function AdminCohorts() {
@@ -90,6 +91,7 @@ export function AdminCohorts() {
           {query.data.cohorts.map((cohort) => <li className="py-3" key={cohort.id}>
             <p className="font-bold [overflow-wrap:anywhere]">{cohort.name}</p>
             <p className="text-sm text-[var(--muted)]">{cohort.students} {cohort.students === 1 ? "aluno ativo" : "alunos ativos"} · {cohort.teachers} {cohort.teachers === 1 ? "professor" : "professores"}</p>
+            {cohort.students > 0 && <details><summary className="inline-action cursor-pointer text-sm">Ver progresso</summary><CohortProgress cohort={cohort.id} /></details>}
           </li>)}
         </ul> : <p className="mt-3 text-[var(--muted)]">Nenhuma turma cadastrada.</p>}
       </section>

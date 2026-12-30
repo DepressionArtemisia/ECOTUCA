@@ -90,7 +90,8 @@ export function StudentDashboard() {
             ) : (
               <section className="brand-card p-6 lg:col-span-2">
                 <h2 className="display-3">Todas as aulas concluídas.</h2>
-                <p className="mt-3 text-[var(--muted)]">A coordenação confere as etapas e libera o certificado.</p>
+                <p className="mt-3 text-[var(--muted)]">Abra a trilha para emitir seu certificado ou acompanhar o que está com o professor.</p>
+                <Link href="/app/aluno/trilhas" className="cta-primary cta-compact mt-4">Abrir minhas trilhas</Link>
               </section>
             )}
             <Notices notices={overview.notices} />

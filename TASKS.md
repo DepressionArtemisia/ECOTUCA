@@ -1,5 +1,15 @@
 # Tasks
 
+## Curso completo
+
+- [x] Atividades variadas, revisões, provas, projeto e conclusão de aulas.
+- [x] Certificado com nome, código e conferência pública.
+- [x] Conversas entre aluno, professor e coordenação.
+- [ ] Aplicar `20261230_curso_completo.sql` em produção com backup e depois publicar a interface.
+- [ ] Repetir login e envio de arquivos com o Supabase da VPS.
+- [ ] Confirmar com a coordenação a carga horária e o texto do certificado.
+- [ ] Importar e publicar o curso final e criar a primeira turma.
+
 ## Prontidão do site oficial
 
 - [x] Exibir o estado real das inscrições e informar o significado do protocolo.
@@ -20,7 +30,8 @@
 - [x] Exibir notificações e certificados reais e exportar os totais da coordenação.
 - [x] Conectar gestão de turmas, atividades escritas e devolutivas aos dados da plataforma.
 - [ ] Definir formatos e regras caso as entregas pedagógicas passem a aceitar anexos.
-- [ ] Implementar emissão de certificados e série mensal de relatórios.
+- [x] Implementar emissão de certificados.
+- [ ] Implementar série mensal de relatórios.
 
 ## Domínio oficial e redesign Morro de cor
 

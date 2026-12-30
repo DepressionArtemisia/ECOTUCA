@@ -1,5 +1,9 @@
 # Status
 
+## Curso completo
+
+Aulas, atividades, provas, mensagens e certificado estão prontos na branch `claude/curso-completo` e verificados em ambiente isolado. Produção ainda não recebeu a migração nem a interface. Veja o [relatório](docs/progress-reports/STEP_33_CURSO_COMPLETO.md).
+
 ## Auditoria do fluxo pedagógico
 
 A coordenação pode criar turmas e vincular perfis aprovados. O professor publica atividades e registra devolutivas. O aluno envia respostas escritas, recebe avisos e consulta o retorno no painel. Veja os testes e dependências em [STEP 32](docs/progress-reports/STEP_32_AUDITORIA_FLUXO_PEDAGOGICO.md).
