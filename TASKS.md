@@ -3,8 +3,18 @@
 ## Login com Google
 
 - [x] Acessar o projeto do Google Cloud com a conta institucional após a verificação em duas etapas.
-- [ ] Concluir a configuração da aplicação no Google Auth Platform e criar o cliente OAuth.
+- [x] Concluir a configuração da aplicação no Google Auth Platform e criar o cliente OAuth.
 - [ ] Ativar o provedor no Supabase, validar o fluxo com perfis aprovados e liberar a flag de produção.
+
+## Curso completo
+
+- [x] Atividades variadas, revisões, provas, projeto e conclusão de aulas.
+- [x] Certificado com nome, código e conferência pública.
+- [x] Conversas entre aluno, professor e coordenação.
+- [ ] Aplicar `20261230_curso_completo.sql` em produção com backup e depois publicar a interface.
+- [ ] Repetir login e envio de arquivos com o Supabase da VPS.
+- [ ] Confirmar com a coordenação a carga horária e o texto do certificado.
+- [ ] Importar e publicar o curso final e criar a primeira turma.
 
 ## Prontidão do site oficial
 
@@ -26,7 +36,8 @@
 - [x] Exibir notificações e certificados reais e exportar os totais da coordenação.
 - [x] Conectar gestão de turmas, atividades escritas e devolutivas aos dados da plataforma.
 - [ ] Definir formatos e regras caso as entregas pedagógicas passem a aceitar anexos.
-- [ ] Implementar emissão de certificados e série mensal de relatórios.
+- [x] Implementar emissão de certificados.
+- [ ] Implementar série mensal de relatórios.
 
 ## Domínio oficial e redesign Morro de cor
 

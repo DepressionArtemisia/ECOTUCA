@@ -36,7 +36,7 @@ type LessonRow = { id: string; title: string; duration_minutes: number | null; o
 type ModuleRow = { id: string; order_index: number; lessons: LessonRow[] | null };
 type TrackRow = { id: string; title: string; description: string | null; order_index: number; learning_modules: ModuleRow[] | null };
 type EnrollmentRow = { track_id: string; learning_tracks: TrackRow | TrackRow[] | null };
-type ProgressRow = { lesson_id: string; progress_percent: number | string | null; completed_at: string | null; last_watched_at: string | null };
+type ProgressRow = { lesson_id: string; status: string; progress_percent: number | string | null; completed_at: string | null; last_watched_at: string | null };
 
 export async function loadStudentOverview(userId: string): Promise<StudentOverview> {
   const supabase = createSupabaseBrowserClient();
@@ -47,7 +47,7 @@ export async function loadStudentOverview(userId: string): Promise<StudentOvervi
       .select("track_id, learning_tracks(id, title, description, order_index, learning_modules(id, order_index, lessons(id, title, duration_minutes, order_index, status)))")
       .eq("user_id", userId),
     supabase.from("lesson_progress")
-      .select("lesson_id, progress_percent, completed_at, last_watched_at")
+      .select("lesson_id, status, progress_percent, completed_at, last_watched_at")
       .eq("user_id", userId),
     supabase.from("certificates").select("id", { count: "exact", head: true }).eq("user_id", userId),
     supabase.from("notifications").select("id, title, message, read_at").eq("user_id", userId)
@@ -84,6 +84,7 @@ export async function loadStudentOverview(userId: string): Promise<StudentOvervi
       const row = progressByLesson.get(lesson.id);
       const percent = Math.round(Number(row?.progress_percent ?? 0));
       if (row?.completed_at) { completed += 1; return; }
+      if (row?.status === "awaiting_review") return;
       const summary = { id: lesson.id, title: lesson.title, durationMinutes: lesson.duration_minutes ?? 0, order: position + 1, total, percent };
       next ??= summary;
       const watchedAt = row?.last_watched_at ? Date.parse(row.last_watched_at) : 0;

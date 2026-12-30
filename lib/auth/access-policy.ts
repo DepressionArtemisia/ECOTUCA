@@ -76,6 +76,14 @@ export function getAppAccessRequirement(pathname: string): AccessRequirement | n
     };
   }
 
+  if (path.startsWith("/app/mensagens")) {
+    return {
+      label: "Mensagens da formação",
+      roles: ["student", "teacher", "admin", "super_admin"],
+      statuses: approvedOnly
+    };
+  }
+
   return {
     label: "Area interna ECOTUCA",
     roles: allAppRoles,

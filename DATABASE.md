@@ -7,6 +7,7 @@ The database model includes:
 - `student_activity_logs`, `certificates`, `student_achievements`.
 - `tour_routes`, `route_bookings`, `route_favorites`, `route_reviews`.
 - `forum_topics`, `forum_replies`, `notifications`, `impact_metrics`, `media_assets`, `system_settings`.
+- Curso completo (`20261230_curso_completo.sql`): `lesson_activities`, `activity_keys`, `activity_answers`, `exam_attempts`, `lesson_materials`, `conversations`, `conversation_messages`, `conversation_reads`. `activity_keys` não tem acesso para o navegador.
 
 ## Enums
 Roles: `visitor`, `tourist`, `student`, `teacher`, `guide`, `admin`, `super_admin`.

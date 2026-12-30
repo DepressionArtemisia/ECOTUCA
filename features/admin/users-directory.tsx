@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
+import { EcoButton } from "@/components/brand/eco-button";
 import { Badge } from "@/components/ui/badge";
 import { useAuth } from "@/features/auth/auth-provider";
+import { errorText, rpc } from "@/lib/data/course";
 import { listProfiles, type ProfileListItem } from "@/lib/data/profiles";
 import type { UserRole, UserStatus } from "@/types/domain";
 
@@ -38,7 +40,7 @@ export function UsersDirectory() {
         <div>
           <p className="section-label"><span /> Coordenação</p>
           <h1 className="text-display-lg mt-2">Usuários</h1>
-          <p className="mt-3 max-w-[58ch] text-[var(--muted)]">Consulte os perfis criados e a situação de cada acesso. As decisões sobre contas pendentes ficam na fila de aprovações.</p>
+          <p className="mt-3 max-w-[58ch] text-[var(--muted)]">Consulte os perfis criados e a situação de cada acesso. As decisões sobre contas pendentes ficam na fila de aprovações. O nome do perfil é o que sai no certificado.</p>
         </div>
         <Link className="inline-action" href="/app/admin/aprovacoes">Abrir aprovações</Link>
       </header>
@@ -57,6 +59,7 @@ export function UsersDirectory() {
                     <p className="font-bold">{name}</p><p className="text-sm text-[var(--muted)]">{email}</p>
                   </div>
                   <div className="flex flex-wrap gap-2"><Badge>{roles[role]}</Badge><Badge tone={status === "approved" ? "mint" : status === "pending" ? "yellow" : "coral"}>{statuses[status]}</Badge></div>
+                  {!preview && role !== "admin" && role !== "super_admin" && <NameForm id={id} name={name} onSaved={(saved) => setProfiles((items) => items?.map((item) => item.id === id ? { ...item, name: saved } : item) ?? null)} />}
                 </li>
               ))}
             </ul>
@@ -65,4 +68,23 @@ export function UsersDirectory() {
       </section>
     </div>
   );
+}
+
+function NameForm({ id, name, onSaved }: { id: string; name: string; onSaved: (name: string) => void }) {
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (busy) return;
+    const value = String(new FormData(event.currentTarget).get("name")).trim();
+    setBusy(true);
+    try { await rpc("correct_holder_name", { p_user: id, p_name: value }); setMessage("Nome corrigido."); onSaved(value); } catch (error) { setMessage(errorText(error)); } finally { setBusy(false); }
+  }
+  return <details className="min-w-0 sm:col-span-2"><summary className="inline-action cursor-pointer text-sm">Corrigir nome<span className="sr-only"> de {name}</span></summary>
+    <form method="post" onSubmit={submit} className="mt-2 flex flex-wrap items-end gap-2">
+      <label className="block min-w-0 flex-1 basis-60 text-sm font-bold">Nome completo<input name="name" required minLength={3} maxLength={160} defaultValue={name} className="field-control mt-1 w-full" /></label>
+      <EcoButton type="submit" variant="outline" disabled={busy}>Salvar nome</EcoButton>
+    </form>
+    {message && <p role="status" className="mt-2 text-sm font-bold">{message}</p>}
+  </details>;
 }
