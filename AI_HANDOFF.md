@@ -1,5 +1,9 @@
 # AI Handoff
 
+## Login com Google
+
+A integração depende da configuração do cliente OAuth no Google Cloud, do provedor no Supabase e da flag de runtime. Consulte [STEP 34](docs/progress-reports/STEP_34_LOGIN_GOOGLE.md). O PR do curso tem operação de banco própria.
+
 ## Fluxo pedagógico oficial
 
 `lib/data/coursework.ts` concentra o acesso do navegador às turmas e avaliações. O banco exige matrícula, aplica o prazo da atividade e verifica a versão da resposta quando o professor registra uma devolutiva. As operações de preparação do banco e os testes estão em [STEP 32](docs/progress-reports/STEP_32_AUDITORIA_FLUXO_PEDAGOGICO.md).

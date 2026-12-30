@@ -1,5 +1,9 @@
 # Status
 
+## Google
+
+O login com Google está em preparação. O projeto `login-site-519315` está disponível na conta institucional. O Google Auth Platform exige a conclusão do cadastro da aplicação antes da criação do cliente OAuth. O [roteiro de ativação](docs/progress-reports/STEP_34_LOGIN_GOOGLE.md) descreve as etapas restantes.
+
 ## Auditoria do fluxo pedagógico
 
 A coordenação pode criar turmas e vincular perfis aprovados. O professor publica atividades e registra devolutivas. O aluno envia respostas escritas, recebe avisos e consulta o retorno no painel. Veja os testes e dependências em [STEP 32](docs/progress-reports/STEP_32_AUDITORIA_FLUXO_PEDAGOGICO.md).

@@ -8,6 +8,10 @@ export function createSupabaseBrowserClient() {
   if (!url || !anonKey) return null;
   if (typeof window === "undefined") return createClient(url, anonKey);
 
-  browserClient ??= createClient(url, anonKey);
+  // The singleton may be created before a client-side navigation to /entrar.
+  const legacyRecovery = window.location.pathname === "/nova-senha" && window.location.hash.includes("access_token=");
+  browserClient ??= createClient(url, anonKey, {
+    auth: { flowType: legacyRecovery ? "implicit" : "pkce", detectSessionInUrl: legacyRecovery }
+  });
   return browserClient;
 }

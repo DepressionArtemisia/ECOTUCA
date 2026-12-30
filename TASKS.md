@@ -1,5 +1,11 @@
 # Tasks
 
+## Login com Google
+
+- [x] Acessar o projeto do Google Cloud com a conta institucional após a verificação em duas etapas.
+- [ ] Concluir a configuração da aplicação no Google Auth Platform e criar o cliente OAuth.
+- [ ] Ativar o provedor no Supabase, validar o fluxo com perfis aprovados e liberar a flag de produção.
+
 ## Prontidão do site oficial
 
 - [x] Exibir o estado real das inscrições e informar o significado do protocolo.
