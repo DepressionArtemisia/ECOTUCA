@@ -2,6 +2,10 @@
 
 O botão em `/entrar` e `/login` depende de `ECOTUCA_GOOGLE_LOGIN_ENABLED=true` no runtime e do modo aplicado. A integração usa o Supabase Auth com PKCE. O retorno troca o código por uma sessão, consulta o perfil pelo UUID e aplica as mesmas regras de acesso do login por senha. O destino interno fica na sessão da aba. O cadastro direto continua bloqueado.
 
+## Sugestão automática (One Tap)
+
+`features/auth/google-one-tap.tsx` carrega o serviço de identidade do Google nas páginas `/`, `/entrar` e `/cadastro` para quem não entrou. Só funciona em `https://ecotuca.com.br` e quando o provedor está ativo em `/auth/v1/settings`. O token usa nonce e passa por `signInWithIdToken`. Quem ainda não tem acesso segue para `/cadastro` com nome e e-mail preenchidos, guardados apenas na aba. O navegador decide a posição e se a sugestão aparece.
+
 ## Google Cloud
 
 1. Acesse o projeto institucional [LOGIN SITE](https://console.cloud.google.com/auth/overview?project=login-site-519315). Conclua o cadastro da aplicação, incluindo o aceite da política de dados pelo responsável pela conta.

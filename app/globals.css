@@ -561,3 +561,16 @@ a.trail-link:hover { background: var(--surface-alt); }
   .certificate-frame { position: fixed; inset: 0; width: 297mm; height: 209mm; }
   .certificate { border: 0; width: 297mm; height: 209mm; aspect-ratio: auto; }
 }
+
+/* Botão do Google: cores, borda e espaços das regras de marca. */
+.google-button {
+  display: flex; width: 100%; min-height: 48px; align-items: center; justify-content: center; gap: 10px;
+  padding: 10px 12px; border: 1px solid #747775; border-radius: 999px; background: #fff; color: #1f1f1f;
+  font: 500 1rem/1.25rem "Google Sans", Roboto, Arial, sans-serif; transition: box-shadow .15s, background-color .15s;
+}
+.google-button:hover:not(:disabled) { background: #f8faff; box-shadow: 0 1px 3px rgb(60 64 67 / .3); }
+.google-button:disabled { cursor: default; opacity: .6; }
+.dark .google-button { background: #131314; border-color: #8e918f; color: #e3e3e3; }
+.dark .google-button:hover:not(:disabled) { background: #1f1f20; }
+.form-divider { display: flex; align-items: center; gap: .75rem; margin-top: 1.25rem; color: var(--muted); font-size: .875rem; }
+.form-divider::before, .form-divider::after { content: ""; flex: 1; height: 1px; background: var(--border-soft); }

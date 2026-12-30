@@ -5,6 +5,7 @@ import { BrandLogo } from "@/components/brand/brand-logo";
 import { BrandStripe } from "@/components/brand/brand-stripe";
 import { ThemeToggle } from "@/components/brand/theme-toggle";
 import { NavigationMenu, MenuIcon } from "@/components/layout/navigation-menu";
+import { GoogleOneTap } from "@/features/auth/google-one-tap";
 import { AnalyticsPreferences } from "@/components/layout/analytics-preferences";
 
 const navigation = [
@@ -63,6 +64,7 @@ const footerSections = [
 export function PublicShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="public-shell">
+      <GoogleOneTap />
       <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
       <header className="site-header">
         <BrandStripe />

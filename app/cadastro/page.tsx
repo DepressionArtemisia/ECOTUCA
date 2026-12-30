@@ -3,6 +3,7 @@ import Link from "next/link";
 import { PublicShell } from "@/components/layout/public-shell";
 import { RichPageHeader } from "@/components/layout/rich-page-header";
 import { buttonVariants } from "@/components/ui/button";
+import { GoogleWelcome } from "@/features/signup/google-welcome";
 import { signupAvailability } from "@/lib/data/signup-availability";
 
 export const metadata = pageMetadata("/cadastro", "Como se inscrever na ECOTUCA | Alunos e professores", "Entenda como funciona a inscrição para estudar ou ensinar na escola de ecoturismo do Complexo do Alemão.");
@@ -20,6 +21,7 @@ export default function RegisterPage() {
     <PublicShell>
       <div className="site-container space-y-5 py-9 sm:py-14">
         <RichPageHeader eyebrow="Inscrições" title="Como você quer participar?" description="Conheça as formas de participar da formação da ECOTUCA." />
+        <GoogleWelcome open={!closed} />
         <section className="brand-card space-y-2 p-5 sm:p-7" aria-labelledby="situacao-inscricoes">
           <h2 className="text-card-title" id="situacao-inscricoes">{closed ? "Inscrições temporariamente fechadas" : availability === "preview" ? "Inscrições em demonstração" : "Inscrições abertas"}</h2>
           <p className="max-w-[66ch] text-[var(--muted)]">
