@@ -4,14 +4,15 @@
 
 - [x] Acessar o projeto do Google Cloud com a conta institucional após a verificação em duas etapas.
 - [x] Concluir a configuração da aplicação no Google Auth Platform e criar o cliente OAuth.
-- [ ] Ativar o provedor no Supabase, validar o fluxo com perfis aprovados e liberar a flag de produção.
+- [x] Ativar o provedor no Supabase e liberar a flag de produção.
+- [ ] Validar o primeiro acesso com um perfil aprovado e publicar o aplicativo no Google Auth Platform.
 
 ## Curso completo
 
 - [x] Atividades variadas, revisões, provas, projeto e conclusão de aulas.
 - [x] Certificado com nome, código e conferência pública.
 - [x] Conversas entre aluno, professor e coordenação.
-- [ ] Aplicar `20261230_curso_completo.sql` em produção com backup e depois publicar a interface.
+- [x] Aplicar `20261230_curso_completo.sql` em produção com backup e depois publicar a interface.
 - [ ] Repetir login e envio de arquivos com o Supabase da VPS.
 - [ ] Confirmar com a coordenação a carga horária e o texto do certificado.
 - [ ] Importar e publicar o curso final e criar a primeira turma.
