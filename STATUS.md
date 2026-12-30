@@ -2,7 +2,7 @@
 
 ## Google
 
-O cliente OAuth Web foi criado no projeto institucional `login-site-519315`. A ativação está em homologação. O [roteiro de ativação](docs/progress-reports/STEP_34_LOGIN_GOOGLE.md) descreve as etapas restantes.
+O cliente OAuth Web foi criado no projeto institucional `login-site-519315`. O botão está ativo em produção. Quem entra com uma conta sem cadastro aprovado é orientado a fazer a inscrição. O [roteiro de ativação](docs/progress-reports/STEP_34_LOGIN_GOOGLE.md) descreve as etapas restantes.
 
 ## Curso completo
 

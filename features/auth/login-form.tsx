@@ -24,6 +24,7 @@ export function LoginForm({ googleEnabled = false }: { googleEnabled?: boolean }
   const router = useRouter();
   const { login } = useAuth();
   const [message, setMessage] = useState("");
+  const [unregistered, setUnregistered] = useState(false);
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [ready, setReady] = useState(false);
@@ -39,7 +40,9 @@ export function LoginForm({ googleEnabled = false }: { googleEnabled?: boolean }
       return;
     }
     const code = query.get("code");
-    const denied = query.get("error") === "access_denied";
+    // O Auth devolve signup_disabled quando a conta Google não tem cadastro aprovado.
+    const noAccount = query.get("error_code") === "signup_disabled";
+    const denied = !noAccount && query.get("error") === "access_denied";
     window.history.replaceState(null, "", window.location.pathname);
     setLoading(true);
     async function completeGoogleLogin() {
@@ -57,7 +60,8 @@ export function LoginForm({ googleEnabled = false }: { googleEnabled?: boolean }
       window.location.replace(destinationFor(profile, next));
     }
     void completeGoogleLogin().catch(() => {
-      setMessage(denied ? "A entrada com Google foi cancelada." : "Não foi possível entrar com Google. Use a conta vinculada ao seu cadastro ou entre com e-mail e senha.");
+      setUnregistered(noAccount);
+      setMessage(noAccount ? "Esta conta Google ainda não tem acesso. Se você já se inscreveu com este e-mail, aguarde a aprovação da coordenação." : denied ? "A entrada com Google foi cancelada." : "Não foi possível entrar com Google. Use a conta vinculada ao seu cadastro ou entre com e-mail e senha.");
       setLoading(false);
       setReady(true);
     });
@@ -67,6 +71,7 @@ export function LoginForm({ googleEnabled = false }: { googleEnabled?: boolean }
     if (!ready || loading) return;
     setLoading(true);
     setMessage("");
+    setUnregistered(false);
     try {
       const supabase = createSupabaseBrowserClient();
       if (!supabase) throw new Error("OAuth unavailable");
@@ -92,6 +97,7 @@ export function LoginForm({ googleEnabled = false }: { googleEnabled?: boolean }
     const form = new FormData(event.currentTarget);
     setLoading(true);
     setMessage("");
+    setUnregistered(false);
     try {
       const result = await login(String(form.get("email")).trim(), String(form.get("password")));
       if (!result.ok) {
@@ -131,6 +137,7 @@ export function LoginForm({ googleEnabled = false }: { googleEnabled?: boolean }
         </div>
       </div>
       {message && <p className="mt-4 text-sm font-semibold" role="alert">{message}</p>}
+      {unregistered && <Link href="/cadastro" className="inline-action mt-2">Fazer minha inscrição</Link>}
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <EcoButton type="submit" disabled={!ready || loading}><LogIn size={17} />{loading ? "Entrando…" : "Entrar"}</EcoButton>
         <Link href="/recuperar-senha" className="inline-action text-sm">Esqueci minha senha</Link>

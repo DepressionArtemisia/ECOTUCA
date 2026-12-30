@@ -56,7 +56,7 @@ export const teacherSections = [
     ]
   },
   {
-    title: "Disponibilidade e autorizacao",
+    title: "Disponibilidade e autorização",
     description: "Combinados para contato, agenda e validação pela coordenação.",
     fields: [
       { name: "disponibilidade", label: "Disponibilidade", kind: "checkboxGroup" as const, required: true, options: ["Manhã", "Tarde", "Noite", "Fins de semana", "Sob demanda"] },

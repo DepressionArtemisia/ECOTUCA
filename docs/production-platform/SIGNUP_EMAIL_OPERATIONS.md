@@ -10,7 +10,7 @@
 2. Gere `templates.json` com `node --import tsx scripts/render-mail-templates.ts`. Instale esse arquivo e `deploy/signup-mail.py` em `/opt/ecotuca/mail`. Instale `deploy/ecotuca-signup-mail.{service,timer}` no systemd e habilite o timer. O processamento é executado aproximadamente a cada minuto.
 3. Configure o SMTP da Hostinger na configuração privada do Supabase (`smtp.hostinger.com`, SSL na porta 465). No override do Auth configure `GOTRUE_MAILER_TEMPLATES_RECOVERY` para `https://ecotuca.com.br/mail/recovery` e `GOTRUE_MAILER_SUBJECTS_RECOVERY` com o título no modelo. Recrie apenas o serviço auth. Mantenha o registro direto do Auth desativado.
 4. Em `/opt/ecotuca/app-runtime.env`, configure `ECOTUCA_CONTACT_EMAIL`, `ECOTUCA_ADMIN_MAIL_TO`, `SUPABASE_SERVICE_ROLE_KEY` e uma chave aleatória forte para `ECOTUCA_SIGNUP_FINGERPRINT_KEY`. O app só escuta o proxy local e usa o IP que o Caddy escreve em `X-Forwarded-For`. Preserve esse comportamento ao mudar o edge.
-5. Depois dos testes com caixas autorizadas, configure `ECOTUCA_PASSWORD_EMAIL_ENABLED=true`. Para abrir o cadastro, aprove a política e as regras da turma, confirme a operação com responsáveis e configure `ENABLE_SUPABASE_SIGNUP_WRITES=true`. O runtime entra em vigor quando o slot é recriado.
+5. Depois dos testes com caixas autorizadas, configure `ECOTUCA_PASSWORD_EMAIL_ENABLED=true`. Para abrir o cadastro, aprove a política e as regras da turma, confirme a operação com responsáveis e configure `ENABLE_SUPABASE_SIGNUP_WRITES=true`. O runtime entra em vigor quando o slot é recriado. `deploy/open-signup.sh conferir` mostra o que falta sem exibir segredos, `abrir` liga as inscrições depois da conferência e `fechar` as desliga.
 
 ## Acompanhamento
 

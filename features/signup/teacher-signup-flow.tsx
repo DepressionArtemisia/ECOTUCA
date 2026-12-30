@@ -16,7 +16,7 @@ export function TeacherSignupFlow() {
         "Perfil avaliado pela coordenação.",
         "Conteúdos passam por curadoria antes de publicar.",
         "Turmas e fórum dependem de agenda combinada.",
-        "Materiais oficiais precisam de autorizacao de uso.",
+        "Materiais oficiais precisam de autorização de uso.",
         "Acesso ao painel e liberado após aprovação."
       ]}
       analysisTitle="Depois do envio"

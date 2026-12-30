@@ -111,7 +111,7 @@ export const studentSections = [
   },
   {
     title: "Responsável e LGPD",
-    description: "Consentimentos de contato, dados e autorizacoes especificas.",
+    description: "Consentimentos de contato, dados e autorizações específicas.",
     fields: [
       {
         name: "menorIdade",
@@ -144,7 +144,7 @@ export const studentSections = [
       },
       { name: "aceiteContato", label: "Aceito receber contato da coordenação ECOTUCA pelo e-mail ou WhatsApp informado.", kind: "consent" as const, required: true },
       { name: "aceiteDados", label: "Autorizo o tratamento dos dados para análise de cadastro, organização de turmas e comunicação do projeto.", kind: "consent" as const, required: true },
-      { name: "aceiteImagem", label: "Autorizo contato posterior para tratar autorizacao de imagem em documento separado.", kind: "consent" as const },
+      { name: "aceiteImagem", label: "Autorizo contato posterior para tratar autorização de imagem em documento separado.", kind: "consent" as const },
       { name: "cienciaValidacao", label: "Estou ciente de que a participação está sujeita a validação da coordenação.", kind: "consent" as const, required: true }
     ]
   }

@@ -16,7 +16,7 @@ export function StudentSignupFlow() {
         "Cadastro recebido pela coordenação.",
         "Validação de perfil e disponibilidade.",
         "Entrada em trilhas, aulas e comunidade.",
-        "Evolucao para certificados e práticas no território.",
+        "Evolução para certificados e práticas no território.",
         "Possível atuação como guia após formação e validação."
       ]}
       analysisTitle="Depois do envio"

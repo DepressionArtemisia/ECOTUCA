@@ -1,6 +1,6 @@
 # Curso completo na plataforma
 
-O aluno percorre o curso etapa por etapa, faz atividades variadas, revisões e provas, conversa com o professor e com a coordenação e recebe um certificado com o próprio nome. O código está pronto na branch `claude/curso-completo`. A publicação e a migração em produção ainda não foram feitas.
+O aluno percorre o curso etapa por etapa, faz atividades variadas, revisões e provas, conversa com o professor e com a coordenação e recebe um certificado com o próprio nome. A migração foi aplicada em produção e a interface foi publicada pelo PR 17 em 30/12/2026. Falta importar e publicar o curso.
 
 ## O que mudou
 
