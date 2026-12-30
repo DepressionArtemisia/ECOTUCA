@@ -1,10 +1,12 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
+import Link from "next/link";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { EcoButton } from "@/components/brand/eco-button";
 import { Badge } from "@/components/ui/badge";
 import { useAuth } from "@/features/auth/auth-provider";
-import { listAccountCertificates, listAccountNotices } from "@/lib/data/account-records";
+import { buttonVariants } from "@/components/ui/button";
+import { listAccountCertificates, listAccountNotices, markNoticesRead } from "@/lib/data/account-records";
 
 const date = new Intl.DateTimeFormat("pt-BR", { dateStyle: "medium", timeZone: "America/Sao_Paulo" });
 
@@ -23,9 +25,17 @@ export function AccountNotices() {
   const { user } = useAuth();
   const id = user?.id;
   const records = useQuery({ queryKey: ["account-notices", id], enabled: !!id, queryFn: () => listAccountNotices(id!) });
+  const cache = useQueryClient();
+  async function read(notice?: string) {
+    try { await markNoticesRead(id!, notice); } catch { return; }
+    void cache.invalidateQueries({ queryKey: ["account-notices"] });
+    void cache.invalidateQueries({ queryKey: ["unread-notices"] });
+  }
   return (
     <section className="mx-auto max-w-4xl space-y-4">
-      <h1 className="text-display-lg">Notificações</h1>
+      <header className="workspace-intro"><h1 className="text-display-lg">Notificações</h1>
+        {records.data?.some((notice) => !notice.read_at) && <EcoButton variant="outline" onClick={() => void read()}>Marcar todas como lidas</EcoButton>}
+      </header>
       <RecordState waiting={records.isLoading} failed={records.isError} reload={() => void records.refetch()} />
       {records.isSuccess && (records.data.length ? <ul className="space-y-3">{records.data.map((notice) => (
         <li key={notice.id} className="brand-card p-5 [overflow-wrap:anywhere]">
@@ -35,6 +45,7 @@ export function AccountNotices() {
           </div>
           {notice.message && <p className="mt-2 whitespace-pre-wrap text-[var(--muted)]">{notice.message}</p>}
           <p className="mt-2 text-sm text-[var(--muted)]">{date.format(new Date(notice.created_at))}</p>
+          {(notice.href?.startsWith("/app/") || notice.type === "assignment_review") && <Link href={notice.href ?? "/app/aluno/atividades"} onClick={() => void read(notice.id)} className="inline-action mt-1 text-sm">Abrir</Link>}
         </li>
       ))}</ul> : <p className="brand-card p-5">Você ainda não recebeu notificações.</p>)}
     </section>
@@ -52,12 +63,13 @@ export function AccountCertificates() {
       <RecordState waiting={records.isLoading} failed={records.isError} reload={() => void records.refetch()} />
       {records.isSuccess && (records.data.length ? <ul className="grid gap-4 md:grid-cols-2">{records.data.map((item) => (
         <li key={item.id} className="brand-card p-5 [overflow-wrap:anywhere]">
-          <Badge tone="mint">Emitido</Badge>
+          <Badge tone={item.revoked ? "coral" : "mint"}>{item.revoked ? "Cancelado" : "Emitido"}</Badge>
           <h2 className="text-card-title mt-3">{item.title}</h2>
           <p className="mt-2 text-sm">Código {item.number}</p>
           {item.issuedAt && <p className="mt-1 text-sm text-[var(--muted)]">{date.format(new Date(item.issuedAt))}</p>}
+          {!item.revoked && item.holder && <Link href={`/app/aluno/certificados/${item.id}`} className={buttonVariants({ className: "mt-4" })}>Abrir certificado</Link>}
         </li>
-      ))}</ul> : <p className="brand-card p-5">Nenhum certificado emitido até agora.</p>)}
+      ))}</ul> : <p className="brand-card p-5">Nenhum certificado emitido até agora. Conclua todas as etapas de uma trilha para emitir o seu.</p>)}
     </section>
   );
 }

@@ -6,6 +6,7 @@ import { useState, type FormEvent } from "react";
 import { EcoButton } from "@/components/brand/eco-button";
 import { useAuth } from "@/features/auth/auth-provider";
 import { listCohorts, listPublishedAssignments, publishAssignment } from "@/lib/data/coursework";
+import { CohortProgress } from "./cohort-progress";
 import { CourseworkState, courseworkDate } from "./coursework-state";
 
 export function TeacherCohorts() {
@@ -63,6 +64,7 @@ export function TeacherCohorts() {
         return <article key={cohort.id} className="brand-card p-5 sm:p-6">
           <h2 className="text-card-title [overflow-wrap:anywhere]">{cohort.name}</h2>
           <p className="mt-2 text-sm text-[var(--muted)]">{cohort.students} {cohort.students === 1 ? "aluno ativo" : "alunos ativos"}</p>
+          <CohortProgress cohort={cohort.id} />
           <h3 className="mt-4 font-bold">Atividades da turma</h3>
           {assignments.length ? <ul className="mt-2 space-y-2">{assignments.map((item) => <li key={item.id} className="[overflow-wrap:anywhere]">
             {item.title}{item.due_at && <span className="ml-2 text-sm text-[var(--muted)]">Prazo {courseworkDate.format(new Date(item.due_at))}</span>}

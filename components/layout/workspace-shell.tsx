@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useQuery } from "@tanstack/react-query";
 import {
   Award, Bell, BookOpen, CalendarDays, ChartNoAxesColumn, ClipboardCheck, Compass,
-  FileText, Home, MapPinned, Settings, UploadCloud, UserRound, UsersRound
+  FileText, GraduationCap, Home, MapPinned, MessageCircle, Settings, UploadCloud, UserRound, UsersRound
 } from "lucide-react";
 import { BrandLogo } from "@/components/brand/brand-logo";
 import { ThemeToggle } from "@/components/brand/theme-toggle";
@@ -13,6 +14,7 @@ import { DemoSessionPill } from "@/components/demo/demo-session-pill";
 import { AppAccessGuard } from "@/features/auth/app-access-guard";
 import { LogoutButton } from "@/features/auth/logout-button";
 import { useAuth } from "@/features/auth/auth-provider";
+import { countUnreadNotices } from "@/lib/data/account-records";
 import type { UserRole } from "@/types/domain";
 
 const common = [
@@ -27,6 +29,7 @@ const roles = {
       { label: "Início", href: "/app/aluno", icon: Home },
       { label: "Trilhas", href: "/app/aluno/trilhas", icon: BookOpen },
       { label: "Atividades", href: "/app/aluno/atividades", icon: ClipboardCheck },
+      { label: "Mensagens", href: "/app/mensagens", icon: MessageCircle },
       { label: "Certificados", href: "/app/aluno/certificados", icon: Award },
       { label: "Comunidade", href: "/app/aluno/comunidade", icon: UsersRound }
     ]
@@ -36,8 +39,10 @@ const roles = {
     links: [
       { label: "Início", href: "/app/professor", icon: Home },
       { label: "Turmas", href: "/app/professor/turmas", icon: UsersRound },
-      { label: "Conteúdos", href: "/app/professor/conteudos", icon: UploadCloud },
       { label: "Avaliações", href: "/app/professor/avaliacoes", icon: ClipboardCheck },
+      { label: "Mensagens", href: "/app/mensagens", icon: MessageCircle },
+      { label: "Trilhas", href: "/app/professor/trilhas", icon: GraduationCap },
+      { label: "Conteúdos", href: "/app/professor/conteudos", icon: UploadCloud },
       { label: "Comunidade", href: "/app/professor/comunidade", icon: BookOpen }
     ]
   },
@@ -65,6 +70,8 @@ const roles = {
       { label: "Usuários", href: "/app/admin/usuarios", icon: UsersRound },
       { label: "Turmas", href: "/app/admin/turmas", icon: CalendarDays },
       { label: "Trilhas", href: "/app/admin/trilhas", icon: BookOpen },
+      { label: "Mensagens", href: "/app/mensagens", icon: MessageCircle },
+      { label: "Certificados", href: "/app/admin/certificados", icon: Award },
       { label: "Conteúdos", href: "/app/admin/conteudos", icon: UploadCloud },
       { label: "Roteiros", href: "/app/admin/roteiros", icon: MapPinned },
       { label: "Indicadores", href: "/app/admin/metricas", icon: ChartNoAxesColumn },
@@ -92,9 +99,12 @@ export function WorkspaceShell({ children, title, roleContext }: {
   const toMenuItem = ({ href, label, icon: Icon }: typeof menu[number]) => ({
     href, label, icon: <Icon size={19} strokeWidth={1.75} />
   });
-  const currentSection = pathname.startsWith("/app/aluno/aulas/") ? "/app/aluno/trilhas" : pathname;
+  const currentSection = pathname.replace(/^(\/app\/(?:aluno|professor|admin))\/aulas\/.*/, "$1/trilhas");
   const activeHref = [...menu, { href: "/app/notificacoes" }].filter(({ href }) => currentSection === href || currentSection.startsWith(href + "/"))
     .sort((a, b) => b.href.length - a.href.length)[0]?.href;
+  const unread = useQuery({
+    queryKey: ["unread-notices", user?.id], enabled: Boolean(user?.id), refetchInterval: 60000, queryFn: () => countUnreadNotices(user!.id!)
+  }).data ?? 0;
   const showDemo = process.env.NEXT_PUBLIC_SHOW_DEMO_CONTROLS === "true";
 
   return (
@@ -124,7 +134,7 @@ export function WorkspaceShell({ children, title, roleContext }: {
             </div>
             <div className="flex shrink-0 items-center gap-2">
               {showDemo ? <div className="hidden sm:block"><DemoSessionPill /></div> : null}
-              <Link href="/app/notificacoes" className="icon-control" aria-label="Notificações"><Bell size={17} aria-hidden="true" /></Link>
+              <Link href="/app/notificacoes" className="icon-control relative" aria-label={unread ? `Notificações, ${unread} ${unread === 1 ? "nova" : "novas"}` : "Notificações"}><Bell size={17} aria-hidden="true" />{unread > 0 && <span className="unread-dot" aria-hidden="true">{unread > 9 ? "9+" : unread}</span>}</Link>
               <ThemeToggle />
               <NavigationMenu
                 label="Menu do painel"
