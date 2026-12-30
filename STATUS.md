@@ -1,8 +1,12 @@
 # Status
 
+## Google
+
+O cliente OAuth Web foi criado no projeto institucional `login-site-519315`. A ativação está em homologação. O [roteiro de ativação](docs/progress-reports/STEP_34_LOGIN_GOOGLE.md) descreve as etapas restantes.
+
 ## Curso completo
 
-Aulas, atividades, provas, mensagens e certificado estão prontos na branch `claude/curso-completo` e verificados em ambiente isolado. Produção ainda não recebeu a migração nem a interface. Veja o [relatório](docs/progress-reports/STEP_33_CURSO_COMPLETO.md).
+Aulas, atividades, provas, mensagens e certificado foram integrados pelo PR 17. A revisão do merge está servida em produção. Veja o [relatório](docs/progress-reports/STEP_33_CURSO_COMPLETO.md).
 
 ## Auditoria do fluxo pedagógico
 

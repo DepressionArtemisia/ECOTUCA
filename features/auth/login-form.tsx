@@ -2,14 +2,25 @@
 
 import Link from "next/link";
 import { Eye, EyeOff, LogIn } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { EcoButton } from "@/components/brand/eco-button";
 import { useAuth } from "@/features/auth/auth-provider";
-import { accountHome } from "@/lib/data/auth";
+import { accountHome, loadAuthProfile, type CurrentUser } from "@/lib/data/auth";
+import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { getAccessDecision, getAppAccessRequirement } from "@/lib/auth/access-policy";
 
-export function LoginForm() {
+const googleReturn = "ecotuca:google-return";
+
+function destinationFor(user: CurrentUser, next: string | null) {
+  if (!next?.startsWith("/app/") || next.includes("\\")) return accountHome(user);
+  const destination = new URL(next, window.location.origin);
+  if (destination.origin !== window.location.origin || !getAppAccessRequirement(destination.pathname)
+    || !getAccessDecision(user, destination.pathname).allowed) return accountHome(user);
+  return destination.pathname + destination.search + destination.hash;
+}
+
+export function LoginForm({ googleEnabled = false }: { googleEnabled?: boolean }) {
   const router = useRouter();
   const { login } = useAuth();
   const [message, setMessage] = useState("");
@@ -17,7 +28,63 @@ export function LoginForm() {
   const [showPassword, setShowPassword] = useState(false);
   const [ready, setReady] = useState(false);
 
-  useEffect(() => { setReady(true); }, []);
+  const handledReturn = useRef(false);
+
+  useEffect(() => {
+    if (handledReturn.current) return;
+    handledReturn.current = true;
+    const query = new URLSearchParams(window.location.search);
+    if (!googleEnabled || (!query.has("code") && !query.has("error"))) {
+      setReady(true);
+      return;
+    }
+    const code = query.get("code");
+    const denied = query.get("error") === "access_denied";
+    window.history.replaceState(null, "", window.location.pathname);
+    setLoading(true);
+    async function completeGoogleLogin() {
+      const supabase = createSupabaseBrowserClient();
+      const next = sessionStorage.getItem(googleReturn);
+      sessionStorage.removeItem(googleReturn);
+      if (!code || next === null || !supabase) throw new Error("OAuth unavailable");
+      const { data, error } = await supabase.auth.exchangeCodeForSession(code);
+      if (error || !data.user) throw error ?? new Error("Missing session");
+      const profile = await loadAuthProfile(data.user.id).catch(() => null);
+      if (!profile) {
+        await supabase.auth.signOut({ scope: "local" });
+        throw new Error("Missing profile");
+      }
+      window.location.replace(destinationFor(profile, next));
+    }
+    void completeGoogleLogin().catch(() => {
+      setMessage(denied ? "A entrada com Google foi cancelada." : "Não foi possível entrar com Google. Use a conta vinculada ao seu cadastro ou entre com e-mail e senha.");
+      setLoading(false);
+      setReady(true);
+    });
+  }, [googleEnabled]);
+
+  async function loginWithGoogle() {
+    if (!ready || loading) return;
+    setLoading(true);
+    setMessage("");
+    try {
+      const supabase = createSupabaseBrowserClient();
+      if (!supabase) throw new Error("OAuth unavailable");
+      sessionStorage.setItem(googleReturn, new URLSearchParams(window.location.search).get("next") ?? "");
+      const { data, error } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+          redirectTo: new URL("/entrar", window.location.origin).href,
+          queryParams: { prompt: "select_account" }, skipBrowserRedirect: true
+        }
+      });
+      if (error || !data.url) throw error ?? new Error("Missing authorization URL");
+      window.location.assign(data.url);
+    } catch {
+      setMessage("Não foi possível iniciar a entrada com Google. Tente novamente ou use e-mail e senha.");
+      setLoading(false);
+    }
+  }
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -32,12 +99,7 @@ export function LoginForm() {
         return;
       }
       const next = new URLSearchParams(window.location.search).get("next");
-      const destination = next?.startsWith("/app/") && !next.includes("\\") ? new URL(next, window.location.origin) : null;
-      const user = result.user ?? null;
-      const allowed = destination?.origin === window.location.origin
-        && getAppAccessRequirement(destination.pathname)
-        && getAccessDecision(user, destination.pathname).allowed;
-      router.replace(allowed ? destination.pathname + destination.search + destination.hash : accountHome(user));
+      router.replace(result.user ? destinationFor(result.user, next) : "/entrar");
     } catch {
       setMessage("Não foi possível entrar agora. Tente novamente.");
     } finally {
@@ -49,6 +111,12 @@ export function LoginForm() {
     <form method="post" onSubmit={submit} className="brand-card p-6 sm:p-9">
       <h1 className="text-display-lg">Entrar</h1>
       <p className="mt-3 text-[var(--muted)]">Use o e-mail informado no seu cadastro.</p>
+      {googleEnabled && <div className="mt-5 space-y-3">
+        <EcoButton type="button" variant="outline" className="w-full" disabled={!ready || loading} onClick={loginWithGoogle}>
+          {loading ? "Aguarde…" : "Entrar com Google"}
+        </EcoButton>
+        <p className="text-center text-sm text-[var(--muted)]">Ou entre com e-mail e senha</p>
+      </div>}
       <div className="mt-6 space-y-4">
         <label className="block text-sm font-bold">
           E-mail

@@ -1,5 +1,9 @@
 # AI Handoff
 
+## Login com Google
+
+A integração depende da configuração do cliente OAuth no Google Cloud, do provedor no Supabase e da flag de runtime. Consulte [STEP 34](docs/progress-reports/STEP_34_LOGIN_GOOGLE.md). O PR do curso tem operação de banco própria.
+
 ## Curso completo
 
 `lib/data/course.ts` e `lib/data/messages.ts` concentram o acesso ao curso e às conversas. Correção, conclusão, certificado e mensagens passam por funções do banco em `supabase/migrations/20261230_curso_completo.sql`. Aplique a migração, com backup, antes de publicar a interface. O pacote do curso tem gabarito e fica fora do Git. Siga o [relatório](docs/progress-reports/STEP_33_CURSO_COMPLETO.md).
