@@ -9,6 +9,7 @@ import { AutosaveIndicator } from "@/components/forms/autosave-indicator";
 import { ConsentCheckbox } from "@/components/forms/consent-checkbox";
 import { FormStepper } from "@/components/forms/form-stepper";
 import { SignupReviewCard } from "@/components/forms/signup-review-card";
+import { clearGoogleProfile, readGoogleProfile } from "@/lib/auth/google-profile";
 import { Badge } from "@/components/ui/badge";
 import { getInvalidFields, isRequired, isVisible, studentEligibilityIssue, type SignupData, type SignupField, type SignupRole, type SignupSection, type SignupValue } from "@/lib/data/signup-fields";
 
@@ -178,6 +179,9 @@ export function MultistepSignupFlow({
         setData({ ...initialData, ...parsed });
         setDraftEnabled(true);
         setSavedAt("recuperado");
+      } else {
+        const google = readGoogleProfile();
+        if (google) setData({ ...initialData, nomeCompleto: google.name, email: google.email });
       }
     } catch {}
     setHydrated(true);
@@ -261,6 +265,7 @@ export function MultistepSignupFlow({
       const result = await submitSignupApplication({ id, role: applicationRole, data });
       if (result.ok && result.mode === "supabase") {
         try { window.localStorage.removeItem(storageKey); } catch {}
+        clearGoogleProfile();
         setDraftEnabled(false);
         setSavedAt(null);
         setData(initialData);

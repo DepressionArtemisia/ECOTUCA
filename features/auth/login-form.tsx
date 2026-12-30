@@ -6,19 +6,12 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { EcoButton } from "@/components/brand/eco-button";
 import { useAuth } from "@/features/auth/auth-provider";
-import { accountHome, loadAuthProfile, type CurrentUser } from "@/lib/data/auth";
+import { loadAuthProfile } from "@/lib/data/auth";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
-import { getAccessDecision, getAppAccessRequirement } from "@/lib/auth/access-policy";
+import { destinationFor } from "@/lib/auth/destination";
+import { GoogleButton } from "@/features/auth/google-button";
 
 const googleReturn = "ecotuca:google-return";
-
-function destinationFor(user: CurrentUser, next: string | null) {
-  if (!next?.startsWith("/app/") || next.includes("\\")) return accountHome(user);
-  const destination = new URL(next, window.location.origin);
-  if (destination.origin !== window.location.origin || !getAppAccessRequirement(destination.pathname)
-    || !getAccessDecision(user, destination.pathname).allowed) return accountHome(user);
-  return destination.pathname + destination.search + destination.hash;
-}
 
 export function LoginForm({ googleEnabled = false }: { googleEnabled?: boolean }) {
   const router = useRouter();
@@ -117,12 +110,12 @@ export function LoginForm({ googleEnabled = false }: { googleEnabled?: boolean }
     <form method="post" onSubmit={submit} className="brand-card p-6 sm:p-9">
       <h1 className="text-display-lg">Entrar</h1>
       <p className="mt-3 text-[var(--muted)]">Use o e-mail informado no seu cadastro.</p>
-      {googleEnabled && <div className="mt-5 space-y-3">
-        <EcoButton type="button" variant="outline" className="w-full" disabled={!ready || loading} onClick={loginWithGoogle}>
-          {loading ? "Aguarde…" : "Entrar com Google"}
-        </EcoButton>
-        <p className="text-center text-sm text-[var(--muted)]">Ou entre com e-mail e senha</p>
-      </div>}
+      {googleEnabled && <>
+        <div className="mt-6">
+          <GoogleButton disabled={!ready || loading} onClick={loginWithGoogle}>{loading ? "Aguarde…" : "Continuar com o Google"}</GoogleButton>
+        </div>
+        <p className="form-divider"><span>ou use seu e-mail</span></p>
+      </>}
       <div className="mt-6 space-y-4">
         <label className="block text-sm font-bold">
           E-mail
