@@ -2,7 +2,7 @@
 # Prepara o banco para o curso completo. Rode na VPS como root, com o commit revisado:
 #   bash apply-course.sh ensaiar <sha>   backup e teste em base descartável; não altera a base do site
 #   bash apply-course.sh aplicar <sha>   repete o backup e o teste e, se passarem, atualiza a base do site
-set -euo pipefail
+set -Eeuo pipefail
 umask 077
 
 mode=${1:-}
@@ -34,9 +34,18 @@ echo "    cópia conferida em $backup"
 # A migração roda com o dono das tabelas atuais, como as anteriores.
 owner=$(run supabase_admin postgres <<< "select tableowner from pg_tables where schemaname = 'public' and tablename = 'lessons'")
 [[ "$owner" =~ ^[a-z_]+$ ]]
+database_owner=$(run supabase_admin postgres <<< "select pg_get_userbyid(datdba) from pg_database where datname = current_database()")
+[[ "$database_owner" =~ ^[a-z_]+$ ]]
+can_create=$(run supabase_admin postgres <<< "select has_schema_privilege('$owner', 'public', 'CREATE')")
+echo "    dono das tabelas: $owner; dono do banco: $database_owner; cria tabelas na base do site: $can_create"
+if [[ "$can_create" != t ]]; then
+  echo "PAROU: o dono das tabelas não pode criar tabelas na base do site. Nada foi alterado." >&2
+  exit 1
+fi
 
 echo "3/4 Testando em uma base descartável"
-run supabase_admin postgres <<< "create database $trial template template0"
+# Mesmo dono da base do site: no PostgreSQL 15+, é ele quem pode criar tabelas em public.
+run supabase_admin postgres <<< "create database $trial owner $database_owner template template0"
 docker exec -i supabase-db pg_restore -U supabase_admin -d "$trial" < "$backup/database.dump"
 for _ in 1 2; do run "$owner" "$trial" < "$work/20261230_curso_completo.sql"; done
 run supabase_admin "$trial" < "$work/rehearsal-curso.sql" | tail -n 1
