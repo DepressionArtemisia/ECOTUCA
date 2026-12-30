@@ -153,7 +153,7 @@ select pg_temp.act(1);
 do $$ begin
   if (select count(*) from public.list_conversations()) <> 2 then raise exception 'Coordenação não acompanha as conversas'; end if;
   perform public.correct_holder_name('a0000004-0000-4000-8000-000000000004', 'Aluna de Ensaio da Silva');
-  if (select holder_name from public.certificates) <> 'Aluna de Ensaio da Silva' or (select full_name from public.profiles where id = 'a0000004-0000-4000-8000-000000000004') <> 'Aluna de Ensaio da Silva' then raise exception 'Correção de nome'; end if;
+  if (select holder_name from public.certificates where id = current_setting('t.cert')::uuid) <> 'Aluna de Ensaio da Silva' or (select full_name from public.profiles where id = 'a0000004-0000-4000-8000-000000000004') <> 'Aluna de Ensaio da Silva' then raise exception 'Correção de nome'; end if;
   perform public.set_certificate_revoked(current_setting('t.cert')::uuid, true);
   if not (select revoked from public.verify_certificate(current_setting('t.code'))) then raise exception 'Cancelamento'; end if;
   -- Aula retirada do pacote sai do ar e o progresso fica guardado.

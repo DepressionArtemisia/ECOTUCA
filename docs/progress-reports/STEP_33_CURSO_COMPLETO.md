@@ -13,9 +13,9 @@ O aluno percorre o curso etapa por etapa, faz atividades variadas, revisões e p
 
 ## Como colocar no ar
 
-1. Faça um dump do banco e confira o arquivo.
-2. Restaure em banco descartável, aplique `supabase/migrations/20261230_curso_completo.sql` e rode `supabase/rehearsal-curso.sql` e `supabase/rehearsal-turmas.sql`.
-3. Aplique a mesma migração em produção. Ela é aditiva e pode ser repetida. Depende de `20261128_turmas_entregas.sql` e `20261129_fluxo_pedagogico.sql`.
+1. Na VPS, como root, rode `deploy/apply-course.sh ensaiar <sha>`. O script guarda uma cópia do banco, restaura em base descartável, aplica `supabase/migrations/20261230_curso_completo.sql` e roda os dois ensaios SQL. A base do site não muda.
+2. Com o ensaio aprovado, rode `deploy/apply-course.sh aplicar <sha>`. Ele repete a cópia e o teste antes de atualizar a base do site.
+3. A migração é aditiva e pode ser repetida. Depende de `20261128_turmas_entregas.sql` e `20261129_fluxo_pedagogico.sql`.
 4. Só depois integre a branch em `main`. A interface nova depende das tabelas e funções da migração.
 5. Em `/app/admin/trilhas`, importe o pacote do curso, confira as aulas e publique.
 6. Crie a turma com essa trilha e vincule professor e alunos.
