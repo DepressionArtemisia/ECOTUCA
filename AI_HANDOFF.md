@@ -1,5 +1,9 @@
 # AI Handoff
 
+## Curso completo
+
+`lib/data/course.ts` e `lib/data/messages.ts` concentram o acesso ao curso e às conversas. Correção, conclusão, certificado e mensagens passam por funções do banco em `supabase/migrations/20261230_curso_completo.sql`. Aplique a migração, com backup, antes de publicar a interface. O pacote do curso tem gabarito e fica fora do Git. Siga o [relatório](docs/progress-reports/STEP_33_CURSO_COMPLETO.md).
+
 ## Fluxo pedagógico oficial
 
 `lib/data/coursework.ts` concentra o acesso do navegador às turmas e avaliações. O banco exige matrícula, aplica o prazo da atividade e verifica a versão da resposta quando o professor registra uma devolutiva. As operações de preparação do banco e os testes estão em [STEP 32](docs/progress-reports/STEP_32_AUDITORIA_FLUXO_PEDAGOGICO.md).
