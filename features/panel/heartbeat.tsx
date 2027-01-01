@@ -67,6 +67,13 @@ export function PlatformHeartbeat() {
     };
   }, [live, status, role, lessonId, cache]);
 
+  // O aviso sai sozinho para não cobrir botões no celular. Ele continua no sino.
+  useEffect(() => {
+    if (!notice) return;
+    const timer = window.setTimeout(() => setNotice(null), 10000);
+    return () => window.clearTimeout(timer);
+  }, [notice]);
+
   return <div aria-live="polite" className="notice-dock">{notice && <div className="notice-toast">
     <div className="min-w-0 flex-1"><p className="font-bold">{notice.title}</p>{notice.message && <p className="mt-1 text-sm">{notice.message}</p>}
       <Link href={notice.href?.startsWith("/app/") ? notice.href : "/app/notificacoes"} onClick={() => setNotice(null)} className="inline-action text-sm underline">Abrir</Link></div>

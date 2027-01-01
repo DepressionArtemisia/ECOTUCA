@@ -131,6 +131,8 @@ a.path-link:hover .path-title { text-decoration: underline; text-decoration-thic
 @media (min-width: 1024px) { .student-tabs { display: none; } }
 @media (max-width: 1023px) { .workspace:has(.student-tabs) .workspace-content { padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px)); } }
 @media (max-width: 1023px) { body:has(.student-tabs) .notice-dock { bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px)); } }
+/* As perguntas iniciais não disputam a tela com avisos. */
+body:has(.first-steps) .notice-dock { display: none; }
 @media print { .student-tabs, .reading-bar { display: none; } }
 
 .profile-part { display: grid; gap: 1.25rem 3rem; padding-block: clamp(1.5rem, 3.5vw, 2.5rem); border-bottom: 1px solid var(--border-soft); }
