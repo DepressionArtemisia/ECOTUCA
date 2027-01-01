@@ -138,6 +138,9 @@ $$;
 create or replace function public.promote_approved_teacher()
 returns trigger language plpgsql security definer set search_path = '' as $$
 begin
+  -- A vaga de aluno fica livre, como na troca de perfil feita pela coordenação.
+  update public.cohort_students cs set status = 'left' from public.profiles p
+    where p.id = cs.student_id and lower(p.email) = lower(new.applicant_email) and p.role = 'student' and p.status = 'approved' and cs.status <> 'left';
   update public.profiles set role = 'teacher', updated_at = now()
     where lower(email) = lower(new.applicant_email) and role = 'student' and status = 'approved';
   return new;
