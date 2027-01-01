@@ -45,3 +45,11 @@ O site público tem composição editorial, títulos de peso, fotografia documen
 - Use `PublicShell`, `RichPageHeader` e `WorkspaceShell` como pontos de entrada de layout. Mantenha um título principal por página e hierarquia consistente.
 - Formulários mostram rótulos visíveis, mensagens perto da ação e etapa atual. Salvar rascunho no navegador é opcional. Em confirmação, informe se houve envio à coordenação ou apenas simulação.
 - A voz do aluno usa verbos concretos, como continuar, conferir e praticar. A do professor usa turma, entrega e devolutiva. A da coordenação nomeia a decisão e distingue inscrição aprovada de conta criada.
+
+## A noite no morro
+
+- `MorroNoite` (`components/brand/morro-noite.tsx`) desenha um morro com uma casa por etapa. As concluídas acendem de baixo para cima. Abre o painel do aluno, a trilha e as telas de entrada.
+- `HouseRow` mostra as etapas de um trecho em fila. `Casa` com `dim` é etapa fechada, com `lit` é etapa concluída.
+- `.night-panel` é o fundo azul-noite recortado. Use uma vez por tela, na abertura, e outra só no certificado.
+- Cada trecho tem uma cor do manual, na ordem de `casaTones`. A aula herda a cor do trecho.
+- O aluno é representado pela casa que escolheu, nunca por foto.

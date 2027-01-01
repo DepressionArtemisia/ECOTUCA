@@ -43,7 +43,7 @@ const menuGroups = [
 const footerSections = [
   { title: "Formação", links: [
     { label: "Como funciona", href: "/como-funciona" },
-    { label: "Inscrições", href: "/cadastro" },
+    { label: "Criar conta", href: "/cadastro" },
     { label: "Quero ensinar", href: "/cadastro#professor" },
     { label: "Entrar", href: "/entrar" }
   ] },

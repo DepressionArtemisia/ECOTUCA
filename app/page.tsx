@@ -62,10 +62,10 @@ const places = [
 ];
 
 const steps = [
-  { step: "#E9635D", stepText: "#B8433E", title: "Confira as inscrições", text: "Quando houver inscrições abertas, apresente seu vínculo com o território e sua disponibilidade." },
-  { step: "#FCC224", stepText: "#9A6B00", title: "Aguarde a análise", text: "A coordenação lê cada inscrição e responde pelo contato que você informou." },
-  { step: "#335595", stepText: "#335595", title: "Estude e pratique", text: "Aulas curtas na plataforma, atividades no território e devolutiva de quem ensina." },
-  { step: "#2ACCB5", stepText: "#0F7A6B", title: "Conclua a trilha", text: "A coordenação orienta sobre os critérios de certificação da turma." }
+  { step: "#E9635D", stepText: "#B8433E", title: "Crie sua conta", text: "Entre com o Google ou com o e-mail. O painel abre na hora e você completa seus dados lá dentro." },
+  { step: "#FCC224", stepText: "#9A6B00", title: "Entre na sua turma", text: "Cada turma tem até 30 pessoas e um professor para tirar dúvidas." },
+  { step: "#335595", stepText: "#335595", title: "Estude e pratique", text: "Aulas curtas na plataforma, atividades para decidir e praticar, e devolutiva de quem ensina." },
+  { step: "#2ACCB5", stepText: "#0F7A6B", title: "Conclua a trilha", text: "Com todas as etapas concluídas, o certificado sai com o seu nome e um código para conferir." }
 ];
 
 const routes = [
@@ -91,8 +91,8 @@ export default function HomePage() {
           </div>
           <dl className="hero-facts" style={{ "--d": ".36s" } as CSSProperties}>
             <div><dt>Para quem</dt><dd>Jovens do Complexo do Alemão e arredores</dd></div>
-            <div><dt>Como entrar</dt><dd>Inscrição online e análise da coordenação</dd></div>
-            <div><dt>Ao concluir</dt><dd>Certificação conforme as regras da turma</dd></div>
+            <div><dt>Como entrar</dt><dd>Conta aberta na hora, com Google ou e-mail</dd></div>
+            <div><dt>Ao concluir</dt><dd>Certificado com o seu nome</dd></div>
           </dl>
         </div>
         <figure>
@@ -134,7 +134,7 @@ export default function HomePage() {
       </section>
 
       <section className="site-container section-pad" aria-labelledby="jornada-titulo">
-        <h2 id="jornada-titulo" className="display-2 max-w-[11em]">Da inscrição ao certificado.</h2>
+        <h2 id="jornada-titulo" className="display-2 max-w-[11em]">Da porta de entrada ao certificado.</h2>
         <ol className="steps">
           {steps.map((item, index) => (
             <li key={item.title} style={{ "--step": item.step, "--step-text": item.stepText } as CSSProperties}>

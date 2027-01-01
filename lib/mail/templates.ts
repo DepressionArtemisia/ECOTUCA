@@ -72,9 +72,9 @@ export function signupEmail(kind: SignupMailKind, protocol: string, recoveryHash
   });
   if (!recoveryHash || !/^[a-f\d]+$/i.test(recoveryHash)) throw new Error("Invalid activation token");
   return render({
-    subject: "Bem-vindo à ECOTUCA | Crie sua senha", label: "Inscrição aprovada", heading: "Seu acesso está pronto",
-    paragraphs: ["Sua inscrição foi aprovada pela coordenação. Para entrar na plataforma pela primeira vez, confirme o convite no site e crie sua senha.", "Depois, use este e-mail e a senha criada para entrar. As orientações da turma ficam disponíveis na plataforma ou são enviadas pela coordenação."],
+    subject: "Bem-vindo à ECOTUCA | Crie sua senha", label: "Conta ECOTUCA", heading: "Seu acesso está pronto",
+    paragraphs: ["Para entrar na plataforma pela primeira vez, confirme o convite no site e crie sua senha.", "Depois, use este e-mail e a senha criada para entrar. As orientações da turma ficam dentro da plataforma."],
     action: { label: "Ativar meu acesso", url: `${site}/nova-senha#invite=${recoveryHash}` },
-    security: "Este link é de uso único. Se ele expirar, use Esqueci minha senha no site com este mesmo endereço de e-mail."
+    security: "Este link é de uso único. Se ele expirar, use Esqueci minha senha no site com este mesmo endereço de e-mail. Se você não pediu esta conta, ignore a mensagem."
   });
 }

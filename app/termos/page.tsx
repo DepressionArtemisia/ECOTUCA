@@ -4,7 +4,8 @@ import { RichPageHeader } from "@/components/layout/rich-page-header";
 
 export const metadata: Metadata = { title: "Termos de uso | ECOTUCA" };
 const rules = [
-  "Quando houver inscrições abertas, forneça dados corretos e guarde o protocolo. O protocolo confirma o recebimento. O acesso depende da análise da coordenação e das orientações da turma.",
+  "Use seus dados verdadeiros. Quem tem menos de 18 anos informa o contato de um responsável. Quem tem menos de 12 espera a coordenação falar com a família.",
+  "A conta de aluno abre na hora. A de professor depende da análise da coordenação.",
   "Mantenha sua senha em segurança e saia da conta ao terminar de usar um aparelho compartilhado.",
   "Respeite alunos, professores e moradores. Compartilhe fotos, vídeos e materiais somente quando houver autorização.",
   "Siga as orientações da turma para entregas, avaliações e certificação. Consulte os critérios comunicados pela coordenação.",

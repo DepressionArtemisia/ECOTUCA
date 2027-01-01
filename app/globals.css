@@ -572,15 +572,17 @@ a.trail-link:hover { background: var(--surface-alt); }
 
 .certificate-frame { container-type: inline-size; }
 .certificate { display: flex; flex-direction: column; width: 100%; aspect-ratio: 297 / 210; background: #fff; color: #3a1a16; border: 1px solid var(--border-soft); font-size: 1.75cqw; overflow: hidden; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-.certificate-stripe { flex: none; height: 2.2cqw; }
-.certificate-stripe.brand-stripe > span:nth-child(6) { background: #3a1a16; }
-.certificate-body { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; min-height: 0; padding: 3.5cqw 7cqw 3cqw; text-align: center; }
-.certificate-body .certificate-logo { width: auto; height: 9cqw; }
+.certificate-body { flex: 1; display: flex; flex-direction: column; justify-content: space-between; min-height: 0; padding: 4.2cqw 6cqw 1.6cqw; }
+.certificate-top { display: flex; align-items: start; justify-content: space-between; gap: 3cqw; }
+.certificate-title { font: 900 9.4cqw/.85 var(--font-headline); }
+.certificate-body .certificate-logo { width: auto; height: 7.6cqw; }
 .certificate-body .certificate-logo img { width: auto; height: 100%; }
-.certificate-name { font: 900 5.6cqw/1.05 var(--font-headline); text-wrap: balance; overflow-wrap: anywhere; }
-.certificate-name[data-long] { font-size: 4.2cqw; }
-.certificate-text { max-width: 62cqw; font-size: 2.05cqw; line-height: 1.5; text-wrap: balance; }
-.certificate-foot { display: flex; justify-content: space-between; align-items: end; gap: 2cqw; width: 100%; padding-top: 1.4cqw; border-top: .15cqw solid #3a1a16; text-align: left; font-size: 1.5cqw; line-height: 1.45; }
+.certificate-lead { font-size: 1.9cqw; }
+.certificate-name { margin-block: 1.1cqw 1.3cqw; font: 900 6.2cqw/1 var(--font-headline); color: #335595; text-wrap: balance; overflow-wrap: anywhere; }
+.certificate-name[data-long] { font-size: 4.6cqw; }
+.certificate-text { max-width: 66cqw; font-size: 2.05cqw; line-height: 1.45; text-wrap: pretty; }
+.certificate-hill { display: block; flex: none; width: 100%; height: auto; }
+.certificate-foot { display: flex; justify-content: space-between; align-items: end; gap: 2cqw; width: 100%; text-align: left; font-size: 1.5cqw; line-height: 1.45; }
 .certificate-foot p:last-child { text-align: right; }
 @media print {
   .certificate-actions { display: none; }
@@ -600,3 +602,21 @@ a.trail-link:hover { background: var(--surface-alt); }
 .dark .google-button:hover:not(:disabled) { background: #1f1f20; }
 .form-divider { display: flex; align-items: center; gap: .75rem; margin-top: 1.25rem; color: var(--muted); font-size: .875rem; }
 .form-divider::before, .form-divider::after { content: ""; flex: 1; height: 1px; background: var(--border-soft); }
+
+/* Noite no morro: cena usada na entrada, no painel e na trilha do aluno. */
+.night-panel { position: relative; background: var(--night); color: #fff6e8; clip-path: polygon(0 1.1rem, 99% 0, 100% calc(100% - .7rem), .6% 100%); }
+.night-panel .text-link { color: var(--brand-yellow); }
+.night-panel :focus-visible { outline-color: var(--brand-yellow); box-shadow: none; }
+@keyframes casa-acende { from { opacity: 0; } 40% { opacity: 1; } 55% { opacity: .35; } to { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) { .casa-lit { animation: casa-acende 900ms ease-out both; } }
+.entry-layout { display: grid; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; padding-block: clamp(1.75rem, 5vw, 4rem); }
+.entry-layout > * { min-width: 0; }
+@media (min-width: 960px) { .entry-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); } }
+.entry-panel { max-width: 34rem; }
+.entry-scene { padding: clamp(2rem, 4vw, 3rem) clamp(1.25rem, 3.5vw, 2.5rem) 0; }
+.entry-teacher { padding: clamp(1.1rem, 2.5vw, 1.75rem) clamp(1.25rem, 3.5vw, 2.5rem); background: var(--surface-alt); }
+.google-slot { max-width: 400px; color-scheme: light; }
+.opening-screen { position: fixed; inset: 0; z-index: 80; display: grid; place-content: center; justify-items: center; gap: 1.5rem; padding: 1.5rem; background: var(--night); color: #fff6e8; text-align: center; }
+.opening-houses { display: flex; align-items: end; gap: .35rem; }
+.opening-houses svg:nth-child(2) .casa-lit { animation-delay: 260ms; }
+.opening-houses svg:nth-child(3) .casa-lit { animation-delay: 520ms; }
