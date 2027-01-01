@@ -212,6 +212,11 @@ $$;
 create or replace function public.on_profile_approved()
 returns trigger language plpgsql security definer set search_path = '' as $$
 begin
+  -- Quem muda de perfil por qualquer caminho, como a inscrição de professor aprovada, devolve a vaga ou a turma antiga.
+  if tg_op = 'UPDATE' and old.role <> new.role then
+    if old.role = 'student' then update public.cohort_students set status = 'left' where student_id = new.id and status <> 'left'; end if;
+    if old.role = 'teacher' then delete from public.cohort_teachers where teacher_id = new.id; end if;
+  end if;
   if new.status <> 'approved' or (tg_op = 'UPDATE' and old.status = 'approved' and old.role = new.role) then return null; end if;
   begin
     if new.role = 'student' then perform public.place_student(new.id);
@@ -393,8 +398,6 @@ begin
   select full_name, role into person from public.profiles where id = p_person for update;
   if not found or person.role in ('admin', 'super_admin') then raise invalid_parameter_value using message = 'Contas da coordenação não mudam por aqui'; end if;
   if person.role = p_role then return; end if;
-  if person.role = 'student' then update public.cohort_students set status = 'left' where student_id = p_person and status <> 'left'; end if;
-  if person.role = 'teacher' then delete from public.cohort_teachers where teacher_id = p_person; end if;
   update public.profiles set role = p_role, updated_at = now() where id = p_person;
   perform public.write_log(p_person, 'role_changed', person.full_name || ' agora é ' || case p_role when 'student' then 'aluno' when 'teacher' then 'professor' when 'guide' then 'guia' else 'visitante' end);
 end;
