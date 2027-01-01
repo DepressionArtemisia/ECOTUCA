@@ -152,7 +152,7 @@ function Registration({ person }: { person: PersonRecord }) {
   const guardian = Boolean(details.data?.guardian_name && !details.data.guardian_confirmed_at);
   if (!rows.length && !person.application) return null;
   return <section className="brand-card p-5"><h2 className="text-card-title">Cadastro</h2>
-    {guardian && <div className="mt-3"><Badge tone="coral">Responsável a confirmar</Badge><p className="my-2 text-sm">Fale com a pessoa responsável antes de confirmar. A confirmação libera o curso.</p>
+    {guardian && <div className="mt-3"><Badge tone="coral">Responsável a confirmar</Badge><p className="my-2 text-sm">{person.status === "pending" ? "Fale com a pessoa responsável antes de confirmar. A confirmação libera o curso." : "O aluno já pode estudar. Confirme depois de falar com a pessoa responsável, para deixar registrado."}</p>
       <EcoButton disabled={busy} onClick={() => void run(() => confirmGuardian(person.id), "Autorização do responsável registrada.")}>Já falei com o responsável</EcoButton></div>}
     {rows.length > 0 && <dl className="detail-list">{rows.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>}
     {person.application && <p className="mt-3 text-sm text-[var(--muted)]">Inscrição pelo site em {when(person.application.submitted_at)}.{person.application.note ? ` ${person.application.note}` : ""}</p>}
