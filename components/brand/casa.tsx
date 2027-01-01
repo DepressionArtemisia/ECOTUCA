@@ -1,10 +1,10 @@
 export type CasaTone = "coral" | "yellow" | "blue" | "orange" | "mint";
 
-const fills: Record<CasaTone, string> = { coral: "#E9635D", yellow: "#FCC224", blue: "#335595", orange: "#FE9440", mint: "#2ACCB5" };
+export const casaFills: Record<CasaTone, string> = { coral: "#E9635D", yellow: "#FCC224", blue: "#335595", orange: "#FE9440", mint: "#2ACCB5" };
 export const casaTones: CasaTone[] = ["coral", "yellow", "blue", "orange", "mint"];
 
 // Silhuetas do símbolo da marca: telhado de uma água, duas águas, laje e caixa-d'água.
-const bodies = [
+export const casaBody = [
   "4,22 58,6 61,61 2,60",
   "3,27 30,5 61,24 58,61 5,62",
   "6,12 60,15 58,61 3,60",
@@ -12,7 +12,7 @@ const bodies = [
   "2,9 59,24 61,60 5,61"
 ];
 // Cada casa tem uma janela e uma porta, tortas como no recorte do manual.
-const openings = [
+export const casaOpenings = [
   ["13,31 29,28 30,43 14,44", "39,36 51,35 52,61 39,61"],
   ["36,30 51,31 50,45 36,44", "14,35 27,34 27,61 13,61"],
   ["12,25 29,25 28,40 12,39", "39,34 51,34 50,61 38,61"],
@@ -24,11 +24,11 @@ const openings = [
 export function Casa({ tone = "coral", shape = 0, lit = false, dim = false, className }: {
   tone?: CasaTone; shape?: number; lit?: boolean; dim?: boolean; className?: string;
 }) {
-  const index = ((shape % bodies.length) + bodies.length) % bodies.length;
-  const [window, door] = openings[index];
+  const index = ((shape % casaBody.length) + casaBody.length) % casaBody.length;
+  const [window, door] = casaOpenings[index];
   return (
     <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
-      <polygon points={bodies[index]} fill={dim ? "var(--casa-off, #cbbdb8)" : fills[tone]} />
+      <polygon points={casaBody[index]} fill={dim ? "var(--casa-off, #cbbdb8)" : casaFills[tone]} />
       <polygon points={door} fill={dim ? "var(--casa-off-ink, #a08a84)" : "#3A1A16"} />
       <polygon points={window} className={lit ? "casa-window casa-lit" : "casa-window"} fill={lit ? (tone === "yellow" ? "#FFFFFF" : "#FFE38A") : dim ? "var(--casa-off-ink, #a08a84)" : "#3A1A16"} />
     </svg>

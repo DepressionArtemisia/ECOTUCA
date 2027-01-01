@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
+    "test": "tsx --test tests/*.test.ts",
     "supabase:check": "tsx scripts/check-supabase.ts",
     "supabase:prepare-sql": "tsx scripts/apply-supabase-schema.ts",
     "supabase:create-demo-users": "tsx scripts/create-demo-users.ts"

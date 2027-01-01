@@ -600,3 +600,21 @@ a.trail-link:hover { background: var(--surface-alt); }
 .dark .google-button:hover:not(:disabled) { background: #1f1f20; }
 .form-divider { display: flex; align-items: center; gap: .75rem; margin-top: 1.25rem; color: var(--muted); font-size: .875rem; }
 .form-divider::before, .form-divider::after { content: ""; flex: 1; height: 1px; background: var(--border-soft); }
+
+/* Noite no morro: cena usada na entrada, no painel e na trilha do aluno. */
+.night-panel { position: relative; background: var(--night); color: #fff6e8; clip-path: polygon(0 1.1rem, 99% 0, 100% calc(100% - .7rem), .6% 100%); }
+.night-panel .text-link { color: var(--brand-yellow); }
+.night-panel :focus-visible { outline-color: var(--brand-yellow); box-shadow: none; }
+@keyframes casa-acende { from { opacity: 0; } 40% { opacity: 1; } 55% { opacity: .35; } to { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) { .casa-lit { animation: casa-acende 900ms ease-out both; } }
+.entry-layout { display: grid; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; padding-block: clamp(1.75rem, 5vw, 4rem); }
+.entry-layout > * { min-width: 0; }
+@media (min-width: 960px) { .entry-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); } }
+.entry-panel { max-width: 34rem; }
+.entry-scene { padding: clamp(2rem, 4vw, 3rem) clamp(1.25rem, 3.5vw, 2.5rem) 0; }
+.entry-teacher { padding: clamp(1.1rem, 2.5vw, 1.75rem) clamp(1.25rem, 3.5vw, 2.5rem); background: var(--surface-alt); }
+.google-slot { max-width: 400px; color-scheme: light; }
+.opening-screen { position: fixed; inset: 0; z-index: 80; display: grid; place-content: center; justify-items: center; gap: 1.5rem; padding: 1.5rem; background: var(--night); color: #fff6e8; text-align: center; }
+.opening-houses { display: flex; align-items: end; gap: .35rem; }
+.opening-houses svg:nth-child(2) .casa-lit { animation-delay: 260ms; }
+.opening-houses svg:nth-child(3) .casa-lit { animation-delay: 520ms; }
