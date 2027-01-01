@@ -31,6 +31,8 @@ export function useCourseAccess() {
 export function CourseList() {
   const { userId, studentId, base } = useCourseAccess();
   const courses = useQuery({ queryKey: ["courses", userId], enabled: Boolean(userId), queryFn: () => loadCourses(studentId) });
+  // Com uma trilha só, o aluno cai direto no caminho.
+  if (studentId && courses.data?.length === 1) return <CourseView trackId={courses.data[0].id} />;
   return <section className="mx-auto max-w-5xl space-y-4">
     <header className="workspace-intro"><h1 className="text-display-lg">{studentId ? "Minhas trilhas" : "Trilhas"}</h1></header>
     {!courses.isSuccess ? <CourseworkState pending={!courses.isError} retry={() => void courses.refetch()} />

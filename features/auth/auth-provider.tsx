@@ -1,11 +1,10 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { loadAuthProfile, loginWithSupabaseOrDemo, logoutEverywhere, type CurrentUser, type LoginResult } from "@/lib/data/auth";
+import type { CurrentUser, LoginResult } from "@/lib/data/auth";
 import { clearStoredDemoUser, getStoredDemoUser, setStoredDemoUser } from "@/lib/data/fallback";
 import { isDemoSessionAllowedInEnforcedAccess, isPreviewAuthFallbackEnabled } from "@/lib/auth/runtime";
-import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import type { DemoUser } from "@/types/domain";
 
 type AuthContextValue = {
@@ -16,12 +15,34 @@ type AuthContextValue = {
   logout: () => Promise<void>;
 };
 
+const backend = () => import("@/lib/auth/session-backend");
+
+// A sessão fica guardada no navegador com este nome. Sem ela, não há o que consultar.
+function hasSavedSession() {
+  try {
+    return Object.keys(localStorage).some((key) => /^sb-.+-auth-token/.test(key));
+  } catch {
+    return false;
+  }
+}
+
 const AuthContext = createContext<AuthContextValue | null>(null);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<CurrentUser | null>(null);
   const [loading, setLoading] = useState(true);
   const router = useRouter();
+  const unsubscribe = useRef<(() => void) | undefined>(undefined);
+
+  // Sessão encerrada em outra aba ou vencida: a tela volta a pedir entrada.
+  const watchSession = useCallback(async () => {
+    const { createSupabaseBrowserClient } = await backend();
+    unsubscribe.current?.();
+    const subscription = createSupabaseBrowserClient()?.auth.onAuthStateChange((event) => {
+      if (event === "SIGNED_OUT") setUser((current) => current?.source === "supabase" ? null : current);
+    }).data.subscription;
+    unsubscribe.current = () => subscription?.unsubscribe();
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -29,6 +50,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     async function load() {
       let hasRealSession = false;
       try {
+        if (!hasSavedSession()) return;
+        const { createSupabaseBrowserClient, loadAuthProfile } = await backend();
+        await watchSession();
         const supabase = createSupabaseBrowserClient();
         const session = await supabase?.auth.getSession();
         const authUser = session?.data.session?.user;
@@ -56,22 +80,20 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
 
     load();
-    const subscription = createSupabaseBrowserClient()?.auth.onAuthStateChange((event) => {
-      if (event === "SIGNED_OUT" && active) setUser((current) => current?.source === "supabase" ? null : current);
-    }).data.subscription;
     return () => {
       active = false;
-      subscription?.unsubscribe();
+      unsubscribe.current?.();
     };
-  }, []);
+  }, [watchSession]);
 
   const login = useCallback(async (email: string, password: string) => {
-    const result = await loginWithSupabaseOrDemo(email, password);
+    const result = await (await backend()).loginWithSupabaseOrDemo(email, password);
     if (result.user) {
       setUser(result.user);
+      if (result.user.source === "supabase") await watchSession();
     }
     return result;
-  }, []);
+  }, [watchSession]);
 
   const useDemoUser = useCallback((demoUser: DemoUser) => {
     if (!isPreviewAuthFallbackEnabled() && !isDemoSessionAllowedInEnforcedAccess()) return;
@@ -80,7 +102,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const logout = useCallback(async () => {
-    await logoutEverywhere();
+    await (await backend()).logoutEverywhere();
     clearStoredDemoUser();
     if (isPreviewAuthFallbackEnabled()) {
       const demo = getStoredDemoUser();

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Casa } from "@/components/brand/casa";
 import { useAuth } from "@/features/auth/auth-provider";
-import { googleId, openingEvent, prepareGoogle } from "@/lib/auth/google-identity";
+import { openingEvent } from "@/lib/auth/google-client-id";
 import { readGoogleProfile } from "@/lib/auth/google-profile";
 
 // Em /cadastro a pessoa ainda escolhe entre estudar e ensinar, por isso a sugestão não aparece lá.
@@ -31,10 +31,14 @@ export function GoogleOneTap() {
     // Conta já escolhida nesta aba e ainda sem acesso: não insiste.
     if (readGoogleProfile()) return;
     let active = true;
-    void prepareGoogle().then((google) => { if (active) google?.prompt(); });
+    let google: { prompt: () => void; cancel: () => void } | null = null;
+    // Espera a página ficar parada, para o recurso do Google não disputar com o carregamento.
+    const start = () => void import("@/lib/auth/google-identity").then((module) => module.prepareGoogle()).then((ready) => { google = ready; if (active) ready?.prompt(); });
+    const timer = setTimeout(start, 1200);
     return () => {
       active = false;
-      googleId()?.cancel();
+      clearTimeout(timer);
+      google?.cancel();
     };
   }, [eligible]);
 

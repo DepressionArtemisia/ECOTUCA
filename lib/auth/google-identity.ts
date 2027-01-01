@@ -1,6 +1,6 @@
 import { openStudentWithGoogle, type StudentEntry } from "@/app/actions/student-entry";
 import { destinationFor } from "@/lib/auth/destination";
-import { googleClientId } from "@/lib/auth/google-client-id";
+import { googleClientId, openingEvent } from "@/lib/auth/google-client-id";
 import { clearGoogleProfile, profileFromCredential, saveGoogleProfile } from "@/lib/auth/google-profile";
 import { shouldEnforceAppAccess } from "@/lib/auth/runtime";
 import { loadAuthProfile } from "@/lib/data/auth";
@@ -15,8 +15,6 @@ export type GoogleId = {
 };
 export const googleId = () => (window as Window & { google?: { accounts?: { id?: GoogleId } } }).google?.accounts?.id;
 
-/** Avisa a página que a conta está sendo aberta, para mostrar a espera. */
-export const openingEvent = "ecotuca:abrindo-conta";
 const announce = (open: boolean) => window.dispatchEvent(new CustomEvent(openingEvent, { detail: open }));
 
 // A entrada direta já responde no lugar certo. Os outros casos voltam para /entrar com a explicação.
