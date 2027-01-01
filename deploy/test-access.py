@@ -2,7 +2,7 @@
 
   python3 test-access.py criar      cria ou renova as três contas e mostra as senhas só neste terminal
   python3 test-access.py conferir   mostra a situação das contas, da turma e do curso
-  python3 test-access.py encerrar   bloqueia as três contas e troca as senhas; nada é apagado
+  python3 test-access.py encerrar   bloqueia as contas, troca as senhas e fecha a turma para novos; nada é apagado
 """
 import json
 import re
@@ -96,6 +96,7 @@ def create(key):
         if role == "admin":
             admin_id = user_id
             open_cohort(admin_id)
+            set_intake(True)
         else:
             sql(f"""select set_config('request.jwt.claim.sub', '{admin_id}', false);
               select public.add_cohort_member(id, '{user_id}') from public.cohorts where name = '{COHORT}';""")
@@ -111,6 +112,13 @@ def open_cohort(admin_id):
         select '{COHORT}', {TRACK}, current_date, 'active', '{admin_id}'
         where not exists (select 1 from public.cohorts where name = '{COHORT}');
       commit;""")
+
+
+def set_intake(is_open):
+    """A turma só recebe pessoas novas sozinha durante a avaliação. O campo existe a partir de 20270102."""
+    if sql("select count(*) from information_schema.columns where table_schema = 'public' "
+           "and table_name = 'cohorts' and column_name = 'intake_open';") == "1":
+        sql(f"update public.cohorts set intake_open = {str(is_open).lower()} where name = '{COHORT}';")
 
 
 def status():
@@ -133,6 +141,7 @@ def status():
 
 
 def close(key):
+    set_intake(False)
     for _, email, _, label in ACCOUNTS:
         user_id = find(email)
         if user_id:
