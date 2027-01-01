@@ -18,27 +18,6 @@ export async function listCohorts() {
   }));
 }
 
-export async function listCohortOptions() {
-  const supabase = client();
-  const [tracks, profiles] = await Promise.all([
-    supabase.from("learning_tracks").select("id,title").eq("status", "published").order("title"),
-    supabase.from("profiles").select("id,full_name,role").eq("status", "approved").in("role", ["student", "teacher"]).order("full_name")
-  ]);
-  if (tracks.error) throw tracks.error;
-  if (profiles.error) throw profiles.error;
-  return { tracks: tracks.data, profiles: profiles.data };
-}
-
-export async function createCohort(name: string, track: string) {
-  const { error } = await client().from("cohorts").insert({ name, track_id: track || null, status: "active" });
-  if (error) throw error;
-}
-
-export async function addCohortMember(cohort: string, profile: string) {
-  const { error } = await client().rpc("add_cohort_member", { p_cohort: cohort, p_profile: profile });
-  if (error) throw error;
-}
-
 export async function publishAssignment(cohort: string, title: string, instructions: string, due: string) {
   const { error } = await client().from("assignments").insert({
     cohort_id: cohort, title, instructions, due_at: due ? `${due}T23:59:59-03:00` : null, status: "published"

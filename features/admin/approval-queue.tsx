@@ -38,6 +38,14 @@ export function ApprovalQueue() {
     return () => { active = false; };
   }, [authLoading, preview, attempt, user?.id]);
 
+  useEffect(() => {
+    if (authLoading || preview) return;
+    const timer = window.setInterval(() => {
+      if (!document.hidden && saving === null) void getApprovalQueue(false).then((items) => { setRows(items); setFailed(false); }).catch(() => {});
+    }, 15000);
+    return () => window.clearInterval(timer);
+  }, [authLoading, preview, saving]);
+
   async function review(row: ApprovalQueueItem, decision: ReviewDecision) {
     if (saving !== null) return;
     if (decision === "rejected" && !window.confirm(`Recusar a solicitação de ${row.name}?`)) return;
@@ -68,7 +76,7 @@ export function ApprovalQueue() {
         <h1 className="text-display-lg mt-3">Aprovações</h1>
         <p className="mt-3 max-w-[62ch] text-[var(--muted)]">Revise as inscrições e os perfis pendentes. Para estudantes de 16 ou 17 anos, confirme a participação com o responsável antes de aprovar.</p>
         {!authLoading && preview && <Badge className="mt-3" tone="yellow">Fila de demonstração</Badge>}
-        {!preview && <EcoButton className="mt-4" variant="outline" disabled={loading || saving !== null} onClick={() => setAttempt((value) => value + 1)}>Atualizar fila</EcoButton>}
+        
       </header>
       {message && <p className="brand-card p-4 text-sm" role="status">{message}</p>}
       {loading ? (

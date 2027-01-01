@@ -160,8 +160,3 @@ export type ActivityReview = {
 export const listActivityReviews = () => rpc<ActivityReview[]>("pending_activity_reviews");
 export const reviewActivity = (item: ActivityReview, decision: "approved" | "changes_requested", note: string) =>
   rpc<boolean>("review_activity", { p_activity: item.activity_id, p_student: item.student_id, p_decision: decision, p_note: note, p_version: item.submitted_at });
-
-export type StudentProgress = {
-  student_id: string; student: string; completed: number; awaiting: number; total: number; exam_score: number | null; last_activity: string | null; certificate: string | null;
-};
-export const listCohortProgress = (cohort: string) => rpc<StudentProgress[]>("cohort_progress", { p_cohort: cohort });

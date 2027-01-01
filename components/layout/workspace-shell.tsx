@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import {
   Award, Bell, BookOpen, CalendarDays, ChartNoAxesColumn, ClipboardCheck, Compass,
-  FileText, GraduationCap, Home, MapPinned, MessageCircle, Settings, UploadCloud, UserRound, UsersRound
+  FileText, GraduationCap, Home, MapPinned, Megaphone, MessageCircle, Settings, UploadCloud, UserRound, UsersRound
 } from "lucide-react";
 import { BrandLogo } from "@/components/brand/brand-logo";
 import { ThemeToggle } from "@/components/brand/theme-toggle";
@@ -68,16 +68,17 @@ const roles = {
     links: [
       { label: "Visão geral", href: "/app/admin", icon: Home },
       { label: "Aprovações", href: "/app/admin/aprovacoes", icon: ClipboardCheck },
-      { label: "Usuários", href: "/app/admin/usuarios", icon: UsersRound },
+      { label: "Pessoas", href: "/app/admin/usuarios", icon: UsersRound },
       { label: "Turmas", href: "/app/admin/turmas", icon: CalendarDays },
       { label: "Trilhas", href: "/app/admin/trilhas", icon: BookOpen },
       { label: "Mensagens", href: "/app/mensagens", icon: MessageCircle },
+      { label: "Avisos", href: "/app/admin/avisos", icon: Megaphone },
       { label: "Certificados", href: "/app/admin/certificados", icon: Award },
       { label: "Conteúdos", href: "/app/admin/conteudos", icon: UploadCloud },
       { label: "Roteiros", href: "/app/admin/roteiros", icon: MapPinned },
       { label: "Indicadores", href: "/app/admin/metricas", icon: ChartNoAxesColumn },
       { label: "Relatórios", href: "/app/admin/relatorios", icon: FileText },
-      { label: "Configurações", href: "/app/admin/configuracoes", icon: Settings }
+      { label: "Entrada de alunos", href: "/app/admin/configuracoes", icon: Settings }
     ]
   }
 };

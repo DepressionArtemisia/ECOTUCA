@@ -19,7 +19,7 @@ export function CurrentReport() {
       <header className="workspace-intro">
         <div>
           <h1 className="text-display-lg">Relatórios</h1>
-          <p className="mt-2 text-[var(--muted)]">Resumo dos totais registrados na plataforma. A série mensal ainda não está disponível.</p>
+          <p className="mt-2 text-[var(--muted)]">Resumo dos totais registrados na plataforma. A lista com turma, progresso e tempo de estudo de cada aluno sai em Pessoas, no botão Baixar lista.</p>
         </div>
         {counts && <ReportActions counts={counts} />}
       </header>
