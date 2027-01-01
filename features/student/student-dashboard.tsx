@@ -28,7 +28,7 @@ export function StudentDashboard() {
   if (needsFirstSteps && details) return <div className="workspace-grid">
     <header className="night-panel hill-hero">
       <div className="hill-hero-copy"><h1>Que bom ter você aqui, {firstName}.</h1><p className="mt-4 max-w-[36ch] text-lg">Responda três perguntas rápidas e a trilha se abre.</p></div>
-      <MorroNoite total={60} lit={4} className="hill-hero-art" />
+      <MorroNoite total={95} lit={0} className="hill-hero-art hidden sm:block" />
     </header>
     <FirstSteps details={details} />
   </div>;

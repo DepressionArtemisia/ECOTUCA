@@ -105,7 +105,7 @@ a.path-link:hover .path-title { text-decoration: underline; text-decoration-thic
 @media (min-width: 640px) { .pair-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; } }
 
 /* Chegada: a janela acende quando a etapa termina. */
-.arrival { width: min(100vw - 2rem, 34rem); max-height: calc(100dvh - 2rem); margin: auto; padding: clamp(2rem, 6vw, 3.25rem) clamp(1.5rem, 5vw, 3rem) clamp(1.75rem, 5vw, 2.75rem); overflow-y: auto; border: 0; background: var(--night); color: #fff6e8; text-align: center; }
+.arrival { width: min(100vw - 2rem, 34rem); max-height: calc(100dvh - 2rem); margin: auto !important; padding: clamp(2rem, 6vw, 3.25rem) clamp(1.5rem, 5vw, 3rem) clamp(1.75rem, 5vw, 2.75rem); overflow-y: auto; border: 0; background: var(--night); color: #fff6e8; text-align: center; }
 .arrival::backdrop { background: rgb(12 18 38 / .72); }
 .arrival:focus { outline: none; }
 .arrival :focus-visible { outline-color: var(--brand-yellow); box-shadow: none; }
