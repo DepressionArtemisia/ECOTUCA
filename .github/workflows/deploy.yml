@@ -37,7 +37,7 @@ jobs:
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-build-placeholder
       - run: |
           for script in deploy/*.sh; do bash -n "$script"; done
-          python3 -m py_compile deploy/smoke-vps.py
+          python3 -m py_compile deploy/smoke-vps.py deploy/test-access.py
 
   deploy:
     name: Publicar na VPS
