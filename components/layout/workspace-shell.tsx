@@ -1,5 +1,6 @@
 "use client";
 
+import "@/features/student/student.css";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -15,6 +16,7 @@ import { DemoSessionPill } from "@/components/demo/demo-session-pill";
 import { AppAccessGuard } from "@/features/auth/app-access-guard";
 import { LogoutButton } from "@/features/auth/logout-button";
 import { useAuth } from "@/features/auth/auth-provider";
+import { StudentTabs } from "@/components/layout/student-tabs";
 import { countUnreadNotices } from "@/lib/data/account-records";
 import type { UserRole } from "@/types/domain";
 
@@ -28,9 +30,9 @@ const roles = {
     name: "Área do aluno",
     links: [
       { label: "Início", href: "/app/aluno", icon: Home },
-      { label: "Trilhas", href: "/app/aluno/trilhas", icon: BookOpen },
+      { label: "Trilha", href: "/app/aluno/trilhas", icon: MapPinned },
       { label: "Atividades", href: "/app/aluno/atividades", icon: ClipboardCheck },
-      { label: "Mensagens", href: "/app/mensagens", icon: MessageCircle },
+      { label: "Dúvidas e mensagens", href: "/app/mensagens", icon: MessageCircle },
       { label: "Certificados", href: "/app/aluno/certificados", icon: Award },
       { label: "Comunidade", href: "/app/aluno/comunidade", icon: UsersRound }
     ]
@@ -155,6 +157,7 @@ export function WorkspaceShell({ children, title, roleContext }: {
         <main id="conteudo" className="workspace-content" tabIndex={-1}>
           <AppAccessGuard>{children}</AppAccessGuard>
         </main>
+        {role === roles.student && user && !pathname.startsWith("/app/aluno/aulas/") && <StudentTabs activeHref={activeHref} unread={unread} />}
       </div>
     </div>
   );
