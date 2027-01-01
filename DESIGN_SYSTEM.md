@@ -16,11 +16,18 @@ O site público tem composição editorial, títulos de peso, fotografia documen
 - Tema escuro com fundo `#1F1210`, superfície `#2A1A16`, superfície secundária `#36231E` e texto auxiliar `#D3BFB4`.
 - Tokens semânticos e valores de contraste em `app/globals.css`. Use `--foreground`, `--muted`, `--card`, `--surface-alt`, `--control-border`, `--link-text` e `--accent-text` ao estender a interface.
 
+## Recorte de papel
+
+- O manual desenha a marca com papel recortado: lados levemente tortos, cor chapada, casas com janelas. A interface usa a mesma forma em um lugar por vez: botões, item atual do menu e casas da trilha.
+- Botões usam `--cut-a` e trocam para `--cut-b` ao passar o mouse. A forma fica no `::before`, para preservar o contorno de foco. Campos, tabelas e cartões continuam retos, para leitura e alinhamento.
+- `Casa` (`components/brand/casa.tsx`) é a unidade de progresso. Janela acesa quer dizer etapa concluída. Sempre acompanhe de texto, porque cor e luz não bastam.
+- Sem degradê, sem sombra e sem ícone dentro de quadradinho colorido.
+
 ## Tipografia e densidade
 
-- Títulos editoriais em Lilita One, com escala fluida e caixa normal. Cabeçalhos internos usam a fonte de exibição em títulos principais.
-- DM Sans Variable em texto, controles e dados. Corpo de 16–20 px, texto auxiliar de 14 px e rótulos curtos de 12–14 px. Campos mantêm 16 px no celular para evitar zoom ao digitar no iOS.
-- Troika e Lufga são as direções do manual. O checkout usa alternativas locais distribuídas sob SIL OFL enquanto os arquivos licenciados para web estiverem pendentes.
+- Títulos em Londrina Solid Black, inspirada nas letras populares de rua de São Paulo e próxima do desenho irregular da Troika do manual. É condensada: use tamanhos grandes e linha curta.
+- Gabarito Variable em texto, controles e dados. Foi desenhada para uma plataforma de ensino brasileira e tem as formas redondas da Lufga do manual. Corpo de 16–20 px, texto auxiliar de 14 px. Campos mantêm 16 px no celular para evitar zoom ao digitar no iOS.
+- As duas são SIL OFL, servidas pelo próprio site com `next/font/local` (cerca de 32 KB cada).
 - Parágrafos ficam em torno de 45–70 caracteres por linha. Use números tabulares nas tabelas e indicadores.
 
 ## Espaço, layout e movimento
@@ -28,7 +35,7 @@ O site público tem composição editorial, títulos de peso, fotografia documen
 - Espaçamento em incrementos de 4 e 8 px. Use 16–24 px de respiro interno para cartões e 24–40 px para áreas de trabalho.
 - Site com largura máxima de 1.440 px e painéis com conteúdo limitado a 1.648 px. Margens e tipografia fluidas do celular ao ultrawide. Uma coluna em telas estreitas, duas ou três a partir de tablet e grades maiores quando o conteúdo pede.
 - A barra lateral dos painéis aparece em 1.024 px. Abaixo disso, o menu abre em um painel inferior modal, com cabeçalho e ações fixos e rolagem reservada à lista de destinos. As linhas de navegação têm cerca de 54 px de altura. O foco entra no botão de fechar e retorna ao gatilho. Conteúdos largos, como tabelas, rolam dentro de regiões identificadas.
-- Controles com altura mínima de 44 px. Cartões com raio de 16 px, controles com 10 px e estados compactos com raio de cápsula. Bordas discretas predominam sobre sombras.
+- Controles com altura mínima de 44 px. Cartões com raio de 8 px, controles com 6 px. Bordas discretas, sem sombra. Prefira faixas de cor e listas a grades de cartões iguais.
 - Tema claro na primeira visita. A escolha manual é lembrada no navegador. Topo e rodapé consideram áreas seguras. Transições de 140 ms em controles, sem movimento obrigatório. Respeite `prefers-reduced-motion`.
 
 ## Componentes e linguagem de interface

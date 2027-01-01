@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource/lilita-one/latin-400.css";
-import "@fontsource/lilita-one/latin-ext-400.css";
-import "@fontsource-variable/dm-sans";
+import localFont from "next/font/local";
 import "./globals.css";
 import { Providers } from "@/components/providers";
 import { canonicalOrigin, siteDescription, siteTitle } from "@/lib/seo";
+
+// Londrina Solid nasceu das letras populares das ruas de São Paulo. Gabarito foi desenhada para uma plataforma de ensino brasileira.
+const headline = localFont({ src: "../node_modules/@fontsource/londrina-solid/files/londrina-solid-latin-900-normal.woff2", weight: "900", variable: "--face-headline" });
+const body = localFont({ src: "../node_modules/@fontsource-variable/gabarito/files/gabarito-latin-wght-normal.woff2", weight: "400 900", variable: "--face-body" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(canonicalOrigin),
@@ -29,7 +31,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" suppressHydrationWarning>
+    <html lang="pt-BR" className={`${headline.variable} ${body.variable}`} suppressHydrationWarning>
       <head>
         <meta name="theme-color" content="#FFFFFF" />
         <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("ecotuca-theme")==="dark")document.documentElement.classList.add("dark")}catch{}` }} />

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
@@ -111,13 +112,15 @@ export function WorkspaceShell({ children, title, roleContext }: {
     <div className="workspace">
       <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
       <aside className="workspace-sidebar">
-        <BrandLogo />
+        <Link href="/" className="self-start px-2" aria-label="ECOTUCA, início">
+          <Image src="/brand/official/from-manual/png/ecotuca-symbol-yellow-brown-from-manual.png" alt="" width={616} height={609} sizes="88px" priority className="h-[5.5rem] w-auto" />
+        </Link>
         <nav aria-label={role.name}>
           <p className="workspace-label mb-2 px-3">{role.name}</p>
           <div className="space-y-0.5">
             {menu.map(({ href, label, icon: Icon }) => (
               <Link key={href} href={href} className="workspace-nav-link" aria-current={activeHref === href ? "page" : undefined}>
-                <Icon size={17} className="shrink-0" aria-hidden="true" />{label}
+                <Icon size={19} className="shrink-0" aria-hidden="true" />{label}
               </Link>
             ))}
           </div>
