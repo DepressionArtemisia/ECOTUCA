@@ -10,7 +10,6 @@ export function PasswordForm({ reset = false }: { reset?: boolean }) {
   const [mailToken, setMailToken] = useState<{ hash: string; invite: boolean } | null>(null);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
-  const [saved, setSaved] = useState(false);
   const [ready, setReady] = useState(false);
 
   useEffect(() => { setReady(true); }, []);
@@ -19,7 +18,8 @@ export function PasswordForm({ reset = false }: { reset?: boolean }) {
     if (!reset) return;
     const fragment = new URLSearchParams(window.location.hash.slice(1));
     const token = fragment.get("invite") || fragment.get("recovery");
-    if (token && /^[a-f\d]{32,128}$/i.test(token)) {
+    // O pedido feito no site chega com o prefixo pkce_; o convite da coordenação, sem ele.
+    if (token && /^(pkce_)?[a-f\d]{32,128}$/i.test(token)) {
       setMailToken({ hash: token, invite: fragment.has("invite") });
       setRecovery("confirm");
       return;
@@ -84,10 +84,11 @@ export function PasswordForm({ reset = false }: { reset?: boolean }) {
     try {
       if (reset) {
         const { error } = await supabase.auth.updateUser({ password });
+        if (error?.code === "same_password") { setMessage("Essa já é a sua senha atual. Escolha outra."); return; }
         if (error) throw error;
-        await supabase.auth.signOut({ scope: "local" });
-        setSaved(true);
-        setMessage("Senha atualizada. Entre com sua nova senha.");
+        // Quem acabou de provar que é dono do e-mail entra direto; as sessões abertas em outros aparelhos caem.
+        await supabase.auth.signOut({ scope: "others" });
+        window.location.assign("/app");
       } else {
         const { error } = await supabase.auth.resetPasswordForEmail(String(values.get("email")).trim(), {
           redirectTo: new URL("/nova-senha", window.location.origin).href
@@ -105,8 +106,8 @@ export function PasswordForm({ reset = false }: { reset?: boolean }) {
   if (reset && recovery === "checking") return <p className="mt-5" role="status">Verificando o link…</p>;
   if (reset && recovery === "confirm") return (
     <div className="mt-5 space-y-3">
-      <p>Confirme o pedido para continuar com segurança.</p>
-      <EcoButton type="button" onClick={confirmLink} disabled={busy}>{mailToken?.invite ? "Confirmar convite" : "Confirmar recuperação"}</EcoButton>
+      <p>{mailToken?.invite ? "Seu e-mail está confirmado. Falta escolher a senha para entrar." : "Você pediu para trocar a senha da sua conta."}</p>
+      <EcoButton type="button" size="lg" onClick={confirmLink} disabled={busy}>{busy ? "Aguarde…" : mailToken?.invite ? "Criar minha senha" : "Trocar minha senha"}</EcoButton>
     </div>
   );
   if (reset && recovery === "unavailable") {
@@ -115,26 +116,24 @@ export function PasswordForm({ reset = false }: { reset?: boolean }) {
 
   return (
     <div className="mt-5">
-      {!saved && (
-        <form method="post" onSubmit={submit} className="space-y-4">
-          {reset ? (
-            <>
-              <label className="block text-sm font-bold">Nova senha
-                <input className="field-control mt-2 w-full" name="password" type="password" autoComplete="new-password" minLength={12} aria-describedby="password-length" required />
-              </label>
-              <p id="password-length" className="text-sm text-[var(--muted)]">Use pelo menos 12 caracteres.</p>
-              <label className="block text-sm font-bold">Confirme a nova senha
-                <input className="field-control mt-2 w-full" name="confirmation" type="password" autoComplete="new-password" minLength={12} required />
-              </label>
-            </>
-          ) : (
-            <label className="block text-sm font-bold">E-mail
-              <input className="field-control mt-2 w-full" name="email" type="email" autoComplete="email" required />
+      <form method="post" onSubmit={submit} className="space-y-4">
+        {reset ? (
+          <>
+            <label className="block text-sm font-bold">Senha nova
+              <input className="field-control mt-2 w-full" name="password" type="password" autoComplete="new-password" minLength={12} aria-describedby="password-length" required />
             </label>
-          )}
-          <EcoButton type="submit" disabled={!ready || busy}>{busy ? "Aguarde…" : reset ? "Salvar nova senha" : "Enviar link de recuperação"}</EcoButton>
-        </form>
-      )}
+            <p id="password-length" className="text-sm text-[var(--muted)]">Use pelo menos 12 caracteres.</p>
+            <label className="block text-sm font-bold">Repita a senha
+              <input className="field-control mt-2 w-full" name="confirmation" type="password" autoComplete="new-password" minLength={12} required />
+            </label>
+          </>
+        ) : (
+          <label className="block text-sm font-bold">E-mail
+            <input className="field-control mt-2 w-full" name="email" type="email" autoComplete="email" required />
+          </label>
+        )}
+        <EcoButton type="submit" disabled={!ready || busy}>{busy ? "Aguarde…" : reset ? "Salvar e entrar" : "Enviar link de recuperação"}</EcoButton>
+      </form>
       {message && <p className="mt-4 rounded-lg bg-[var(--surface-alt)] p-3 text-sm" role="status">{message}</p>}
       <Link href="/entrar" className="inline-action mt-3 text-sm">Voltar para entrar</Link>
     </div>
