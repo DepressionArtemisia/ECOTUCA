@@ -18,9 +18,9 @@ import { answerDone, completeLesson, errorText, loadLesson, touchLesson, type Le
 import { Arrival } from "./arrival";
 import { kindLabels, useCourseAccess } from "./course-view";
 import { Exam } from "./exam";
-import { Markdown } from "./markdown";
 import { Materials } from "./materials";
 import { PracticeCard } from "./practice";
+import { Reading, useReading } from "./reading";
 
 export function LessonView({ lessonId }: { lessonId: string }) {
   const { userId, studentId, base } = useCourseAccess();
@@ -60,6 +60,8 @@ function OpenLesson({ bundle, refresh }: { bundle: LessonBundle; refresh: () => 
   const tone = moduleTone(moduleIndex);
   const missing = lesson.activities.filter((activity) => activity.is_required && !doneNow.has(activity.id) && !answerDone(activity, saved.get(activity.id)));
   const finished = state === "completed" || state === "awaiting_review";
+  // Quem volta a uma aula já começada ou concluída encontra o texto inteiro.
+  const reading = useReading(lesson.id, lesson.content, Boolean(studentId) && !finished && !bundle.answers.length);
   const video = lesson.video_provider === "youtube" && lesson.video_id && /^[A-Za-z0-9_-]{11}$/.test(lesson.video_id) ? lesson.video_id : null;
 
   useEffect(() => { if (studentId) void touchLesson(studentId, lesson.id); }, [studentId, lesson.id]);
@@ -96,7 +98,7 @@ function OpenLesson({ bundle, refresh }: { bundle: LessonBundle; refresh: () => 
   const question = `/app/mensagens?nova=1&aula=${lesson.id}&assunto=${encodeURIComponent(lesson.title)}`;
 
   return <article className="mx-auto max-w-5xl space-y-7" style={{ "--tone": casaFills[tone], "--tone-ink": toneInk[tone] } as CSSProperties}>
-    {lesson.content && <ReadingBar />}
+    {lesson.content && <ReadingBar part={reading.done ? undefined : reading.shown / reading.parts.length} />}
     <header className="lesson-head">
       <Link href={`${base}/trilhas/${course.id}`} className="inline-flex min-h-8 items-center gap-2 justify-self-start font-bold hover:underline"><ArrowLeft size={17} aria-hidden="true" /> {moduleName(course, moduleIndex)}: {courseModule.title}</Link>
       <h1>{lesson.title}</h1>
@@ -107,11 +109,11 @@ function OpenLesson({ bundle, refresh }: { bundle: LessonBundle; refresh: () => 
     </header>
     {admin && <LessonEditor lesson={lesson} onSaved={update} />}
     {video && userId && <EcoVideoPlayer key={lesson.id} lessonId={lesson.id} title={lesson.title} videoId={video} userId={userId} durationSeconds={lesson.video_duration_seconds ?? (lesson.duration_minutes ?? 0) * 60} />}
-    {lesson.content && <div className="lesson-text" id="leitura"><Markdown>{lesson.content}</Markdown></div>}
-    <Materials items={lesson.materials} />
+    {lesson.content && <Reading reading={reading} content={lesson.content} />}
+    {reading.done && <Materials items={lesson.materials} />}
     {!video && !lesson.content && !lesson.materials.length && !lesson.activities.length && <p className="brand-card p-5">Esta etapa ainda está sem material.</p>}
 
-    {lesson.kind === "exam" ? <Exam lesson={lesson} attempts={bundle.attempts} userId={studentId} onSubmitted={async () => {
+    {!reading.done ? null : lesson.kind === "exam" ? <Exam lesson={lesson} attempts={bundle.attempts} userId={studentId} onSubmitted={async () => {
       await update();
       const fresh = cache.getQueryData<LessonBundle>(["lesson", lesson.id, userId]);
       if (studentId && !passedExam && fresh?.attempts.some((attempt) => attempt.passed)) setArrived(true);
@@ -135,7 +137,7 @@ function OpenLesson({ bundle, refresh }: { bundle: LessonBundle; refresh: () => 
       </section>}
 
     <footer className="space-y-5 border-t-4 border-[var(--tone)] pt-6">
-      {studentId && <div aria-live="polite" className="text-lg">
+      {studentId && reading.done && <div aria-live="polite" className="text-lg">
         {state === "completed" ? <p className="flex items-center gap-2 font-bold"><Check size={22} aria-hidden="true" /> Etapa concluída{course.ready ? ". Você terminou o curso!" : "."}</p>
           : state === "awaiting_review" ? <p className="font-bold">Enviado. O professor vai avaliar e você recebe um aviso. Enquanto isso, pode seguir para a próxima etapa.</p>
             : lesson.kind === "exam" ? <p>A etapa conclui quando você passar na prova.</p>
@@ -155,11 +157,12 @@ function OpenLesson({ bundle, refresh }: { bundle: LessonBundle; refresh: () => 
 }
 
 // Quanto da leitura já passou. Escreve direto no estilo para não redesenhar a aula a cada rolagem.
-function ReadingBar() {
+function ReadingBar({ part }: { part?: number }) {
   const bar = useRef<HTMLElement>(null);
   useEffect(() => {
     const text = document.getElementById("leitura");
     if (!text) return;
+    if (part !== undefined) { bar.current?.style.setProperty("--read", String(part)); return; }
     let frame = 0;
     const measure = () => {
       frame = 0;
@@ -172,6 +175,6 @@ function ReadingBar() {
     window.addEventListener("scroll", plan, { passive: true });
     window.addEventListener("resize", plan);
     return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", plan); window.removeEventListener("resize", plan); };
-  }, []);
+  }, [part]);
   return <div className="reading-bar" aria-hidden="true"><i ref={bar} /></div>;
 }

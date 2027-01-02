@@ -24,11 +24,11 @@ export function Arrival({ course, lessonId, base, onClose }: { course: Course; l
   const lit = steps.filter(isLit).length;
   return <dialog ref={dialog} className="arrival" aria-labelledby="chegada" onClose={onClose}>
     {done ? <HouseRow module={stretch} index={index} tone={moduleTone(index)} /> : <Casa tone={moduleTone(index)} shape={houseShape(index, position)} lit className="arrival-house" />}
-    <h2 id="chegada">{course.ready ? "Você chegou ao alto do morro!" : done ? `${stretch.title}: rua inteira acesa` : sent ? "Enviado ao professor" : "Mais uma casa acesa"}</h2>
+    <h2 id="chegada">{course.ready ? "Você chegou ao alto do morro!" : done ? `${stretch.title}: rua inteira acesa` : sent ? "Enviado ao professor" : lit === 1 ? "Sua primeira casa acendeu" : "Mais uma casa acesa"}</h2>
     <p className="mx-auto mt-3 max-w-[34ch] text-lg">
       {course.ready ? "Todas as etapas estão concluídas. Seu certificado espera por você."
         : done && after ? `Agora começa ${moduleName(course, index + 1).replace("Trecho", "o trecho")}, ${after.title}. ${after.description ?? ""}`
-          : sent ? "Você recebe um aviso quando a devolutiva chegar. Enquanto isso, pode seguir." : `Já são ${lit} de ${steps.length}.${next ? ` Próxima: ${next.title}.` : ""}`}
+          : sent ? "Você recebe um aviso quando a devolutiva chegar. Enquanto isso, pode seguir." : `${lit} de ${steps.length} casas acesas.${next ? ` Próxima: ${next.title}.` : ""}`}
     </p>
     <div className="mt-6 flex flex-col items-center gap-3">
       {course.ready ? <Link href={`${base}/trilhas/${course.id}#certificado`} className={buttonVariants({ size: "lg" })}>Ver meu certificado</Link>
