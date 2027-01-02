@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowLeft, PenLine, Send } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Badge } from "@/components/ui/badge";
+import { EmptyHouse } from "@/components/brand/empty-house";
 import { EcoButton } from "@/components/brand/eco-button";
 import { buttonVariants } from "@/components/ui/button";
 import { useAuth } from "@/features/auth/auth-provider";
@@ -27,7 +28,7 @@ export function MessageCenter() {
   const current = list.data?.find(({ id }) => id === selected);
   const other = (item: Conversation) => item.mine ? (item.audience === "admin" ? "Coordenação" : "Professores") : item.member;
   return <section className="mx-auto max-w-6xl">
-    <header className="workspace-intro"><h1 className="text-display-lg">Mensagens</h1>
+    <header className="workspace-intro"><h1 className="text-display-lg">{user?.role === "student" ? "Dúvidas" : "Mensagens"}</h1>
       {!composing && <Link href="/app/mensagens?nova=1" className={buttonVariants()}><PenLine size={17} aria-hidden="true" /> Nova conversa</Link>}
     </header>
     <div className="message-layout mt-5">
@@ -39,7 +40,7 @@ export function MessageCenter() {
               <span className="mt-0.5 flex items-center gap-2"><span className="truncate text-sm font-bold">{item.subject}</span>{item.unread && item.id !== selected && <Badge tone="mint">Nova</Badge>}</span>
               <span className="mt-0.5 block truncate text-sm text-[var(--muted)]">{item.last_body}</span>
             </Link></li>)}</ul>
-            : <div className="brand-card p-5"><p className="font-bold">Nenhuma conversa ainda.</p><p className="mt-1 text-[var(--muted)]">{user?.role === "student" ? "Tire dúvidas das aulas com o professor ou fale com a coordenação sobre matrícula, acesso e certificado." : "As conversas com alunos, professores e coordenação aparecem aqui."}</p></div>}
+            : <EmptyHouse title="Nenhuma conversa ainda">{user?.role === "student" ? "Tire dúvidas das aulas com o professor ou fale com a coordenação sobre matrícula, acesso e certificado." : "As conversas com alunos, professores e coordenação aparecem aqui."}</EmptyHouse>}
       </div>
       {composing ? <NewConversation /> : selected && isUuid(selected) ? <Thread key={selected} id={selected} conversation={current} title={current ? other(current) : ""} />
         : <p className="message-empty">Escolha uma conversa para ler.</p>}
@@ -109,7 +110,7 @@ function NewConversation() {
   const [failure, setFailure] = useState("");
   const contacts = useQuery({ queryKey: ["message-contacts", user?.id], enabled: Boolean(user?.id), queryFn: listContacts });
   const admin = user?.role === "admin" || user?.role === "super_admin";
-  const options = (contacts.data ?? []).map((contact, index) => ({ value: String(index), label: user?.role === "student" ? `${contact.name} (professor, ${contact.cohort})` : contact.cohort ? `${contact.name} (${contact.cohort})` : `${contact.name} (${roleNames[contact.kind]})` }));
+  const options = (contacts.data ?? []).map((contact, index) => ({ value: String(index), member: contact.member_id, label: user?.role === "student" ? `${contact.name} (professor, ${contact.cohort})` : contact.cohort ? `${contact.name} (${contact.cohort})` : `${contact.name} (${roleNames[contact.kind]})` }));
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -135,7 +136,7 @@ function NewConversation() {
     <form method="post" onSubmit={(event) => void submit(event)} className="brand-card space-y-4 p-5 sm:p-6">
       <h2 className="text-card-title">Nova conversa</h2>
       {admin && !options.length ? <p>Aprove um aluno ou professor para começar uma conversa.</p> : <>
-        <label className="block text-sm font-bold">Para<select name="to" required className="field-control mt-2 w-full">
+        <label className="block text-sm font-bold">Para<select name="to" required defaultValue={options.find(({ member }) => member && member === params.get("para"))?.value} className="field-control mt-2 w-full">
           {options.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
           {!admin && <option value="admin">Coordenação</option>}
         </select></label>

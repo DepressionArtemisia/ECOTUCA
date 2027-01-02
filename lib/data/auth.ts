@@ -18,6 +18,8 @@ export async function loadAuthProfile(id: string): Promise<CurrentUser | null> {
   const profile = await supabase?.from("profiles")
     .select("id, full_name, email, role, status, bio")
     .eq("id", id)
+    // Uma oscilação da internet não pode tirar a pessoa da conta.
+    .retry(true)
     .maybeSingle();
   if (!profile?.data || profile.error) return null;
   const { full_name, email, role, status, bio } = profile.data;

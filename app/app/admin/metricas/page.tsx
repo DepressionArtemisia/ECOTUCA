@@ -1,10 +1,8 @@
 import { AdminShell } from "@/components/layout/admin-shell";
-import { AdminDashboard } from "@/features/admin/admin-dashboard";
+import { AdminPreview } from "@/features/admin/admin-preview";
+import { AdminMetrics } from "@/features/panel/metrics";
+import { shouldEnforceAppAccess } from "@/lib/auth/runtime";
 
 export default function AdminMetricsPage() {
-  return (
-    <AdminShell>
-      <AdminDashboard indicatorsOnly />
-    </AdminShell>
-  );
+  return <AdminShell>{shouldEnforceAppAccess() ? <AdminMetrics /> : <AdminPreview indicatorsOnly />}</AdminShell>;
 }

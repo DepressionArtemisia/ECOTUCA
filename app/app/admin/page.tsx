@@ -1,10 +1,8 @@
 import { AdminShell } from "@/components/layout/admin-shell";
-import { AdminDashboard } from "@/features/admin/admin-dashboard";
+import { AdminPreview } from "@/features/admin/admin-preview";
+import { AdminHome } from "@/features/panel/admin-home";
+import { shouldEnforceAppAccess } from "@/lib/auth/runtime";
 
 export default function AdminPage() {
-  return (
-    <AdminShell>
-      <AdminDashboard />
-    </AdminShell>
-  );
+  return <AdminShell>{shouldEnforceAppAccess() ? <AdminHome /> : <AdminPreview />}</AdminShell>;
 }

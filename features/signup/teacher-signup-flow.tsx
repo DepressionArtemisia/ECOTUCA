@@ -6,22 +6,18 @@ export function TeacherSignupFlow() {
   return (
     <MultistepSignupFlow
       applicationRole="teacher"
-      title="Cadastro de professor"
-      eyebrow="Rede pedagógica"
-      description="Para educadores e facilitadores que apoiam conteúdos, turmas, materiais, fórum, mentoria e avaliação dentro da ECOTUCA."
+      title="Quero ensinar na ECOTUCA"
+      description="Conte quem você é e o que pode ensinar. A coordenação lê a inscrição e responde por e-mail."
       storageKey="ecotuca:signup:teacher"
       sections={teacherSections}
-      asideTitle="Participação pedagógica"
+      asideTitle="Depois do envio"
       asideItems={[
-        "Perfil avaliado pela coordenação.",
-        "Conteúdos passam por curadoria antes de publicar.",
-        "Turmas e fórum dependem de agenda combinada.",
-        "Materiais oficiais precisam de autorização de uso.",
-        "Acesso ao painel e liberado após aprovação."
+        "A coordenação lê sua inscrição e responde por e-mail.",
+        "Com a aprovação, o seu painel de professor abre.",
+        "Turmas e horários são combinados com você.",
+        "Só envie materiais que você pode compartilhar."
       ]}
-      analysisTitle="Depois do envio"
-      analysisDescription="A coordenação avalia aderencia pedagógica, experiência com jovens, disponibilidade e materiais antes de alinhar participação."
-      submitLabel="Enviar cadastro"
+      submitLabel="Enviar inscrição"
     />
   );
 }

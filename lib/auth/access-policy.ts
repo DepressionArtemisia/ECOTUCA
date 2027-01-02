@@ -85,7 +85,7 @@ export function getAppAccessRequirement(pathname: string): AccessRequirement | n
   }
 
   return {
-    label: "Area interna ECOTUCA",
+    label: "Área interna ECOTUCA",
     roles: allAppRoles,
     statuses: approvedOnly
   };

@@ -2,7 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { PublicShell } from "@/components/layout/public-shell";
+import { Casa, casaTones } from "@/components/brand/casa";
+import { MorroNoite } from "@/components/brand/morro-noite";
 import { TerritoryStack } from "@/components/brand/territory-stack";
+import { courseName, courseOutline } from "@/lib/content/course-outline";
+import { publicRoutes } from "@/lib/content/public-routes";
 import { getMediaAsset } from "@/lib/mock-data/media-assets";
 import { canonicalOrigin, pageMetadata, siteDescription, siteTitle, socialImage } from "@/lib/seo";
 
@@ -33,27 +37,6 @@ const website = {
 const panorama = getMediaAsset("complexo-alemao-panorama");
 const laje = getMediaAsset("complexo-alemao-public-domain");
 
-const trails = [
-  {
-    tone: "trail-blue",
-    title: "Formação de guia local",
-    text: "Planejar um percurso, conduzir um grupo com segurança e contar a história do território com a própria voz.",
-    topics: ["Hospitalidade", "Segurança", "Narrativa"]
-  },
-  {
-    tone: "trail-mint",
-    title: "Meio ambiente e biodiversidade",
-    text: "Ecologia urbana, a Serra da Misericórdia, água e resíduos, e os cuidados de quem leva gente para a trilha.",
-    topics: ["Serra", "Água", "Resíduos"]
-  },
-  {
-    tone: "trail-orange",
-    title: "Agenda 2030 e empreendedorismo",
-    text: "Turismo responsável, renda que fica no bairro e como mostrar o resultado do seu trabalho para quem apoia.",
-    topics: ["ODS", "Renda local", "Impacto"]
-  }
-];
-
 const places = [
   ["Serra da Misericórdia", "natureza e memória"],
   ["Mirantes do Alemão", "leitura da paisagem"],
@@ -62,16 +45,10 @@ const places = [
 ];
 
 const steps = [
-  { step: "#E9635D", stepText: "#B8433E", title: "Confira as inscrições", text: "Quando houver inscrições abertas, apresente seu vínculo com o território e sua disponibilidade." },
-  { step: "#FCC224", stepText: "#9A6B00", title: "Aguarde a análise", text: "A coordenação lê cada inscrição e responde pelo contato que você informou." },
-  { step: "#335595", stepText: "#335595", title: "Estude e pratique", text: "Aulas curtas na plataforma, atividades no território e devolutiva de quem ensina." },
-  { step: "#2ACCB5", stepText: "#0F7A6B", title: "Conclua a trilha", text: "A coordenação orienta sobre os critérios de certificação da turma." }
-];
-
-const routes = [
-  { slug: "serra-da-misericordia", title: "Serra da Misericórdia", text: "Natureza, memória e mirantes, com guia formado na ECOTUCA.", image: getMediaAsset("panorama-zona-norte-penha") },
-  { slug: "mirantes-e-memorias-do-complexo", title: "Mirantes da Penha e do Alemão", text: "Paisagem, fotografia e a relação entre os dois morros.", image: getMediaAsset("igreja-da-penha") },
-  { slug: "caminho-verde-do-alemao", title: "Caminhos do Alemão", text: "O território contado por quem vive nele: cultura, memória e cotidiano.", image: getMediaAsset("visao-do-complexo") }
+  { step: "#E9635D", stepText: "#B8433E", title: "Crie sua conta", text: "Entre com o Google ou com o e-mail. O painel abre na hora e você completa seus dados lá dentro." },
+  { step: "#FCC224", stepText: "#9A6B00", title: "Entre na sua turma", text: "Cada turma tem até 30 pessoas e um professor para tirar dúvidas." },
+  { step: "#335595", stepText: "#335595", title: "Estude e pratique", text: "Aulas curtas na plataforma, atividades para decidir e praticar, e devolutiva de quem ensina." },
+  { step: "#2ACCB5", stepText: "#0F7A6B", title: "Conclua a trilha", text: "Com todas as etapas concluídas, o certificado sai com o seu nome e um código para conferir." }
 ];
 
 export default function HomePage() {
@@ -87,12 +64,12 @@ export default function HomePage() {
           </p>
           <div className="mt-9 flex flex-wrap gap-3" style={{ "--d": ".28s" } as CSSProperties}>
             <Link href="/cadastro" className="cta-primary">Quero estudar</Link>
-            <Link href="#trilhas" className="cta-secondary">Ver as trilhas</Link>
+            <Link href="#curso" className="cta-secondary">Ver o curso</Link>
           </div>
           <dl className="hero-facts" style={{ "--d": ".36s" } as CSSProperties}>
             <div><dt>Para quem</dt><dd>Jovens do Complexo do Alemão e arredores</dd></div>
-            <div><dt>Como entrar</dt><dd>Inscrição online e análise da coordenação</dd></div>
-            <div><dt>Ao concluir</dt><dd>Certificação conforme as regras da turma</dd></div>
+            <div><dt>Como entrar</dt><dd>Conta aberta na hora, com Google ou e-mail</dd></div>
+            <div><dt>Ao concluir</dt><dd>Certificado com o seu nome</dd></div>
           </dl>
         </div>
         <figure>
@@ -104,19 +81,19 @@ export default function HomePage() {
         </figure>
       </section>
 
-      <section id="trilhas" className="site-container pb-[clamp(4rem,8vw,7.5rem)]" aria-labelledby="trilhas-titulo">
-        <div className="split-head">
-          <h2 id="trilhas-titulo" className="display-2">Três trilhas, o mesmo chão.</h2>
-          <p>Cada trilha junta aulas curtas na plataforma, atividades no território e devolutiva dos professores. Você avança no seu ritmo e a turma caminha junto.</p>
-        </div>
-        <div>
-          {trails.map((trail) => (
-            <Link key={trail.title} href="/como-funciona" className={`trail-band ${trail.tone}`}>
-              <h3>{trail.title}</h3>
-              <p>{trail.text}</p>
-              <ul aria-label="Temas">{trail.topics.map((topic) => <li key={topic}>{topic}</li>)}</ul>
-            </Link>
-          ))}
+      <section id="curso" className="course-band" aria-labelledby="curso-titulo">
+        <div className="site-container section-pad course-band-grid">
+          <div>
+            <h2 id="curso-titulo" className="display-2">Cada etapa acende uma casa.</h2>
+            <p className="lead">A {courseName} é um caminho só, do ponto de encontro ao alto do morro. Você lê, pratica, e a próxima etapa se abre.</p>
+            <MorroNoite total={95} lit={38} className="morro-curso mt-8" />
+          </div>
+          <div>
+            <ol className="course-index" style={{ "--rows": Math.ceil(courseOutline.length / 2) } as CSSProperties}>
+              {courseOutline.map(({ title }, index) => <li key={title}><Casa tone={casaTones[index % 5]} shape={index * 2 % 5} lit /><h3>{title}</h3></li>)}
+            </ol>
+            <Link href="/como-funciona#indice" className="cta-secondary mt-8">Ver o que tem em cada trecho</Link>
+          </div>
         </div>
       </section>
 
@@ -134,7 +111,7 @@ export default function HomePage() {
       </section>
 
       <section className="site-container section-pad" aria-labelledby="jornada-titulo">
-        <h2 id="jornada-titulo" className="display-2 max-w-[11em]">Da inscrição ao certificado.</h2>
+        <h2 id="jornada-titulo" className="display-2 max-w-[11em]">Da porta de entrada ao certificado.</h2>
         <ol className="steps">
           {steps.map((item, index) => (
             <li key={item.title} style={{ "--step": item.step, "--step-text": item.stepText } as CSSProperties}>
@@ -155,10 +132,10 @@ export default function HomePage() {
             <Link href="/roteiros" className="cta-secondary mt-8">Conhecer os roteiros</Link>
           </div>
           <ul>
-            {routes.map((route) => (
+            {publicRoutes.map((route) => (
               <li key={route.slug}>
                 <Link href={`/roteiros/${route.slug}`} className="route-row">
-                  <Image src={route.image.src} alt="" width={272} height={200} sizes="136px" />
+                  <Image src={getMediaAsset(route.image).src} alt="" width={272} height={200} sizes="136px" />
                   <div>
                     <h3>{route.title}</h3>
                     <p>{route.text}</p>

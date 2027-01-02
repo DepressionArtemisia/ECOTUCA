@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { Award, Languages, Star } from "lucide-react";
+import { shouldEnforceAppAccess } from "@/lib/auth/runtime";
 import { PublicShell } from "@/components/layout/public-shell";
 import { RouteCard } from "@/components/cards/route-card";
 import { Badge } from "@/components/ui/badge";
@@ -8,6 +9,8 @@ import { guides, tourRoutes } from "@/lib/mock-data/ecotuca";
 export const metadata = { robots: { index: false } };
 
 export default async function GuidePage({ params }: { params: Promise<{ id: string }> }) {
+  // Perfis de exemplo: existem só no modo de demonstração.
+  if (shouldEnforceAppAccess()) notFound();
   const { id } = await params;
   const guide = guides.find((item) => item.id === id);
   if (!guide) notFound();

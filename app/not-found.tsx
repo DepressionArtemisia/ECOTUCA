@@ -1,16 +1,18 @@
+import Link from "next/link";
+import { Casa } from "@/components/brand/casa";
 import { PublicShell } from "@/components/layout/public-shell";
-import { EcoLink } from "@/components/brand/eco-button";
 
 export default function NotFound() {
   return (
     <PublicShell>
-      <section className="mx-auto flex min-h-[58vh] max-w-3xl flex-col items-start justify-center px-5 py-16">
-        <p className="rounded-full bg-brand-coral px-4 py-2 text-sm font-black text-white">404</p>
-        <h1 className="brand-display mt-5 text-5xl text-brand-brown dark:text-brand-yellow">Caminho não encontrado</h1>
-        <p className="mt-4 text-lg text-brand-brown/75 dark:text-brand-cream">
-          Esta página não esta disponível. Volte para o início e continue pela plataforma ECOTUCA.
-        </p>
-        <EcoLink href="/" className="mt-6">Voltar para o início</EcoLink>
+      <section className="site-container page-body min-h-[58vh]">
+        <Casa dim shape={2} className="w-28" />
+        <h1 className="display-2 mt-6">Aqui não tem casa.</h1>
+        <p className="mt-5 max-w-[32em] text-lg text-[var(--muted)]">Esta página não existe ou mudou de endereço. Confira o link ou siga por um destes caminhos.</p>
+        <div className="page-actions !mt-8">
+          <Link href="/" className="cta-primary">Ir para o início</Link>
+          <Link href="/app" className="cta-secondary">Abrir meu painel</Link>
+        </div>
       </section>
     </PublicShell>
   );

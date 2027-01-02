@@ -1,37 +1,48 @@
-import { pageMetadata } from "@/lib/seo";
+import type { CSSProperties } from "react";
 import Link from "next/link";
+import { Casa, casaTones } from "@/components/brand/casa";
+import { PageBand } from "@/components/layout/page-band";
 import { PublicShell } from "@/components/layout/public-shell";
-import { RichPageHeader } from "@/components/layout/rich-page-header";
-import { buttonVariants } from "@/components/ui/button";
+import { courseOutline } from "@/lib/content/course-outline";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = pageMetadata("/como-funciona", "Como funciona a formação | ECOTUCA", "Entenda a inscrição, a análise da coordenação, as trilhas e a jornada de formação em ecoturismo da ECOTUCA.");
+export const metadata = pageMetadata("/como-funciona", "Como funciona a formação | ECOTUCA", "Entenda a entrada, a turma, a trilha e o certificado da formação em ecoturismo da ECOTUCA.");
 
 const steps = [
-  { title: "Confira as inscrições", description: "Quando houver um formulário aberto, escolha o perfil de aluno ou professor e revise as informações antes de enviar." },
-  { title: "Aguarde a análise", description: "A coordenação confere as informações e entra em contato para explicar a próxima etapa. Tenha em mãos o protocolo da inscrição." },
-  { title: "Comece a formação", description: "Quando receber acesso, entre para acompanhar as trilhas e realizar as atividades. Professores acompanham as turmas e orientam as entregas." },
-  { title: "Conclua as etapas do curso", description: "A coordenação e os professores acompanham a conclusão das atividades e orientam sobre a certificação de cada turma." }
+  { title: "Crie sua conta", text: "Entre com o Google ou peça um link por e-mail. O painel abre na hora. Quem quer ensinar preenche a inscrição de professor e espera a resposta da coordenação." },
+  { title: "Diga quem você é", text: "Você escolhe a sua casa no morro, conta sua idade e escreve o nome que vai no certificado. De 12 a 17 anos, informa também o contato de um responsável." },
+  { title: "Entre na turma", text: "Cada turma tem até 30 pessoas e um professor. Ficou com dúvida, pergunte a ele de dentro da própria aula." },
+  { title: "Suba etapa por etapa", text: "Cada etapa junta leitura curta e atividades. Concluiu uma, a casa acende e a próxima abre." },
+  { title: "Chegue ao alto do morro", text: "Passe nas provas, entregue o seu projeto e emita o certificado com o seu nome. Qualquer pessoa confere pelo código se ele é verdadeiro." }
 ];
 
 export default function ComoFuncionaPage() {
   return (
     <PublicShell>
-      <div className="site-container space-y-5 py-9 sm:py-14">
-        <RichPageHeader eyebrow="A formação" title="Da inscrição ao certificado" description="A formação aproxima o aprendizado digital das práticas de turismo comunitário e educação ambiental no Complexo do Alemão." />
-        <ol className="grid gap-4 md:grid-cols-2">
-          {steps.map(({ title, description }, index) => (
-            <li key={title} className="brand-card p-5 sm:p-7">
-              <span className="workspace-icon font-bold" aria-hidden="true">{index + 1}</span>
-              <h2 className="text-card-title mt-3">{title}</h2>
-              <p className="mt-2 max-w-[62ch] text-[var(--muted)]">{description}</p>
-            </li>
-          ))}
+      <PageBand tone="blue" title="Da entrada ao certificado">Você estuda no celular ou no computador, no seu ritmo, com uma turma e um professor por perto.</PageBand>
+      <div className="site-container page-body">
+        <ol className="way">
+          {steps.map(({ title, text }, index) => <li key={title}>
+            <Casa tone={casaTones[index]} shape={[1, 0, 2, 4, 3][index]} lit />
+            <div><h2>{title}</h2><p>{text}</p></div>
+          </li>)}
         </ol>
-        <div className="flex flex-wrap gap-2">
-          <Link className={buttonVariants()} href="/cadastro">Consultar inscrições</Link>
-          <Link className={buttonVariants({ variant: "outline" })} href="/faq">Ver perguntas frequentes</Link>
-        </div>
       </div>
+      <section className="course-band" aria-labelledby="indice">
+        <div className="site-container section-pad">
+          <h2 id="indice" className="display-2">O que você vai estudar</h2>
+          <ol className="course-index mt-10" style={{ "--rows": Math.ceil(courseOutline.length / 2) } as CSSProperties}>
+            {courseOutline.map(({ title, text }, index) => <li key={title}>
+              <Casa tone={casaTones[index % 5]} shape={index * 2 % 5} lit />
+              <div><h3>{title}</h3><p>{text}</p></div>
+            </li>)}
+          </ol>
+          <div className="page-actions">
+            <Link className="cta-primary" href="/cadastro">Criar minha conta</Link>
+            <Link className="cta-secondary" href="/faq">Tirar dúvidas</Link>
+          </div>
+        </div>
+      </section>
     </PublicShell>
   );
 }

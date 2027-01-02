@@ -1,6 +1,8 @@
 -- Ensaio das regras de turmas e entregas. Rodar só em base isolada, depois das duas migrações pedagógicas.
 -- Todos os registros são revertidos no fim.
 begin;
+-- A entrada automática em turmas tem ensaio próprio em rehearsal-paineis.sql.
+insert into public.system_settings (key, value) values ('turmas', '{"auto": false}') on conflict (key) do update set value = excluded.value;
 
 insert into auth.users (id, email) values
   ('f0000001-0000-4000-8000-000000000001', 'admin@turmas.invalid'),

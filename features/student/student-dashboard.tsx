@@ -1,169 +1,146 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
-import { Bell, Play, RotateCw } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import type { CSSProperties } from "react";
+import { Casa, casaFills } from "@/components/brand/casa";
+import { HouseRow } from "@/components/brand/house-row";
+import { MorroNoite } from "@/components/brand/morro-noite";
+import { buttonVariants } from "@/components/ui/button";
 import { useAuth } from "@/features/auth/auth-provider";
-import { exampleStudentOverview, loadStudentOverview, type StudentOverview, type TrackTone } from "@/lib/data/student-overview";
-import { getMediaAsset } from "@/lib/mock-data/media-assets";
-
-const territory = getMediaAsset("visao-do-complexo");
-
-const toneStyles: Record<TrackTone, { chip: string; bar: string; track: string }> = {
-  blue: { chip: "bg-brand-blue text-white", bar: "bg-brand-blue", track: "bg-[#e6ecf6] dark:bg-white/10" },
-  mint: { chip: "bg-brand-mint text-brand-brown", bar: "bg-brand-mint", track: "bg-[#ddf6f2] dark:bg-white/10" },
-  orange: { chip: "bg-brand-orange text-brand-brown", bar: "bg-brand-orange", track: "bg-[#ffebdc] dark:bg-white/10" },
-  coral: { chip: "bg-brand-coral text-brand-brown", bar: "bg-brand-coral", track: "bg-[#fbe3e2] dark:bg-white/10" }
-};
-
-function greeting() {
-  const hour = new Date().getHours();
-  return hour < 12 ? "Bom dia" : hour < 18 ? "Boa tarde" : "Boa noite";
-}
+import { CourseworkState } from "@/features/coursework/coursework-state";
+import { listAccountCertificates, listAccountNotices } from "@/lib/data/account-records";
+import { loadCourses, type Course } from "@/lib/data/course";
+import { exampleCourses } from "@/lib/data/example-course";
+import { isLit, lessonsOf, moduleName, moduleTone, nextLesson, progressText, toneInk } from "@/lib/course-path";
+import { FirstSteps } from "./first-steps";
+import { useMyClass, useStudentDetails } from "./use-student";
 
 export function StudentDashboard() {
   const { user, loading } = useAuth();
-  const [overview, setOverview] = useState<StudentOverview | null>(null);
+  const { details, needsFirstSteps, firstName, query } = useStudentDetails();
+  const real = user?.source === "supabase" ? user.id : undefined;
+  const courses = useQuery({ queryKey: ["courses", user?.id], enabled: Boolean(user), queryFn: async () => real ? loadCourses(real) : exampleCourses() });
 
-  const load = useCallback(async () => {
-    if (!user) return;
-    setOverview(null);
-    if (user.source === "demo" || !user.id) { setOverview(exampleStudentOverview()); return; }
-    try {
-      setOverview(await loadStudentOverview(user.id));
-    } catch {
-      setOverview({ state: "error", message: "Não foi possível carregar suas trilhas agora." });
-    }
-  }, [user]);
+  if (loading || !user || courses.isPending || (query.isLoading && real)) return <DashboardSkeleton />;
+  if (courses.isError) return <CourseworkState pending={false} retry={() => void courses.refetch()} />;
 
-  useEffect(() => { void load(); }, [load]);
+  if (needsFirstSteps && details) return <div className="workspace-grid">
+    <header className="night-panel hill-hero">
+      <div className="hill-hero-copy"><h1>Que bom ter você aqui, {firstName}.</h1><p className="mt-4 max-w-[36ch] text-lg">Responda três perguntas rápidas e a trilha se abre.</p></div>
+      <MorroNoite total={95} lit={0} className="hill-hero-art hidden sm:block" />
+    </header>
+    <FirstSteps details={details} />
+  </div>;
 
-  const firstName = user?.name?.split(" ")[0];
-
-  return (
-    <div className="workspace-grid">
-      <header>
-        <h1 className="display-2">{greeting()}{firstName ? `, ${firstName}` : ""}.</h1>
-        <p className="mt-3 max-w-[55ch] text-lg text-[var(--muted)]">Retome a aula de onde parou e acompanhe cada trilha.</p>
-      </header>
-
-      {(loading || !overview) && <DashboardSkeleton />}
-
-      {overview?.state === "error" && (
-        <section className="brand-card flex flex-wrap items-center gap-4 p-6" role="alert">
-          <div className="min-w-0 flex-1">
-            <h2 className="text-lg font-bold">{overview.message}</h2>
-            <p className="mt-1 text-[var(--muted)]">Confira sua conexão e tente de novo. Se continuar, avise a coordenação.</p>
-          </div>
-          <button type="button" onClick={() => void load()} className="cta-secondary cta-compact"><RotateCw size={16} aria-hidden="true" /> Tentar de novo</button>
-        </section>
-      )}
-
-      {overview?.state === "empty" && (
-        <div className="grid gap-5 lg:grid-cols-3">
-          <section className="brand-card p-6 lg:col-span-2" aria-labelledby="sem-trilha">
-            <h2 id="sem-trilha" className="display-3">Sua turma ainda está sendo montada.</h2>
-            <p className="mt-3 max-w-[48ch] text-[var(--muted)]">A coordenação matricula cada aluno aprovado em uma trilha. Assim que a sua matrícula sair, a primeira aula aparece aqui.</p>
-            <Link href="/contato" className="text-link mt-5 inline-block">Falar com a coordenação</Link>
-          </section>
-          <Notices notices={overview.notices} />
-        </div>
-      )}
-
-      {overview?.state === "ready" && (
-        <>
-          <div className="grid gap-5 lg:grid-cols-3">
-            {overview.resume ? (
-              <section className="brand-card grid overflow-hidden sm:grid-cols-2 lg:col-span-2" aria-labelledby="retomar">
-                <div className="relative min-h-48">
-                  <Image src={territory.src} alt="" fill sizes="(max-width: 639px) 100vw, 420px" className="object-cover" />
-                </div>
-                <div className="flex flex-col gap-3 p-6">
-                  <span className={`self-start rounded-full px-3 py-1 text-sm font-bold ${toneStyles[overview.resume.tone].chip}`}>{overview.resume.trackTitle}</span>
-                  <h2 id="retomar" className="text-2xl font-bold leading-tight">{overview.resume.title}</h2>
-                  <p className="text-[var(--muted)]">Aula {overview.resume.order} de {overview.resume.total}{overview.resume.durationMinutes ? `, ${overview.resume.durationMinutes} min` : ""}</p>
-                  <Bar value={overview.resume.percent} tone={overview.resume.tone} label="Progresso da aula" />
-                  <Link href={`/app/aluno/aulas/${overview.resume.id}`} className="cta-primary mt-auto self-start"><Play size={17} aria-hidden="true" /> {overview.resume.percent > 0 ? "Continuar aula" : "Começar aula"}</Link>
-                </div>
-              </section>
-            ) : (
-              <section className="brand-card p-6 lg:col-span-2">
-                <h2 className="display-3">Todas as aulas concluídas.</h2>
-                <p className="mt-3 text-[var(--muted)]">Abra a trilha para emitir seu certificado ou acompanhar o que está com o professor.</p>
-                <Link href="/app/aluno/trilhas" className="cta-primary cta-compact mt-4">Abrir minhas trilhas</Link>
-              </section>
-            )}
-            <Notices notices={overview.notices} />
-          </div>
-
-          <div className="grid gap-5 lg:grid-cols-3">
-            <section className="brand-card p-6 lg:col-span-2" aria-labelledby="minhas-trilhas">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h2 id="minhas-trilhas" className="text-xl font-bold">Suas trilhas</h2>
-                <Link href="/app/aluno/trilhas" className="text-link text-sm">Ver todas</Link>
-              </div>
-              <ul className="mt-5 grid gap-5">
-                {overview.tracks.map((track) => (
-                  <li key={track.id}>
-                    <Link href={`/app/aluno/trilhas/${track.id}`} className="block rounded-lg focus-visible:outline-offset-4">
-                      <div className="flex flex-wrap justify-between gap-2 font-bold"><span>{track.title}</span><span>{track.percent}%</span></div>
-                      <Bar value={track.percent} tone={track.tone} label={`Progresso em ${track.title}`} />
-                      <p className="mt-2 text-sm text-[var(--muted)]">{track.completedLessons} de {track.totalLessons} aulas concluídas</p>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
-            <section className="flex flex-col justify-center rounded-[var(--radius-card)] border-2 border-dashed border-[var(--border-soft)] p-6" aria-labelledby="certificados">
-              <h2 id="certificados" className="text-xl font-bold">{overview.certificates ? `${overview.certificates} certificado${overview.certificates > 1 ? "s" : ""}` : "Seu primeiro certificado aparece aqui"}</h2>
-              <p className="mt-2 text-[var(--muted)]">{overview.certificates ? "Baixe e compartilhe quando quiser." : "Conclua todas as aulas de uma trilha para liberar."}</p>
-              <Link href="/app/aluno/certificados" className="text-link mt-4 self-start">{overview.certificates ? "Ver certificados" : "Ver o que falta"}</Link>
-            </section>
-          </div>
-          {overview.source === "exemplo" && <p className="text-sm text-[var(--muted)]">Prévia com conteúdo de exemplo. Com a conta conectada, esta tela mostra as suas trilhas.</p>}
-        </>
-      )}
+  // A trilha em andamento abre o painel. As outras ficam na lista.
+  const course = courses.data.find((item) => nextLesson(item) && item.completed > 0) ?? courses.data.find(nextLesson) ?? courses.data[0];
+  if (!course) return <WaitingForCourse name={firstName} />;
+  const others = courses.data.filter((item) => item.id !== course.id);
+  return <div className="workspace-grid">
+    <Hero course={course} name={firstName} />
+    <StretchNow course={course} />
+    <div className="grid gap-x-12 gap-y-9 pt-3 md:grid-cols-2 xl:grid-cols-3">
+      <ClassNote />
+      <Notices userId={real} />
+      <CertificateNote userId={real} course={course} name={details?.full_name ?? user.name} />
     </div>
-  );
+    {others.length > 0 && <section aria-labelledby="outras-trilhas">
+      <h2 id="outras-trilhas" className="text-card-title">Outras trilhas</h2>
+      <ul className="mt-3 divide-y divide-[var(--border-soft)]">{others.map((item) => <li key={item.id} className="flex flex-wrap items-baseline justify-between gap-x-6 py-3">
+        <Link href={`/app/aluno/trilhas/${item.id}`} className="text-link text-lg">{item.title}</Link><span className="text-[var(--muted)]">{item.completed} de {item.total} etapas</span></li>)}</ul>
+    </section>}
+    {!real && <p className="text-sm text-[var(--muted)]">Prévia com conteúdo de exemplo. Com a conta conectada, esta tela mostra a sua trilha.</p>}
+  </div>;
 }
 
-function Bar({ value, tone, label }: { value: number; tone: TrackTone; label: string }) {
-  const safe = Math.max(0, Math.min(100, value));
-  return (
-    <div role="progressbar" aria-label={label} aria-valuenow={safe} aria-valuemin={0} aria-valuemax={100} className={`mt-2 h-2 rounded-full ${toneStyles[tone].track}`}>
-      <div className={`h-full rounded-full ${toneStyles[tone].bar}`} style={{ width: `${safe}%` }} />
+function Hero({ course, name }: { course: Course; name: string }) {
+  const lessons = lessonsOf(course);
+  const lit = lessons.filter(isLit).length;
+  const left = lessons.length - lit;
+  const next = nextLesson(course);
+  return <header className="night-panel hill-hero">
+    <div className="hill-hero-copy">
+      <h1>{lit ? `Oi, ${name}.` : `Vamos subir, ${name}?`}</h1>
+      <p className="mt-4 text-lg">{course.ready ? `Você terminou o curso: ${progressText(course)}.${left ? ` Ainda dá para acender ${left === 1 ? "1 casa opcional" : `${left} casas opcionais`}.` : " Todas as casas estão acesas."}` : lit ? `${progressText(course)}.` : "Cada etapa que você conclui acende uma casa. Comece pela primeira."}</p>
+      {next && !course.ready ? <div className="hill-next">
+        <strong>{next.title}</strong>
+        <span className="mt-1 block opacity-85">{next.duration_minutes ? `Cerca de ${next.duration_minutes} minutos` : "Próxima etapa"}</span>
+        <Link href={`/app/aluno/aulas/${next.id}`} className={buttonVariants({ size: "lg", className: "mt-4" })}>{lit ? "Continuar daqui" : "Acender a primeira casa"}</Link>
+      </div> : <div className="hill-next">
+        <strong>{course.ready ? "Você chegou ao alto do morro." : "Tudo entregue. Falta o retorno do professor."}</strong>
+        <Link href={`/app/aluno/trilhas/${course.id}${course.ready ? "#certificado" : ""}`} className={buttonVariants({ size: "lg", className: "mt-4" })}>{course.ready ? "Ver meu certificado" : "Ver a trilha"}</Link>
+        {next && <Link href={`/app/aluno/aulas/${next.id}`} className="mt-4 block underline underline-offset-4">Etapa opcional: {next.title}</Link>}
+      </div>}
     </div>
-  );
+    <MorroNoite total={lessons.length} lit={lit} className="hill-hero-art" label={`Morro com as casas das etapas: ${progressText(course)}`} />
+  </header>;
 }
 
-function Notices({ notices }: { notices: { id: string; title: string; message?: string; unread: boolean }[] }) {
-  return (
-    <section className="brand-card flex flex-col p-6" aria-labelledby="avisos">
-      <h2 id="avisos" className="flex items-center gap-2 text-xl font-bold"><Bell size={19} aria-hidden="true" /> Avisos</h2>
-      {notices.length ? (
-        <ul className="mt-3 divide-y divide-[var(--border-soft)]">
-          {notices.map((notice) => (
-            <li key={notice.id} className="py-3">
-              <p className={notice.unread ? "font-bold" : undefined}>{notice.title}</p>
-              {notice.message && <p className="mt-1 text-sm text-[var(--muted)]">{notice.message}</p>}
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p className="mt-3 text-[var(--muted)]">Nenhum aviso por enquanto. Recados da coordenação e dos professores aparecem aqui.</p>
-      )}
-      <Link href="/app/notificacoes" className="text-link mt-auto pt-3 text-sm">Ver notificações</Link>
-    </section>
-  );
+function StretchNow({ course }: { course: Course }) {
+  const next = nextLesson(course);
+  const index = Math.max(0, course.modules.findIndex((module) => module.lessons.some(({ id }) => id === next?.id)));
+  const stretch = course.modules[index];
+  if (!stretch || !next || course.ready) return null;
+  const tone = moduleTone(index);
+  return <section className="stretch-now" style={{ "--tone": casaFills[tone], "--tone-ink": toneInk[tone] } as CSSProperties} aria-labelledby="trecho-atual">
+    <div className="min-w-0">
+      <p className="font-bold">{moduleName(course, index)}</p>
+      <h2 id="trecho-atual" className="text-section-title">{stretch.title}</h2>
+      {stretch.description && <p className="mt-2 max-w-[48ch] text-lg">{stretch.description}</p>}
+      <Link href={`/app/aluno/trilhas/${course.id}`} className="text-link mt-3 inline-block">Ver a trilha inteira</Link>
+    </div>
+    <HouseRow module={stretch} index={index} tone={tone === "blue" ? "yellow" : tone} />
+  </section>;
+}
+
+function ClassNote() {
+  const room = useMyClass().data;
+  const teacher = room?.teachers.map(({ name }) => name).join(" e ");
+  return <section aria-labelledby="sua-turma">
+    <h2 id="sua-turma" className="text-card-title">{room?.cohort ?? "Sua turma"}</h2>
+    {room?.state === "placed" ? <>
+      <p className="mt-2 max-w-[40ch] text-lg">{teacher ? `Quem acompanha você é ${teacher}.` : "O professor da turma ainda vai ser escolhido. Enquanto isso, a coordenação responde."}{room.classmates > 0 && ` Você estuda com mais ${room.classmates} ${room.classmates === 1 ? "pessoa" : "pessoas"}.`}</p>
+      <Link href="/app/mensagens?nova=1" className="text-link mt-3 inline-block">{teacher ? "Mandar uma dúvida" : "Falar com a coordenação"}</Link>
+    </> : <>
+      <p className="mt-2 max-w-[40ch] text-lg">{room?.state === "waiting" ? "A coordenação está montando a sua turma. Você recebe um aviso quando ela estiver pronta." : "Tire dúvidas das aulas com o professor ou fale com a coordenação."}</p>
+      <Link href="/app/mensagens?nova=1" className="text-link mt-3 inline-block">Mandar mensagem</Link>
+    </>}
+  </section>;
+}
+
+function Notices({ userId }: { userId?: string }) {
+  const notices = useQuery({ queryKey: ["account-notices", userId], enabled: Boolean(userId), queryFn: () => listAccountNotices(userId!) }).data ?? [];
+  return <section aria-labelledby="avisos">
+    <h2 id="avisos" className="text-card-title">Avisos</h2>
+    {notices.length ? <ul className="mt-2 grid gap-2.5 text-lg">{notices.slice(0, 3).map((notice) => <li key={notice.id} className={notice.read_at ? "text-[var(--muted)]" : "font-bold"}>
+      {notice.href?.startsWith("/app/") ? <Link href={notice.href} className="hover:underline">{notice.title}</Link> : notice.title}</li>)}</ul>
+      : <p className="mt-2 max-w-[40ch] text-lg">Nada novo. Os recados do professor e da coordenação chegam aqui.</p>}
+    {notices.length > 0 && <Link href="/app/notificacoes" className="text-link mt-3 inline-block">Ver todos</Link>}
+  </section>;
+}
+
+function CertificateNote({ userId, course, name }: { userId?: string; course: Course; name: string }) {
+  const issued = useQuery({ queryKey: ["account-certificates", userId], enabled: Boolean(userId), queryFn: () => listAccountCertificates(userId!) }).data?.find((item) => !item.revoked);
+  return <section aria-labelledby="seu-certificado">
+    <h2 id="seu-certificado" className="text-card-title">Certificado</h2>
+    <p className="mt-2 max-w-[40ch] text-lg">{issued ? "O seu já está pronto, com código para qualquer pessoa conferir." : <>No fim da trilha, ele sai com o nome <b className="[overflow-wrap:anywhere]">{name}</b>.</>}</p>
+    <Link href={issued ? `/app/aluno/certificados/${issued.id}` : userId ? "/app/perfil" : `/app/aluno/trilhas/${course.id}`} className="text-link mt-3 inline-block">{issued ? "Abrir certificado" : "Conferir meu nome"}</Link>
+  </section>;
+}
+
+function WaitingForCourse({ name }: { name: string }) {
+  return <div className="workspace-grid">
+    <header className="night-panel hill-hero">
+      <div className="hill-hero-copy"><h1>Oi, {name}.</h1>
+        <p className="mt-4 max-w-[38ch] text-lg">A sua turma está sendo montada pela coordenação. Assim que ela ficar pronta, a primeira etapa aparece aqui.</p>
+        <Link href="/app/mensagens?nova=1" className={buttonVariants({ size: "lg", className: "mt-6" })}>Falar com a coordenação</Link></div>
+      <MorroNoite total={95} lit={0} className="hill-hero-art" />
+    </header>
+  </div>;
 }
 
 function DashboardSkeleton() {
-  return (
-    <div className="grid gap-5 lg:grid-cols-3" role="status">
-      <span className="sr-only">Carregando seu painel…</span>
-      <div className="h-64 animate-pulse rounded-[var(--radius-card)] bg-[var(--surface-alt)] lg:col-span-2" />
-      <div className="h-64 animate-pulse rounded-[var(--radius-card)] bg-[var(--surface-alt)]" />
-    </div>
-  );
+  return <div className="workspace-grid" role="status"><span className="sr-only">Carregando seu painel…</span>
+    <div className="night-panel grid min-h-[24rem] place-items-center"><Casa tone="yellow" shape={1} lit className="w-20" /></div></div>;
 }
