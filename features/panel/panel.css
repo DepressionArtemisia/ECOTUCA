@@ -27,8 +27,20 @@
 .todo-list strong { display: block; font-size: 1.06rem; }
 .todo-list small { display: block; font-size: .9rem; color: var(--muted); }
 .todo-number { display: grid; place-items: center; min-height: 2.75rem; background: var(--brand-yellow); color: #3a1a16; clip-path: var(--cut-a); font-family: var(--font-headline); font-size: 1.7rem; font-weight: 900; line-height: 1; }
+.todo-number[data-long] { font-size: 1.05rem; }
 .todo-action { grid-column: 2; font-weight: 700; color: var(--link-text); text-decoration: underline; text-underline-offset: .25em; }
 @media (min-width: 640px) { .todo-list a { grid-template-columns: 3.25rem minmax(0, 1fr) auto; } .todo-action { grid-column: auto; } }
+
+/* Para começar e avisos enviados */
+.start-steps { margin-top: .75rem; border-top: 2px solid var(--foreground); }
+.start-steps li { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); gap: .6rem 1rem; align-items: center; padding: 1rem .5rem; border-bottom: 1px solid var(--border-soft); }
+.start-steps h3 { font-weight: 700; font-size: 1.15rem; } .start-steps p { max-width: 62ch; color: var(--muted); } .start-action { grid-column: 2; }
+.start-steps li[data-done] .todo-number { background: #1c8a79; color: #fff; } .start-steps li[data-done] h3 { color: var(--muted); font-weight: 400; }
+@media (min-width: 760px) { .start-steps li { grid-template-columns: 3.25rem minmax(0, 1fr) auto; } .start-action { grid-column: auto; } }
+.invite-help { margin-top: .9rem; } .invite-help summary { display: inline-flex; align-items: center; min-height: 2.75rem; cursor: pointer; font-weight: 700; color: var(--link-text); text-decoration: underline; text-underline-offset: .25em; } .invite-help > p { max-width: 65ch; margin: .2rem 0 .75rem; }
+.sent-list { border-top: 2px solid var(--foreground); margin-top: .5rem; } .sent-list > li { border-bottom: 1px solid var(--border-soft); }
+.sent-list summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .75rem .25rem; cursor: pointer; } .sent-list summary:hover { background: var(--surface-alt); } .sent-list strong { display: block; overflow-wrap: anywhere; } .sent-list small { display: block; color: var(--muted); font-size: .875rem; }
+.sent-read { flex: none; font-size: .9rem; font-variant-numeric: tabular-nums; } .sent-list details > p { padding: 0 .25rem 1rem; max-width: 65ch; }
 
 /* Turma: casa do morro */
 .house { --wall: #e9635d; position: relative; display: grid; width: 100%; }
@@ -122,6 +134,7 @@ a.house-window:focus-visible { outline: 3px solid #fff; outline-offset: -3px; bo
 /* Ficha, turma e percurso */
 .person-layout { display: grid; gap: 2rem clamp(1.5rem, 3vw, 2.75rem); }
 .person-layout > * { min-width: 0; }
+.jump-link { justify-self: start; text-decoration: underline; } @media (min-width: 1180px) { .jump-link { display: none; } }
 @media (min-width: 1180px) { .person-layout { grid-template-columns: minmax(0, 1fr) 21rem; } }
 .detail-list { margin-top: .75rem; } .detail-list div { padding: .5rem 0; border-bottom: 1px solid var(--border-soft); overflow-wrap: anywhere; } .detail-list dt { font-size: .85rem; color: var(--muted); } .detail-list dd { font-weight: 700; }
 .step-module { border-bottom: 1px solid var(--border-soft); } .step-module:first-child { border-top: 2px solid var(--foreground); }
@@ -135,7 +148,7 @@ a.house-window:focus-visible { outline: 3px solid #fff; outline-offset: -3px; bo
 .step-module small { display: block; color: var(--muted); } .step-note { grid-column: 2; font-size: .9rem; color: var(--muted); }
 @media (min-width: 640px) { .step-module > ul:not(.path-list) > li { grid-template-columns: 1.1rem minmax(0, 1fr) auto; } .step-note { grid-column: auto; } }
 .path-list > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .2rem 1rem; align-items: center; padding: .5rem 0; }
-.path-list small { display: inline; color: var(--muted); }
+.path-list small:not(.block) { display: inline; } .path-list small { color: var(--muted); }
 .path-bar { grid-column: 1 / -1; grid-row: 2; height: .7rem; background: var(--surface-alt); } .path-bar i { display: block; height: 100%; background: var(--chart-bar); }
 .path-value { font-size: .9rem; font-variant-numeric: tabular-nums; white-space: nowrap; } .path-list .path-facts { grid-column: 1 / -1; }
 @media (min-width: 760px) { .path-list > li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 6.5rem; } .path-bar { grid-column: auto; grid-row: auto; } .path-value { text-align: right; } .path-list .path-facts { margin-bottom: .3rem; } }

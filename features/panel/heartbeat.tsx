@@ -6,6 +6,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useAuth } from "@/features/auth/auth-provider";
+import { markNoticesRead } from "@/lib/data/account-records";
 import { isUuid } from "@/lib/data/course";
 import { sendHeartbeat, type Heartbeat } from "@/lib/data/panels";
 import "./panel.css";
@@ -38,14 +39,15 @@ export function PlatformHeartbeat() {
         if (!active) return;
         if (pulse.status !== status || (pulse.role && pulse.role !== role)) { window.location.assign("/app"); return; }
         const latest = pulse.notice;
-        if (latest && latest.id !== seen.current) {
+        if (latest && (!seen.current || latest.created_at > seen.current)) {
           // O primeiro retorno só marca o ponto de partida: avisos antigos ficam no sino.
           const fresh = Date.now() - Date.parse(latest.created_at) < 90000;
           if (seen.current !== null || fresh) setNotice(latest);
           void cache.invalidateQueries({ queryKey: ["unread-notices"] });
           void cache.invalidateQueries({ queryKey: ["account-notices"] });
         }
-        seen.current = latest?.id ?? "";
+        if (latest && latest.created_at > (seen.current ?? "")) seen.current = latest.created_at;
+        else seen.current ??= "";
       } catch {
         // Sem rede ou sem a atualização do banco, a página segue normal.
       }
@@ -77,9 +79,15 @@ export function PlatformHeartbeat() {
     return () => window.clearTimeout(timer);
   }, [notice]);
 
+  // Fechar ou abrir conta como lido; quem só deixou passar continua com o aviso no sino.
+  function dismiss(id: string) {
+    setNotice(null);
+    void markNoticesRead(user!.id!, id).then(() => cache.invalidateQueries({ queryKey: ["unread-notices"] })).catch(() => {});
+  }
+
   return <div aria-live="polite" className="notice-dock">{notice && <div className="notice-toast">
     <div className="min-w-0 flex-1"><p className="font-bold">{notice.title}</p>{notice.message && <p className="mt-1 text-sm">{notice.message}</p>}
-      <Link href={notice.href?.startsWith("/app/") ? notice.href : "/app/notificacoes"} onClick={() => setNotice(null)} className="inline-action text-sm underline">Abrir</Link></div>
-    <button type="button" className="icon-control" onClick={() => setNotice(null)} aria-label="Fechar aviso"><X size={17} aria-hidden="true" /></button>
+      <Link href={notice.href?.startsWith("/app/") ? notice.href : "/app/notificacoes"} onClick={() => dismiss(notice.id)} className="inline-action text-sm underline">Abrir</Link></div>
+    <button type="button" className="icon-control" onClick={() => dismiss(notice.id)} aria-label="Fechar aviso"><X size={17} aria-hidden="true" /></button>
   </div>}</div>;
 }
