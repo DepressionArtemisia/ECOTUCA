@@ -1,5 +1,13 @@
 # Tasks
 
+## Entrega para avaliação
+
+- [x] Integrar e testar visual, entrada do aluno, turmas, painéis e curso ampliado.
+- [ ] Rodar `deploy/deliver.sh` na VPS e publicar.
+- [ ] Importar e publicar o curso em Trilhas.
+- [ ] Testar Google, e-mail e envio de arquivos em produção.
+- [ ] Encerrar as contas de avaliação com `deploy/test-access.py encerrar`.
+
 ## Login com Google
 
 - [x] Acessar o projeto do Google Cloud com a conta institucional após a verificação em duas etapas.
