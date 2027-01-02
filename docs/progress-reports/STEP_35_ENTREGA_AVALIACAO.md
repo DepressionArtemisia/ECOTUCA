@@ -32,5 +32,5 @@
 ## Falta conferir em produção
 
 - Google com uma conta real, entrega de e-mail e envio de arquivos.
-- Publicação do aplicativo no Google Auth Platform. Em modo de teste, só os endereços convidados entram.
+- Marca no Google Auth Platform. O login usa só nome, e-mail e perfil, então [funciona para qualquer conta](https://support.google.com/cloud/answer/15549945) mesmo antes de publicar o aplicativo. O nome e o logotipo na tela do Google podem depender da verificação da marca.
 - Carga horária, texto do certificado, responsável pelos dados e política de privacidade com a coordenação.
