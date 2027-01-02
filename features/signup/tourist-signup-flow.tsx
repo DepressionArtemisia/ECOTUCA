@@ -7,7 +7,6 @@ export function TouristSignupFlow() {
     <MultistepSignupFlow
       applicationRole="tourist"
       title="Cadastro de turista"
-      eyebrow="Visitante responsável"
       description="Para visitantes, escolas, universidades, empresas e parceiros interessados em experiências comunitarias, ambientais e territorialmente respeitosas."
       storageKey="ecotuca:signup:tourist"
       sections={touristSections}
@@ -19,7 +18,6 @@ export function TouristSignupFlow() {
         "Orientações de preparo são enviadas antes da visita.",
         "Valores e disponibilidade dependem de retorno da equipe."
       ]}
-      analysisTitle="Como a equipe responde"
       analysisDescription="A equipe cruza data, roteiro, perfil do grupo, acessibilidade e agenda de guias para retornar com uma proposta responsável."
       submitLabel="Enviar interesse"
     />
