@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
 import { EthicalNotice } from "@/components/content/ethical-notice";
 import { PublicShell } from "@/components/layout/public-shell";
@@ -44,6 +44,7 @@ export default async function RegisterRolePage({ params }: { params: Promise<{ r
   const { role } = await params;
   if (!(Object.hasOwn(roles, role))) notFound();
   const availability = signupAvailability();
+  if (role === "aluno" && availability === "open") redirect("/cadastro#aluno");
   if (availability === "closed" || (availability === "open" && (role === "guia" || role === "turista"))) {
     return (
       <PublicShell>

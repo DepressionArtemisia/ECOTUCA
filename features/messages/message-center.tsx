@@ -109,7 +109,7 @@ function NewConversation() {
   const [failure, setFailure] = useState("");
   const contacts = useQuery({ queryKey: ["message-contacts", user?.id], enabled: Boolean(user?.id), queryFn: listContacts });
   const admin = user?.role === "admin" || user?.role === "super_admin";
-  const options = (contacts.data ?? []).map((contact, index) => ({ value: String(index), label: user?.role === "student" ? `${contact.name} (professor, ${contact.cohort})` : contact.cohort ? `${contact.name} (${contact.cohort})` : `${contact.name} (${roleNames[contact.kind]})` }));
+  const options = (contacts.data ?? []).map((contact, index) => ({ value: String(index), member: contact.member_id, label: user?.role === "student" ? `${contact.name} (professor, ${contact.cohort})` : contact.cohort ? `${contact.name} (${contact.cohort})` : `${contact.name} (${roleNames[contact.kind]})` }));
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -135,7 +135,7 @@ function NewConversation() {
     <form method="post" onSubmit={(event) => void submit(event)} className="brand-card space-y-4 p-5 sm:p-6">
       <h2 className="text-card-title">Nova conversa</h2>
       {admin && !options.length ? <p>Aprove um aluno ou professor para começar uma conversa.</p> : <>
-        <label className="block text-sm font-bold">Para<select name="to" required className="field-control mt-2 w-full">
+        <label className="block text-sm font-bold">Para<select name="to" required defaultValue={options.find(({ member }) => member && member === params.get("para"))?.value} className="field-control mt-2 w-full">
           {options.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
           {!admin && <option value="admin">Coordenação</option>}
         </select></label>

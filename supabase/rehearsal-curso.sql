@@ -1,6 +1,8 @@
 -- Ensaio do curso completo. Rodar só em base isolada, depois de 20261230_curso_completo.sql.
 -- Todos os registros são revertidos no fim.
 begin;
+-- A entrada automática em turmas tem ensaio próprio em rehearsal-paineis.sql.
+insert into public.system_settings (key, value) values ('turmas', '{"auto": false}') on conflict (key) do update set value = excluded.value;
 insert into auth.users (id, email) values
   ('a0000001-0000-4000-8000-000000000001', 'admin@curso.invalid'), ('a0000002-0000-4000-8000-000000000002', 'prof@curso.invalid'),
   ('a0000003-0000-4000-8000-000000000003', 'outroprof@curso.invalid'), ('a0000004-0000-4000-8000-000000000004', 'aluna@curso.invalid'),

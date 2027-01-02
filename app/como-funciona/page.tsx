@@ -4,20 +4,20 @@ import { PublicShell } from "@/components/layout/public-shell";
 import { RichPageHeader } from "@/components/layout/rich-page-header";
 import { buttonVariants } from "@/components/ui/button";
 
-export const metadata = pageMetadata("/como-funciona", "Como funciona a formação | ECOTUCA", "Entenda a inscrição, a análise da coordenação, as trilhas e a jornada de formação em ecoturismo da ECOTUCA.");
+export const metadata = pageMetadata("/como-funciona", "Como funciona a formação | ECOTUCA", "Entenda a entrada, a turma, as trilhas e a jornada de formação em ecoturismo da ECOTUCA.");
 
 const steps = [
-  { title: "Confira as inscrições", description: "Quando houver um formulário aberto, escolha o perfil de aluno ou professor e revise as informações antes de enviar." },
-  { title: "Aguarde a análise", description: "A coordenação confere as informações e entra em contato para explicar a próxima etapa. Tenha em mãos o protocolo da inscrição." },
-  { title: "Comece a formação", description: "Quando receber acesso, entre para acompanhar as trilhas e realizar as atividades. Professores acompanham as turmas e orientam as entregas." },
-  { title: "Conclua as etapas do curso", description: "A coordenação e os professores acompanham a conclusão das atividades e orientam sobre a certificação de cada turma." }
+  { title: "Crie sua conta", description: "O aluno entra com o Google ou pede um link por e-mail. O painel abre na hora. Quem quer ensinar preenche a inscrição de professor e espera a resposta da coordenação." },
+  { title: "Complete seus dados e entre na turma", description: "Você conta como quer ser chamado, sua idade e o nome que vai no certificado. De 12 a 17 anos, informa também o contato de um responsável. Cada turma tem até 30 pessoas e um professor." },
+  { title: "Siga a trilha etapa por etapa", description: "Cada etapa junta leitura, atividades e revisão. Concluiu uma, a próxima abre. Ficou com dúvida, pergunte ao professor pela própria aula." },
+  { title: "Conclua as etapas do curso", description: "Passe nas provas, entregue o projeto e emita o certificado com o seu nome. Qualquer pessoa pode conferir se ele é verdadeiro pelo código." }
 ];
 
 export default function ComoFuncionaPage() {
   return (
     <PublicShell>
       <div className="site-container space-y-5 py-9 sm:py-14">
-        <RichPageHeader eyebrow="A formação" title="Da inscrição ao certificado" description="A formação aproxima o aprendizado digital das práticas de turismo comunitário e educação ambiental no Complexo do Alemão." />
+        <RichPageHeader eyebrow="A formação" title="Da entrada ao certificado" description="A formação aproxima o aprendizado digital das práticas de turismo comunitário e educação ambiental no Complexo do Alemão." />
         <ol className="grid gap-4 md:grid-cols-2">
           {steps.map(({ title, description }, index) => (
             <li key={title} className="brand-card p-5 sm:p-7">
@@ -28,7 +28,7 @@ export default function ComoFuncionaPage() {
           ))}
         </ol>
         <div className="flex flex-wrap gap-2">
-          <Link className={buttonVariants()} href="/cadastro">Consultar inscrições</Link>
+          <Link className={buttonVariants()} href="/cadastro">Criar minha conta</Link>
           <Link className={buttonVariants({ variant: "outline" })} href="/faq">Ver perguntas frequentes</Link>
         </div>
       </div>

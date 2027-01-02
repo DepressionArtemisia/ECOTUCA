@@ -23,7 +23,9 @@ export function AccountSummary({ statusOnly = false }: { statusOnly?: boolean })
   const { user, loading } = useAuth();
   if (loading) return <p role="status">Carregando sua conta…</p>;
   if (!user) return <Link href="/entrar" className="inline-action">Entre para consultar sua conta</Link>;
-  const status = statusCopy[user.status];
+  // Aluno aprovado volta a esperar só quando a coordenação precisa falar com a família.
+  const status = user.role === "student" && user.status === "pending"
+    ? { title: "Falta falar com a sua família", detail: "A coordenação vai falar com o responsável que você informou. Assim que ele confirmar, a trilha abre para você." } : statusCopy[user.status];
 
   return (
     <section className="brand-card max-w-3xl p-5 sm:p-8">

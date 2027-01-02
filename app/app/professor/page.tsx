@@ -1,10 +1,10 @@
+import dynamic from "next/dynamic";
 import { AppShell } from "@/components/layout/app-shell";
-import { TeacherDashboard } from "@/features/teacher/teacher-dashboard";
+import { TeacherHome } from "@/features/panel/teacher-home";
+import { shouldEnforceAppAccess } from "@/lib/auth/runtime";
+
+const Preview = dynamic(() => import("@/features/teacher/teacher-dashboard").then((module) => module.TeacherDashboard));
 
 export default function TeacherPage() {
-  return (
-    <AppShell title="Professor" roleContext="teacher">
-      <TeacherDashboard />
-    </AppShell>
-  );
+  return <AppShell title="Professor" roleContext="teacher">{shouldEnforceAppAccess() ? <TeacherHome /> : <Preview />}</AppShell>;
 }

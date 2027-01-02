@@ -14,8 +14,8 @@ const typeNames: Record<Activity["type"], string> = {
   checklist: "Tarefa de campo", reflection: "Diário de bordo", open_text: "Resposta para o professor"
 };
 
-export function PracticeCard({ activity, saved, userId, position, onSaved }: {
-  activity: Activity; saved?: SavedAnswer; userId?: string; position: number; onSaved: (result: SubmitResult) => void;
+export function PracticeCard({ activity, saved, userId, position, next, onSaved }: {
+  activity: Activity; saved?: SavedAnswer; userId?: string; position: number; next?: () => void; onSaved: (result: SubmitResult) => void;
 }) {
   const written = activity.type === "open_text" || activity.type === "reflection";
   const [value, setValue, clearDraft] = useDraft<Answer>(`ecotuca:answer:${userId ?? "previa"}:${activity.id}`, saved?.answer ?? {});
@@ -52,9 +52,9 @@ export function PracticeCard({ activity, saved, userId, position, onSaved }: {
   return <article className="brand-card min-w-0 p-5 sm:p-6" id={`atividade-${activity.id}`}>
     <div className="flex flex-wrap items-center gap-2">
       <p className="text-sm font-bold text-[var(--muted)]">{position}. {typeNames[activity.type]}</p>
-      <Badge tone={done ? "mint" : status === "changes_requested" ? "coral" : "yellow"}>{label}</Badge>
+      {(label !== "Para fazer") && <Badge tone={done ? "mint" : status === "changes_requested" ? "coral" : "yellow"}>{label}</Badge>}
     </div>
-    <h3 className="text-card-title mt-2">{activity.title}</h3>
+    <h3 className="text-section-title mt-2">{activity.title}</h3>
     {activity.prompt && <Markdown className="mt-3">{activity.prompt}</Markdown>}
     {feedback && <div className="callout callout-blue mt-4"><p className="callout-title">Devolutiva do professor</p><p className="whitespace-pre-wrap">{feedback}</p></div>}
     <div className="mt-4"><ActivityInput activity={activity} value={answer} onChange={setValue} result={result} disabled={!editing || sending} /></div>
@@ -70,8 +70,11 @@ export function PracticeCard({ activity, saved, userId, position, onSaved }: {
       : editing ? <EcoButton className="mt-4 w-full sm:w-auto" disabled={sending || !isAnswered(activity, answer)} onClick={() => void send()}>
         {sending ? "Enviando…" : activity.type === "open_text" ? "Enviar ao professor" : written ? "Guardar no diário" : activity.type === "checklist" ? "Concluir tarefa" : "Conferir resposta"}
       </EcoButton>
-        : status !== "approved" && activity.type !== "checklist" && <EcoButton variant="outline" className="mt-4 w-full sm:w-auto" onClick={() => { setEditing(true); if (activity.type === "scenario") setValue({ path: [] }); }}>
-          {written ? "Editar resposta" : done ? "Refazer" : "Tentar de novo"}
-        </EcoButton>}
+        : <div className="mt-5 flex flex-wrap gap-2">
+          {done && next && <EcoButton className="w-full sm:w-auto" onClick={next}>Próxima atividade</EcoButton>}
+          {status !== "approved" && activity.type !== "checklist" && <EcoButton variant={done ? "outline" : "primary"} className="w-full sm:w-auto" onClick={() => { setEditing(true); setOutcome(null); if (activity.type === "scenario") setValue({ path: [] }); }}>
+            {written ? "Editar resposta" : done ? "Refazer" : "Tentar de novo"}
+          </EcoButton>}
+        </div>}
   </article>;
 }

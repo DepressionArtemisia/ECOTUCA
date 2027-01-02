@@ -1,12 +1,14 @@
 "use client";
 
 import { Check, ClipboardCheck, X } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { EcoButton } from "@/components/brand/eco-button";
 import { Badge } from "@/components/ui/badge";
 import { useAuth } from "@/features/auth/auth-provider";
 import { shouldEnforceAppAccess } from "@/lib/auth/runtime";
 import { getApprovalQueue, setApprovalStatus, type ApprovalQueueItem, type ReviewDecision } from "@/lib/data/admin";
+import { errorText } from "@/lib/data/course";
 import type { UserRole } from "@/types/domain";
 
 const roles: Record<UserRole, string> = {
@@ -38,6 +40,14 @@ export function ApprovalQueue() {
     return () => { active = false; };
   }, [authLoading, preview, attempt, user?.id]);
 
+  useEffect(() => {
+    if (authLoading || preview) return;
+    const timer = window.setInterval(() => {
+      if (!document.hidden && saving === null) void getApprovalQueue(false).then((items) => { setRows(items); setFailed(false); }).catch(() => {});
+    }, 15000);
+    return () => window.clearInterval(timer);
+  }, [authLoading, preview, saving]);
+
   async function review(row: ApprovalQueueItem, decision: ReviewDecision) {
     if (saving !== null) return;
     if (decision === "rejected" && !window.confirm(`Recusar a solicitação de ${row.name}?`)) return;
@@ -54,8 +64,8 @@ export function ApprovalQueue() {
             : row.kind === "profile" ? "Acesso liberado para este perfil."
               : "Inscrição aprovada. As inscrições recebidas por este fluxo entram na fila de envio do convite.");
       if (!preview) setAttempt((value) => value + 1);
-    } catch {
-      setMessage("A decisão não foi registrada. Tente novamente.");
+    } catch (error) {
+      setMessage(errorText(error, "A decisão não foi registrada. Tente novamente."));
     } finally {
       setSaving(null);
     }
@@ -66,9 +76,8 @@ export function ApprovalQueue() {
       <header className="brand-card p-5 sm:p-8">
         <p className="section-label"><span /> Coordenação</p>
         <h1 className="text-display-lg mt-3">Aprovações</h1>
-        <p className="mt-3 max-w-[62ch] text-[var(--muted)]">Revise as inscrições e os perfis pendentes. Para estudantes de 16 ou 17 anos, confirme a participação com o responsável antes de aprovar.</p>
+        <p className="mt-3 max-w-[62ch] text-[var(--muted)]">Revise as inscrições e os perfis pendentes. Criança com menos de 12 anos só entra depois que a coordenação fala com o responsável e confirma na ficha.</p>
         {!authLoading && preview && <Badge className="mt-3" tone="yellow">Fila de demonstração</Badge>}
-        {!preview && <EcoButton className="mt-4" variant="outline" disabled={loading || saving !== null} onClick={() => setAttempt((value) => value + 1)}>Atualizar fila</EcoButton>}
       </header>
       {message && <p className="brand-card p-4 text-sm" role="status">{message}</p>}
       {loading ? (
@@ -103,7 +112,8 @@ export function ApprovalQueue() {
               </details>
             )}
           </div>
-          <div className="flex shrink-0 flex-wrap gap-2">
+          <div className="flex shrink-0 flex-wrap items-center gap-2">
+            {row.kind === "profile" && !preview && <Link href={`/app/admin/usuarios/${row.id}`} className="inline-action text-sm">Abrir ficha</Link>}
             <EcoButton onClick={() => review(row, "approved")} disabled={saving !== null}><Check size={16} /> Aprovar</EcoButton>
             <EcoButton variant="outline" onClick={() => review(row, "rejected")} disabled={saving !== null}><X size={16} /> Recusar</EcoButton>
           </div>

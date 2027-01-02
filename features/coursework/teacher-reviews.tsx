@@ -13,10 +13,11 @@ import { CourseworkState, courseworkDate } from "./coursework-state";
 export function TeacherReviews() {
   const { user } = useAuth();
   const [message, setMessage] = useState("");
-  const queue = useQuery({ queryKey: ["coursework-reviews", user?.id], queryFn: async () => {
+  const queue = useQuery({ queryKey: ["coursework-reviews", user?.id], refetchInterval: 20000, queryFn: async () => {
     const [assignments, activities] = await Promise.all([listPendingReviews(true), listActivityReviews()]);
     return { assignments, activities };
   } });
+  const waiting = queue.data ? queue.data.assignments.length + queue.data.activities.length : 0;
   const done = (saved: boolean) => {
     setMessage(saved ? "Devolutiva registrada. O aluno receberá um aviso no painel." : "A entrega foi atualizada ou avaliada. A fila foi recarregada.");
     void queue.refetch();
@@ -25,10 +26,10 @@ export function TeacherReviews() {
     <header className="workspace-intro">
       <div>
         <h1 className="text-display-lg">Avaliações e devolutivas</h1>
-        <p className="mt-3 text-[var(--muted)]">Leia as respostas e informe o que o aluno precisa ajustar ou aprove a entrega.</p>
+        <p className="mt-3 text-[var(--muted)]">Leia as respostas e informe o que o aluno precisa ajustar ou aprove a entrega.{waiting >= 50 ? " As mais antigas aparecem primeiro, 50 por vez." : waiting > 1 && ` São ${waiting} esperando, começando pelas mais antigas.`}</p>
       </div>
     </header>
-    {message && <p className="brand-card p-4 text-sm" role="status">{message}</p>}
+    {message && <p className="brand-card sticky top-[4.75rem] z-10 p-4 font-bold" role="status">{message}</p>}
     {!queue.isSuccess ? <CourseworkState pending={!queue.isError} retry={() => void queue.refetch()} />
       : queue.data.assignments.length + queue.data.activities.length ? <>
         {queue.data.activities.map((item) => <ReviewCard key={`${item.activity_id}:${item.student_id}:${item.submitted_at}`} done={done} title={item.activity}
