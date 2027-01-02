@@ -2,8 +2,11 @@ import { Bell, Database, Palette, ShieldCheck } from "lucide-react";
 import { AdminShell } from "@/components/layout/admin-shell";
 import { PerifaCard } from "@/components/brand/perifa-card";
 import { Badge } from "@/components/ui/badge";
+import { ClassRulesPage } from "@/features/panel/class-rules";
+import { shouldEnforceAppAccess } from "@/lib/auth/runtime";
 
 export default function AdminSettingsPage() {
+  if (shouldEnforceAppAccess()) return <AdminShell><ClassRulesPage /></AdminShell>;
   return (
     <AdminShell>
       <section className="mx-auto max-w-7xl space-y-6">

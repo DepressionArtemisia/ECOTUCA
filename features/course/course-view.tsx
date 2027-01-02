@@ -3,14 +3,15 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
-import { Award, Check, Clock, Lock } from "lucide-react";
-import { useState } from "react";
-import { Badge } from "@/components/ui/badge";
+import { useState, type CSSProperties } from "react";
+import { Casa, casaFills, type CasaTone } from "@/components/brand/casa";
+import { MorroNoite } from "@/components/brand/morro-noite";
 import { EcoButton } from "@/components/brand/eco-button";
 import { buttonVariants } from "@/components/ui/button";
-import { Progress } from "@/components/ui/progress";
 import { useAuth } from "@/features/auth/auth-provider";
 import { CourseworkState } from "@/features/coursework/coursework-state";
+import { useStudentDetails } from "@/features/student/use-student";
+import { houseShape, isLit, lessonsOf, moduleDone, moduleName, moduleTone, nextLesson, toneInk } from "@/lib/course-path";
 import { listAccountCertificates } from "@/lib/data/account-records";
 import { errorText, issueCertificate, loadCourses, type Course, type CourseLesson, type LessonKind } from "@/lib/data/course";
 
@@ -30,86 +31,113 @@ export function useCourseAccess() {
 export function CourseList() {
   const { userId, studentId, base } = useCourseAccess();
   const courses = useQuery({ queryKey: ["courses", userId], enabled: Boolean(userId), queryFn: () => loadCourses(studentId) });
+  // Com uma trilha só, o aluno cai direto no caminho.
+  if (studentId && courses.data?.length === 1) return <CourseView trackId={courses.data[0].id} />;
   return <section className="mx-auto max-w-5xl space-y-4">
     <header className="workspace-intro"><h1 className="text-display-lg">{studentId ? "Minhas trilhas" : "Trilhas"}</h1></header>
     {!courses.isSuccess ? <CourseworkState pending={!courses.isError} retry={() => void courses.refetch()} />
-      : courses.data.length ? <ul className="grid gap-4 md:grid-cols-2">{courses.data.map((course) => <li key={course.id} className="brand-card flex min-w-0 flex-col p-5 sm:p-6">
-        <h2 className="text-card-title">{course.title}</h2>
-        {course.description && <p className="mt-2 text-[var(--muted)]">{course.description}</p>}
-        <p className="mt-3 text-sm">{course.modules.length} módulos, {course.modules.reduce((sum, module) => sum + module.lessons.length, 0)} etapas</p>
-        {studentId && <><Progress className="mt-3" value={course.total ? course.completed / course.total * 100 : 0} label={`Progresso em ${course.title}`} /><p className="mt-2 text-sm font-bold">{course.completed} de {course.total} concluídas</p></>}
-        <Link href={`${base}/trilhas/${course.id}`} className={buttonVariants({ className: "mt-5 self-start" })}>{!studentId ? "Ver o curso" : course.completed ? "Continuar" : "Começar"}</Link>
-      </li>)}</ul>
+      : courses.data.length ? <ul className="grid gap-5">{courses.data.map((course) => {
+        const lit = studentId ? lessonsOf(course).filter(isLit).length : 0;
+        return <li key={course.id} className="night-panel hill-hero">
+          <div className="hill-hero-copy">
+            <h2 className="display-3">{course.title}</h2>
+            {course.description && <p className="mt-3 max-w-[46ch] text-lg">{course.description}</p>}
+            <p className="mt-3 font-bold">{studentId ? `${lit} de ${lessonsOf(course).length} casas acesas` : `${course.modules.length} trechos, ${lessonsOf(course).length} etapas`}</p>
+            <Link href={`${base}/trilhas/${course.id}`} className={buttonVariants({ size: "lg", className: "mt-5" })}>{!studentId ? "Ver o curso" : lit ? "Abrir a trilha" : "Começar"}</Link>
+          </div>
+          <MorroNoite total={lessonsOf(course).length} lit={lit} className="hill-hero-art" />
+        </li>;
+      })}</ul>
         : <p className="brand-card p-5">{studentId ? "Você ainda não tem trilhas. A coordenação libera o acesso quando sua matrícula sair." : "Nenhuma trilha disponível para o seu perfil."}</p>}
   </section>;
 }
 
 export function CourseView({ trackId }: { trackId: string }) {
   const { userId, studentId, base } = useCourseAccess();
+  const { avatar, needsFirstSteps } = useStudentDetails();
   const course = useQuery({ queryKey: ["course", trackId, userId], enabled: Boolean(userId), queryFn: () => loadCourses(studentId, trackId) });
   if (!course.isSuccess) return <CourseworkState pending={!course.isError} retry={() => void course.refetch()} />;
   const track = course.data[0];
   if (!track) return <section className="brand-card p-5"><h1 className="text-section-title">Trilha indisponível</h1><p className="mt-2 text-[var(--muted)]">Confira as trilhas da sua matrícula.</p><Link className="inline-action mt-3" href={`${base}/trilhas`}>Ver trilhas</Link></section>;
 
-  const lessons = track.modules.flatMap((module) => module.lessons);
-  const next = lessons.find((lesson) => lesson.state === "open" && lesson.is_required) ?? lessons.find((lesson) => lesson.state === "open");
-  const current = track.modules.find((module) => module.lessons.some((lesson) => lesson.id === next?.id)) ?? track.modules[0];
+  const lessons = lessonsOf(track);
+  const next = studentId ? nextLesson(track) : undefined;
+  const lit = studentId ? lessons.filter(isLit).length : 0;
   const waiting = lessons.filter((lesson) => lesson.state === "awaiting_review").length;
-  return <section className="mx-auto max-w-5xl space-y-6">
-    <header>
-      <Link href={`${base}/trilhas`} className="inline-action text-sm">Todas as trilhas</Link>
-      <h1 className="text-display-lg mt-1">{track.title}</h1>
-      {track.description && <p className="mt-3 max-w-[68ch] text-lg text-[var(--muted)]">{track.description}</p>}
-    </header>
-    {studentId ? <div className="brand-card grid gap-4 p-5 sm:grid-cols-[1fr_auto] sm:items-center sm:p-6">
-      <div>
-        <p className="font-bold">{track.completed} de {track.total} etapas concluídas</p>
-        <Progress className="mt-2" value={track.total ? track.completed / track.total * 100 : 0} label="Progresso no curso" />
-        {waiting > 0 && <p className="mt-2 text-sm text-[var(--muted)]">{waiting === 1 ? "Uma etapa espera" : `${waiting} etapas esperam`} a avaliação do professor.</p>}
+  const current = studentId ? track.modules.findIndex((module) => module.lessons.some(({ id }) => id === next?.id)) : 0;
+  return <section className="mx-auto grid max-w-6xl gap-6">
+    <header className="night-panel hill-hero">
+      <div className="hill-hero-copy">
+        <h1>{track.title}</h1>
+        {studentId ? <p className="mt-4 max-w-[40ch] text-lg">{lit ? `${lit} de ${lessons.length} casas acesas.` : `São ${lessons.length} casas para acender, do ponto de encontro até o alto.`}{waiting > 0 && ` ${waiting === 1 ? "Uma etapa espera" : `${waiting} etapas esperam`} o retorno do professor.`}</p>
+          : <p className="mt-4 max-w-[44ch] text-lg">Prévia da trilha do aluno: {track.modules.length} trechos e {lessons.length} etapas. Tudo fica aberto e nada é gravado.</p>}
+        {next && <div className="hill-next"><strong>{next.title}</strong>
+          <Link href={needsFirstSteps ? "/app/aluno" : `${base}/aulas/${next.id}`} className={buttonVariants({ size: "lg", className: "mt-4" })}>{lit ? "Continuar daqui" : "Começar a subida"}</Link></div>}
       </div>
-      {next && <Link href={`${base}/aulas/${next.id}`} className={buttonVariants({ size: "lg" })}>{track.completed ? "Continuar" : "Começar o curso"}</Link>}
-    </div> : <p className="brand-card p-4 text-sm">Você está vendo o curso como prévia. Todas as etapas ficam abertas e nada é gravado.</p>}
+      <MorroNoite total={lessons.length} lit={lit} className="hill-hero-art" />
+    </header>
 
-    <div className="space-y-3">
-      {track.modules.map((module, index) => {
-        const finished = module.lessons.filter((lesson) => lesson.state === "completed").length;
-        return <details key={module.id} className="brand-card course-module" open={!studentId ? index === 0 : module.id === current?.id}>
-          <summary>
-            <span className="module-number" data-done={(studentId && finished === module.lessons.length) || undefined}>{studentId && finished === module.lessons.length ? <Check size={20} aria-label="Módulo concluído" /> : index + 1}</span>
-            <span className="min-w-0 flex-1"><span className="block text-lg font-bold leading-snug">{module.title}</span>
-              <span className="mt-0.5 block text-sm text-[var(--muted)]">{studentId ? `${finished} de ${module.lessons.length} etapas` : `${module.lessons.length} etapas`}</span></span>
-          </summary>
-          {module.description && <p className="px-5 pb-3 text-[var(--muted)] sm:px-6">{module.description}</p>}
-          <ol className="course-trail">{module.lessons.map((lesson) => <LessonRow key={lesson.id} lesson={lesson} base={base} current={Boolean(studentId) && lesson.id === next?.id} />)}</ol>
-        </details>;
-      })}
-    </div>
+    <div className="stretches">{track.modules.map((module, index) => <Stretch key={module.id} course={track} index={index} base={base} open={index === current} nextId={next?.id} student={Boolean(studentId)} avatar={avatar} />)}</div>
     {track.certificate_enabled && studentId && <CertificateStep track={track} userId={studentId} />}
   </section>;
 }
 
-function LessonRow({ lesson, base, current }: { lesson: CourseLesson; base: string; current: boolean }) {
-  const detail = [kindLabels[lesson.kind], lesson.duration_minutes ? `${lesson.duration_minutes} min` : "", lesson.is_required ? "" : "opcional"].filter(Boolean).join(", ");
+// O caminho vira para um lado e para o outro, como beco de morro. Medidas em rem.
+const turns = [0, 2.5, 4.5, 3, .75];
+
+function Stretch({ course, index, base, open, nextId, student, avatar }: {
+  course: Course; index: number; base: string; open: boolean; nextId?: string; student: boolean; avatar: { tone: CasaTone; shape: number };
+}) {
+  const stretch = course.modules[index];
+  const tone = moduleTone(index);
+  const lit = stretch.lessons.filter(isLit).length;
+  return <details className="stretch" open={open} style={{ "--tone": casaFills[tone], "--tone-ink": toneInk[tone] } as CSSProperties}>
+    <summary>
+      <span className="min-w-0"><span className="stretch-count font-bold">{moduleName(course, index)}</span><h2>{stretch.title}</h2>
+        <span className="stretch-count mt-1 block">{!student ? `${stretch.lessons.length} etapas` : moduleDone(stretch) ? "Trecho concluído" : lit ? `${lit} de ${stretch.lessons.length} casas acesas` : `${stretch.lessons.length} casas para acender`}</span></span>
+    </summary>
+    <div className="stretch-body">
+      <div className="stretch-about">{stretch.description && <p>{stretch.description}</p>}</div>
+      <ol className="path">{stretch.lessons.map((lesson, position) => <PathStep key={lesson.id} lesson={lesson} tone={tone} shape={houseShape(index, position)} base={base} now={lesson.id === nextId} avatar={avatar}
+        x={turns[position % turns.length]} following={position < stretch.lessons.length - 1 ? turns[(position + 1) % turns.length] : undefined} student={student} />)}</ol>
+    </div>
+  </details>;
+}
+
+function PathStep({ lesson, tone, shape, base, now, avatar, x, following, student }: {
+  lesson: CourseLesson; tone: CasaTone; shape: number; base: string; now: boolean; avatar: { tone: CasaTone; shape: number }; x: number; following?: number; student: boolean;
+}) {
+  const lit = student && isLit(lesson);
+  const locked = lesson.state === "locked";
+  const detail = [lesson.kind === "lesson" ? "" : kindLabels[lesson.kind], lesson.duration_minutes ? `${lesson.duration_minutes} min` : "", lesson.is_required ? "" : "opcional"].filter(Boolean).join(", ");
   const content = <>
-    <span className="trail-node" data-state={current ? "current" : lesson.state} aria-hidden="true">
-      {lesson.state === "completed" ? <Check size={15} /> : lesson.state === "locked" ? <Lock size={13} /> : lesson.state === "awaiting_review" ? <Clock size={14} /> : null}
+    <span className="path-house">
+      <Casa tone={now ? avatar.tone : tone} shape={now ? avatar.shape : shape} lit={lit} dim={locked} />
+      {now && <svg className="path-pin" viewBox="0 0 24 32" aria-hidden="true"><path d="M12 0C5.4 0 0 5.2 0 11.7 0 20.5 12 32 12 32s12-11.5 12-20.3C24 5.2 18.6 0 12 0z" fill="#E9635D" /><circle cx="12" cy="11.5" r="4.6" fill="#FFF" /></svg>}
     </span>
-    <span className="min-w-0 flex-1"><span className="block font-bold">{lesson.title}</span><span className="block text-sm text-[var(--muted)]">{detail}</span></span>
-    {lesson.status === "draft" && <Badge tone="yellow">Rascunho</Badge>}
-    {lesson.state === "awaiting_review" && <Badge tone="blue">Com o professor</Badge>}
-    <span className="sr-only">{lesson.state === "completed" ? "Concluída" : lesson.state === "locked" ? "Bloqueada: conclua as etapas anteriores" : current ? "Próxima etapa" : ""}</span>
+    <span className="min-w-0">
+      {now && <span className="block text-sm font-bold text-[var(--accent-text)]">Você está aqui</span>}
+      <span className="path-title">{lesson.title}</span>
+      <span className="path-detail">{detail}{lesson.state === "awaiting_review" && ". Com o professor"}{lesson.status === "draft" && ". Rascunho"}</span>
+      <span className="sr-only">{lesson.state === "completed" && student ? "Concluída" : locked ? "Fechada: conclua as etapas anteriores" : ""}</span>
+    </span>
   </>;
-  return <li>{lesson.state === "locked" ? <div className="trail-link trail-locked">{content}</div>
-    : <Link href={`${base}/aulas/${lesson.id}`} className="trail-link">{content}</Link>}</li>;
+  // A linha liga o centro desta casa ao da próxima: 1 unidade do desenho = 1 rem na largura menor.
+  return <li className="path-step" data-now={now || undefined} style={{ "--x": x } as CSSProperties}>
+    {following !== undefined && <svg className="path-line" data-walked={lit || undefined} viewBox="0 0 11 10" preserveAspectRatio="none" aria-hidden="true">
+      <path d={`M${x + 2} 0 C${x + 2} 4 ${following + 2} 6 ${following + 2} 10`} fill="none" stroke="currentColor" strokeWidth="3" strokeDasharray={lit ? undefined : "2 9"} strokeLinecap="round" vectorEffect="non-scaling-stroke" /></svg>}
+    {locked ? <div className="path-link path-locked">{content}</div> : <Link href={`${base}/aulas/${lesson.id}`} className="path-link">{content}</Link>}
+  </li>;
 }
 
 function CertificateStep({ track, userId }: { track: Course; userId: string }) {
   const { user } = useAuth();
+  const { details } = useStudentDetails();
   const router = useRouter();
   const [state, setState] = useState<"idle" | "sending">("idle");
   const [failure, setFailure] = useState("");
   const issued = useQuery({ queryKey: ["account-certificates", userId], queryFn: () => listAccountCertificates(userId) });
-  const existing = issued.data?.find((item) => item.trackId === track.id);
+  const existing = issued.data?.find((item) => item.trackId === track.id && !item.revoked);
 
   async function issue() {
     if (state === "sending") return;
@@ -122,18 +150,19 @@ function CertificateStep({ track, userId }: { track: Course; userId: string }) {
       setState("idle");
     }
   }
-  return <section className="brand-card flex flex-wrap items-start gap-4 p-5 sm:p-6" aria-labelledby="certificado">
-    <span className="workspace-icon shrink-0"><Award size={22} aria-hidden="true" /></span>
-    <div className="min-w-0 flex-1 basis-60">
-      <h2 id="certificado" className="text-card-title">Certificado</h2>
-      {existing ? <><p className="mt-2">Parabéns, {existing.holder}. Seu certificado já foi emitido.</p><Link href={`/app/aluno/certificados/${existing.id}`} className={buttonVariants({ className: "mt-4" })}>Abrir certificado</Link></>
-        : track.ready ? <>
-          <p className="mt-2">Você concluiu todas as etapas. O certificado vai sair com este nome:</p>
-          <p className="mt-1 text-xl font-bold [overflow-wrap:anywhere]">{user?.name}</p>
-          <p className="mt-1 text-sm text-[var(--muted)]">O nome está errado ou incompleto? <Link className="text-link" href="/app/mensagens?nova=1">Peça a correção à coordenação</Link> antes de emitir.</p>
-          <EcoButton className="mt-4" disabled={state === "sending"} onClick={() => void issue()}>{state === "sending" ? "Emitindo…" : "Emitir meu certificado"}</EcoButton>
-          {failure && <p role="alert" className="mt-3 font-bold">{failure}</p>}
-        </> : <p className="mt-2 text-[var(--muted)]">Quando você concluir as {track.total} etapas obrigatórias, o certificado com o seu nome sai aqui.</p>}
+  return <section className="night-panel lookout" id="certificado" aria-labelledby="certificado-titulo">
+    <div className="min-w-0">
+      <h2 id="certificado-titulo" className="display-2">{existing || track.ready ? "Você chegou ao alto do morro." : "Lá no alto, o seu certificado."}</h2>
+      <p className="mt-4 max-w-[42ch] text-lg">{existing ? "Seu certificado já foi emitido. Guarde o PDF e compartilhe o link de conferência."
+        : track.ready ? "Todas as etapas estão concluídas. Confira o nome antes de emitir, porque ele fica gravado no certificado."
+          : `Quando as ${track.total} etapas obrigatórias estiverem concluídas, o certificado sai aqui com o seu nome.`}</p>
+      {existing ? <Link href={`/app/aluno/certificados/${existing.id}`} className={buttonVariants({ size: "lg", className: "mt-6" })}>Abrir meu certificado</Link>
+        : track.ready && <EcoButton size="lg" className="mt-6" disabled={state === "sending"} onClick={() => void issue()}>{state === "sending" ? "Emitindo…" : "Emitir meu certificado"}</EcoButton>}
+      {failure && <p role="alert" className="mt-3 font-bold">{failure}</p>}
+    </div>
+    <div className="min-w-0">
+      <p className="lookout-name">{existing?.holder ?? details?.full_name ?? user?.name}</p>
+      {!existing && <p className="mt-3">{details === null ? <Link className="text-link" href="/app/mensagens?nova=1">Pedir correção do nome</Link> : <Link className="text-link" href="/app/perfil">Corrigir o nome no perfil</Link>}</p>}
     </div>
   </section>;
 }

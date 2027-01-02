@@ -1,136 +1,44 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Clock, HeartHandshake, MapPin, ShieldCheck, Users } from "lucide-react";
+import { PageBand } from "@/components/layout/page-band";
 import { PublicShell } from "@/components/layout/public-shell";
-import { shouldEnforceAppAccess } from "@/lib/auth/runtime";
-import { OfficialLogo } from "@/components/brand/official-logo";
-import { GuideCard } from "@/components/cards/guide-card";
-import { Badge } from "@/components/ui/badge";
-import { RouteInterestForm } from "@/features/routes/route-interest-form";
-import { getMediaAssets } from "@/lib/mock-data/media-assets";
-import { minutesToLabel } from "@/lib/utils";
-import { guides, tourRoutes } from "@/lib/mock-data/ecotuca";
+import { publicRoutes, visitCare } from "@/lib/content/public-routes";
+import { getMediaAsset } from "@/lib/mock-data/media-assets";
 
-export const metadata = { robots: { index: false } };
+type Params = { params: Promise<{ slug: string }> };
+const find = async (params: Params["params"]) => { const { slug } = await params; return publicRoutes.find((route) => route.slug === slug); };
 
-export default async function RouteDetailPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
-  const route = tourRoutes.find((item) => item.slug === slug);
-  if (!route) notFound();
-  const guide = guides.find((item) => item.id === route.guideId) ?? guides[0];
-  const media = getMediaAssets(route.mediaAssetIds);
-
-  return (
-    <PublicShell>
-      <section className="relative min-h-[min(25rem,64svh)] overflow-hidden">
-        <Image src={route.coverUrl} alt={route.coverAlt} fill priority className="object-cover" sizes="100vw" />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(36,17,15,.96),rgba(36,17,15,.82),rgba(36,17,15,.55))]" />
-        <div className="relative mx-auto flex min-h-[min(25rem,64svh)] max-w-7xl items-end px-5 py-10 sm:px-6">
-          <div className="max-w-4xl text-brand-cream">
-            <div className="mb-5">
-              <OfficialLogo brand="perifa" variant="horizontal" tone="negative" size="md" />
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <Badge tone="yellow">{route.difficulty}</Badge>
-              <Badge tone="mint">{route.validationStatus === "validado" ? "validado" : "roteiro demonstrativo"}</Badge>
-            </div>
-            <h1 className="brand-display mt-4 text-5xl text-brand-yellow sm:text-6xl">{route.title}</h1>
-            <p className="mt-2 text-sm font-black uppercase text-brand-mint">{route.subtitle}</p>
-            <p className="mt-4 max-w-3xl text-lg font-bold text-brand-cream/90">{route.description}</p>
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto grid max-w-7xl gap-6 px-5 py-10 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,340px)]">
-        <div className="space-y-6">
-          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-            <Info icon={<Clock size={18} />} label="Duração" value={minutesToLabel(route.durationMinutes)} />
-            <Info icon={<Users size={18} />} label="Grupo" value={`Até ${route.maxPeople} pessoas`} />
-            <Info icon={<MapPin size={18} />} label="Ponto" value={route.meetingPoint} />
-            <Info icon={<ShieldCheck size={18} />} label="Valor demonstrativo" value={`R$ ${route.price}`} />
-          </div>
-          <div className="brand-card border-l-4 border-brand-orange p-5 dark:bg-brand-dark-soft/90">
-            <p className="inline-flex items-center gap-2 text-sm font-black uppercase text-[var(--accent-text)]">
-              <ShieldCheck size={17} />
-              Validação e cuidado
-            </p>
-            <h2 className="brand-display mt-3 text-4xl">Roteiro sujeito a validação local</h2>
-            <p className="mt-3 text-sm font-bold text-brand-brown/75 dark:text-brand-cream/75">{route.validationNote}</p>
-            <p className="mt-3 rounded-lg bg-brand-warm p-3 text-sm font-black text-brand-brown dark:bg-white/10 dark:text-brand-cream">
-              {route.finalMeetingPointNote}
-            </p>
-          </div>
-          <div className="brand-card p-5 dark:bg-brand-dark-soft/90">
-            <p className="inline-flex items-center gap-2 text-sm font-black uppercase text-[var(--accent-text)]">
-              <HeartHandshake size={17} />
-              Por que este roteiro importa
-            </p>
-            <h2 className="brand-display mt-3 text-4xl">Território, aprendizagem e impacto</h2>
-            <p className="mt-3 text-sm font-bold text-brand-brown/75 dark:text-brand-cream/75">{route.longDescription}</p>
-            <p className="mt-3 text-sm font-black text-brand-brown dark:text-brand-yellow">{route.whyItMatters}</p>
-          </div>
-          <div className="brand-card p-5 dark:bg-brand-dark-soft/90">
-            <h2 className="brand-display text-4xl">Galeria e território</h2>
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              {route.galleryUrls.slice(0, 4).map((image, index) => (
-                <div key={`${image}-${index}`} className="relative aspect-[4/3] overflow-hidden rounded-lg">
-                  <Image src={image} alt={media[index]?.alt ?? route.coverAlt} fill className="object-cover" sizes="(max-width: 768px) 100vw, 50vw" />
-                </div>
-              ))}
-            </div>
-            <p className="mt-3 text-xs font-bold text-[var(--muted)] dark:text-[var(--muted)]">
-              <Link href="/creditos-imagens" className="inline-action">Créditos e licenças das imagens</Link>
-            </p>
-          </div>
-          <div className="brand-card p-5 dark:bg-brand-dark-soft/90">
-            <h2 className="brand-display text-4xl">O que o visitante vivência</h2>
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              {route.visitorExperience.map((item) => (
-                <div key={item} className="rounded-lg bg-brand-warm p-3 text-sm font-bold text-brand-brown">{item}</div>
-              ))}
-            </div>
-          </div>
-          <div className="brand-card p-5 dark:bg-brand-dark-soft/90">
-            <h2 className="brand-display text-4xl">O que está incluido</h2>
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              {route.includedItems.map((item) => (
-                <div key={item} className="rounded-lg bg-brand-warm p-3 text-sm font-bold text-brand-brown">{item}</div>
-              ))}
-            </div>
-          </div>
-          <div className="brand-card p-5 dark:bg-brand-dark-soft/90">
-            <h2 className="brand-display text-4xl">Cuidados e preparação</h2>
-            <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-              {route.recommendations.concat(route.careNotes).map((item) => (
-                <li key={item} className="rounded-lg border border-brand-brown/10 p-3 text-sm font-bold">{item}</li>
-              ))}
-            </ul>
-            <p className="mt-4 text-sm font-bold text-brand-brown/75 dark:text-brand-cream/75">{route.safetyNotes}</p>
-            <p className="mt-2 text-sm font-bold text-brand-brown/75 dark:text-brand-cream/75">Acessibilidade: {route.accessibility}</p>
-          </div>
-        </div>
-
-        <aside className="space-y-4">
-          {shouldEnforceAppAccess() ? (
-            <div className="brand-card p-5">
-              <h2 className="text-card-title">Planeje sua visita</h2>
-              <p className="mt-2 text-sm text-[var(--muted)]">Quando o roteiro estiver disponível, a equipe poderá confirmar os detalhes da visita.</p>
-              <Link href="/contato" className="inline-action mt-2 text-sm">Consultar contato</Link>
-            </div>
-          ) : <RouteInterestForm routeSlug={route.slug} />}
-          <GuideCard guide={guide} />
-        </aside>
-      </section>
-    </PublicShell>
-  );
+export const dynamicParams = false;
+export const generateStaticParams = () => publicRoutes.map(({ slug }) => ({ slug }));
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  const route = await find(params);
+  return { title: route ? `${route.title} | Perifa Ecotour` : "Roteiro | ECOTUCA", robots: { index: false } };
 }
 
-function Info({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
+export default async function RouteDetailPage({ params }: Params) {
+  const route = await find(params);
+  if (!route) notFound();
+  const photo = getMediaAsset(route.image);
   return (
-    <div className="brand-card p-4 dark:bg-brand-dark-soft/90">
-      <p className="flex items-center gap-2 text-xs font-black uppercase text-[var(--accent-text)]">{icon}{label}</p>
-      <p className="mt-2 text-sm font-black">{value}</p>
-    </div>
+    <PublicShell>
+      <PageBand tone="orange" title={route.title}>{route.about}</PageBand>
+      <figure>
+        <Image src={photo.src} alt={photo.alt} width={1600} height={900} sizes="100vw" priority className="h-[clamp(15rem,46vw,36rem)] w-full object-cover" />
+        <figcaption className="site-container pt-3 text-sm text-[var(--muted)]"><Link href="/creditos-imagens" className="underline underline-offset-4">Foto: {photo.author}, {photo.license === "Public domain" ? "domínio público" : photo.license}</Link></figcaption>
+      </figure>
+      <div className="site-container page-body">
+        <div className="topic-list">
+          <section><h2>O que a proposta reúne</h2><ul className="ruled-list">{route.stops.map((item) => <li key={item}>{item}</li>)}</ul></section>
+          <section><h2>Cuidados da visita</h2><ul className="ruled-list">{visitCare.map((item) => <li key={item}>{item}</li>)}</ul></section>
+          <section><h2>Quando dá para ir</h2><div>
+            <p>O percurso, o ponto de encontro, o valor e o guia só são definidos depois da validação com os moradores. Para conversar sobre uma visita, escreva para a coordenação.</p>
+            <p><Link href="/contato" className="text-link">Falar com a coordenação</Link></p>
+          </div></section>
+        </div>
+        <div className="page-actions"><Link href="/roteiros" className="cta-secondary">Ver os outros roteiros</Link></div>
+      </div>
+    </PublicShell>
   );
 }

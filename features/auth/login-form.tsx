@@ -10,8 +10,14 @@ import { loadAuthProfile } from "@/lib/data/auth";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { destinationFor } from "@/lib/auth/destination";
 import { GoogleButton } from "@/features/auth/google-button";
+import { GoogleEntry } from "@/features/auth/google-entry";
 
 const googleReturn = "ecotuca:google-return";
+const notices: Record<string, string> = {
+  professor: "Sua inscrição de professor está com a coordenação. O acesso abre depois da resposta, que chega por e-mail.",
+  coordenacao: "Esta conta precisa de uma conversa com a coordenação antes de entrar.",
+  limite: "Muitas contas novas saíram desta rede agora há pouco. Espere uma hora e tente de novo."
+};
 
 export function LoginForm({ googleEnabled = false }: { googleEnabled?: boolean }) {
   const router = useRouter();
@@ -28,6 +34,8 @@ export function LoginForm({ googleEnabled = false }: { googleEnabled?: boolean }
     if (handledReturn.current) return;
     handledReturn.current = true;
     const query = new URLSearchParams(window.location.search);
+    const notice = notices[query.get("aviso") ?? ""];
+    if (notice) setMessage(notice);
     if (!googleEnabled || (!query.has("code") && !query.has("error"))) {
       setReady(true);
       return;
@@ -54,7 +62,7 @@ export function LoginForm({ googleEnabled = false }: { googleEnabled?: boolean }
     }
     void completeGoogleLogin().catch(() => {
       setUnregistered(noAccount);
-      setMessage(noAccount ? "Esta conta Google ainda não tem acesso. Se você já se inscreveu com este e-mail, aguarde a aprovação da coordenação." : denied ? "A entrada com Google foi cancelada." : "Não foi possível entrar com Google. Use a conta vinculada ao seu cadastro ou entre com e-mail e senha.");
+      setMessage(noAccount ? "Esta conta Google ainda não tem cadastro. Crie a sua conta de aluno em um minuto." : denied ? "A entrada com Google foi cancelada." : "Não foi possível entrar com Google. Use a conta vinculada ao seu cadastro ou entre com e-mail e senha.");
       setLoading(false);
       setReady(true);
     });
@@ -107,12 +115,12 @@ export function LoginForm({ googleEnabled = false }: { googleEnabled?: boolean }
   }
 
   return (
-    <form method="post" onSubmit={submit} className="brand-card p-6 sm:p-9">
+    <form method="post" onSubmit={submit} className="entry-panel">
       <h1 className="text-display-lg">Entrar</h1>
-      <p className="mt-3 text-[var(--muted)]">Use o e-mail informado no seu cadastro.</p>
-      {googleEnabled && <>
+            {googleEnabled && <>
         <div className="mt-6">
-          <GoogleButton disabled={!ready || loading} onClick={loginWithGoogle}>{loading ? "Aguarde…" : "Continuar com o Google"}</GoogleButton>
+          <GoogleEntry fallback={<GoogleButton disabled={!ready || loading} onClick={loginWithGoogle}>{loading ? "Aguarde…" : "Continuar com o Google"}</GoogleButton>} />
+          <p className="mt-2 text-sm text-[var(--muted)]">Primeira vez? O mesmo botão abre a sua conta de aluno.</p>
         </div>
         <p className="form-divider"><span>ou use seu e-mail</span></p>
       </>}
@@ -130,7 +138,7 @@ export function LoginForm({ googleEnabled = false }: { googleEnabled?: boolean }
         </div>
       </div>
       {message && <p className="mt-4 text-sm font-semibold" role="alert">{message}</p>}
-      {unregistered && <Link href="/cadastro" className="inline-action mt-2">Fazer minha inscrição</Link>}
+      {unregistered && <Link href="/cadastro" className="inline-action mt-2">Criar minha conta</Link>}
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <EcoButton type="submit" disabled={!ready || loading}><LogIn size={17} />{loading ? "Entrando…" : "Entrar"}</EcoButton>
         <Link href="/recuperar-senha" className="inline-action text-sm">Esqueci minha senha</Link>

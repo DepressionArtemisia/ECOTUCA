@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, CheckCircle2, Trash2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
 import { submitSignupApplication, type SignupApplicationResult } from "@/app/actions/signup-application";
 import { EcoButton } from "@/components/brand/eco-button";
 import { AutosaveIndicator } from "@/components/forms/autosave-indicator";
@@ -42,7 +42,7 @@ function FieldControl({
     return (
       <div className="mt-2 grid gap-2 sm:grid-cols-2">
         {(field.options ?? []).map((option) => (
-          <label key={option} className="flex min-h-12 items-start gap-3 rounded-lg border border-brand-brown/10 bg-white/70 p-3 text-sm font-bold dark:border-brand-yellow/20 dark:bg-white/5">
+          <label key={option} className="flex min-h-12 items-start gap-3 rounded-lg border border-[var(--control-border)] bg-[var(--card)] p-3 text-sm font-bold dark:border-brand-yellow/20 dark:bg-white/5">
             <input
               aria-label={option}
               className="mt-1 h-4 w-4 accent-brand-mint"
@@ -63,7 +63,7 @@ function FieldControl({
     return (
       <div className="mt-2 grid gap-2 sm:grid-cols-2">
         {(field.options ?? []).map((option) => (
-          <label key={option} className="flex min-h-12 items-center gap-3 rounded-lg border border-brand-brown/10 bg-white/70 p-3 text-sm font-bold dark:border-brand-yellow/20 dark:bg-white/5">
+          <label key={option} className="flex min-h-12 items-center gap-3 rounded-lg border border-[var(--control-border)] bg-[var(--card)] p-3 text-sm font-bold dark:border-brand-yellow/20 dark:bg-white/5">
             <input
               aria-label={option}
               className="h-4 w-4 accent-brand-mint"
@@ -128,25 +128,21 @@ function FieldControl({
 export function MultistepSignupFlow({
   applicationRole,
   title,
-  eyebrow,
   description,
   storageKey,
   sections,
   asideItems,
-  asideTitle = "Checklist do perfil",
-  analysisTitle = "Como será analisado",
-  analysisDescription = "A coordenação verifica perfil, consentimentos, aderencia ao território e necessidades de acompanhamento antes de liberar acessos completos.",
+  asideTitle = "Depois do envio",
+  analysisDescription,
   submitLabel = "Enviar inscrição"
 }: {
   applicationRole: SignupRole;
   title: string;
-  eyebrow: string;
   description: string;
   storageKey: string;
   sections: SignupSection[];
   asideItems: string[];
   asideTitle?: string;
-  analysisTitle?: string;
   analysisDescription?: string;
   submitLabel?: string;
 }) {
@@ -298,15 +294,11 @@ export function MultistepSignupFlow({
   return (
     <div className="desktop-form-shell">
       <div className="min-w-0">
-        <div className="premium-page-header p-5 sm:p-8">
-          <Badge tone="coral">{eyebrow}</Badge>
-          <h1 className="brand-display mt-5 text-5xl sm:text-6xl">{title}</h1>
-          <p className="mt-4 max-w-3xl text-base font-bold text-brand-brown/72 dark:text-brand-cream/74">{description}</p>
-          <div className="mt-5 flex flex-wrap items-center gap-3">
-            <AutosaveIndicator savedAt={savedAt} />
-
-          </div>
-        </div>
+        <header>
+          <h1 className="display-2 max-w-[11em]">{title}</h1>
+          <p className="mt-4 max-w-[38em] text-lg text-[var(--muted)]">{description}</p>
+          <div className="mt-3"><AutosaveIndicator savedAt={savedAt} /></div>
+        </header>
 
         <div className="mt-6">
           <FormStepper steps={steps} current={current} />
@@ -318,7 +310,7 @@ export function MultistepSignupFlow({
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <h2 ref={stepHeading} tabIndex={-1} className="text-card-title">{currentSection.title}</h2>
-                  <p className="mt-2 text-sm font-bold text-[var(--muted)] dark:text-brand-cream/70">{currentSection.description}</p>
+                  <p className="mt-2 text-[var(--muted)]">{currentSection.description}</p>
                 </div>
                 <Badge tone="yellow">{current + 1} de {sections.length}</Badge>
               </div>
@@ -346,9 +338,7 @@ export function MultistepSignupFlow({
               </div>
               {stepError ? <p role="alert" className="mt-5 rounded-lg bg-[#fae7e3] px-4 py-3 text-sm font-bold text-[#782f2b]">{stepError}</p> : null}
               {!requiredReady && !stepError ? (
-                <p className="mt-5 rounded-lg bg-brand-yellow/25 px-4 py-3 text-sm font-black text-brand-brown dark:text-brand-cream">
-                  Campos com * precisam ser preenchidos para continuar.
-                </p>
+                <p className="mt-5 text-sm text-[var(--muted)]">Campos com * são obrigatórios.</p>
               ) : null}
             </>
           ) : (
@@ -391,32 +381,19 @@ export function MultistepSignupFlow({
             {reviewStep && !submitted ? (
               <EcoButton type="button" variant="outline" disabled={submitting} onClick={() => moveToStep(0)}>Editar dados</EcoButton>
             ) : null}
-            {!submitted && <EcoButton type="button" variant="outline" disabled={submitting} onClick={() => saveDraft(data)}>Salvar e continuar depois</EcoButton>}
-            <EcoButton type="button" variant="outline" disabled={submitting} onClick={clearDraft}>
-              <Trash2 size={17} />
-              Limpar rascunho
-            </EcoButton>
+          </div>
+          <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
+            {!submitted && <button type="button" className="text-link min-h-8" disabled={submitting} onClick={() => saveDraft(data)}>Salvar e continuar depois</button>}
+            {draftEnabled && <button type="button" className="text-link min-h-8" disabled={submitting} onClick={clearDraft}>Apagar rascunho</button>}
           </div>
         </form>
       </div>
 
-      <aside className="desktop-form-aside space-y-4">
-        <section className="premium-context-panel p-5">
-          <Badge tone="yellow">{asideTitle}</Badge>
-          <ul className="mt-5 space-y-3 text-sm font-bold">
-            {asideItems.map((item) => (
-              <li key={item} className="flex gap-3">
-                <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand-mint" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-        <section className="premium-context-panel p-5">
-          <h2 className="brand-display text-3xl">{analysisTitle}</h2>
-          <p className="mt-3 text-sm font-bold text-brand-brown/70 dark:text-brand-cream/70">
-            {analysisDescription}
-          </p>
+      <aside className="desktop-form-aside">
+        <section className="border-t-4 border-[var(--brand-mint)] pt-5">
+          <h2 className="text-card-title">{asideTitle}</h2>
+          <ul className="ruled-list mt-4">{asideItems.map((item) => <li key={item}>{item}</li>)}</ul>
+          {analysisDescription && <p className="mt-4 text-[var(--muted)]">{analysisDescription}</p>}
         </section>
       </aside>
     </div>

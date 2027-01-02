@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowDown, ArrowUp, Check, RotateCcw, X } from "lucide-react";
-import { useId } from "react";
+import { useId, useState } from "react";
 import type { Activity, Answer, Graded } from "@/lib/data/course";
 import { Markdown } from "./markdown";
 
@@ -101,19 +101,7 @@ export function ActivityInput({ activity, value, onChange, result, disabled }: P
     </div>;
   }
 
-  if (type === "matching" || (type === "classify" && (config.right?.length ?? 0) > 4)) return <div className="answer-list">
-    {(config.left ?? []).map((left) => <label key={left.id} className="answer-row answer-pair">
-      <span className="min-w-0 font-bold">{left.text}</span>
-      <span className="flex min-w-0 items-center gap-2">
-        <select className="field-control w-full min-w-0" disabled={disabled} value={value.pairs?.[left.id] ?? ""}
-          onChange={(event) => onChange({ pairs: { ...value.pairs, [left.id]: event.target.value } })}>
-          <option value="" disabled>Escolha o par</option>
-          {(config.right ?? []).map((right) => <option key={right.id} value={right.id}>{right.text}</option>)}
-        </select>
-        <Mark ok={items[left.id]} />
-      </span>
-    </label>)}
-  </div>;
+  if (type === "matching" || (type === "classify" && (config.right?.length ?? 0) > 4)) return <PairInput activity={activity} value={value} onChange={onChange} result={result} disabled={disabled} />;
 
   if (type === "classify") return <div className="answer-list">
     {(config.left ?? []).map((left) => <fieldset key={left.id} disabled={disabled} className="answer-row">
@@ -200,5 +188,29 @@ export function ActivityInput({ activity, value, onChange, result, disabled }: P
         aria-describedby={`${group}-count`} value={value.text ?? ""} onChange={(event) => onChange({ text: event.target.value })} />
     </label>
     <p id={`${group}-count`} className="mt-1 text-sm text-[var(--muted)]">{words} {words === 1 ? "palavra" : "palavras"}{words < minimum ? `. Escreva pelo menos ${minimum}.` : ""}</p>
+  </div>;
+}
+
+function PairInput({ activity: { type, config }, value, onChange, result, disabled }: Props) {
+  const left = config.left ?? [];
+  const right = config.right ?? [];
+  const pairs = value.pairs ?? {};
+  const [chosen, setChosen] = useState<string | null>(null);
+  // Sem linha escolhida, a resposta vai para a primeira vazia.
+  const active = disabled ? undefined : chosen ?? left.find(({ id }) => !pairs[id])?.id;
+  const used = new Set(Object.values(pairs));
+  return <div>
+    <p className="answer-help mb-2">{disabled ? "Seus pares" : type === "matching" ? "Toque numa linha e depois na resposta que combina com ela." : "Toque numa linha e depois no grupo certo."}</p>
+    <ul className="answer-list">{left.map((item) => {
+      const answer = right.find(({ id }) => id === pairs[item.id]);
+      return <li key={item.id}><button type="button" className="pair-row" disabled={disabled} aria-pressed={active === item.id} data-active={active === item.id || undefined} onClick={() => setChosen(item.id)}>
+        <span className="min-w-0 font-bold">{item.text}</span>
+        <span className="pair-slot"><span className="pair-slot min-w-0" data-filled={answer ? true : undefined}>{answer?.text ?? "Falta escolher"}</span><Mark ok={result?.items?.[item.id]} /></span>
+      </button></li>;
+    })}</ul>
+    {!disabled && <div className="pair-bank" role="group" aria-label={active ? `Respostas para: ${left.find(({ id }) => id === active)?.text}` : "Respostas"}>
+      {right.map((option) => <button key={option.id} type="button" className="answer-chip" disabled={!active} data-used={(type === "matching" && used.has(option.id)) || undefined}
+        onClick={() => { onChange({ pairs: { ...pairs, [active!]: option.id } }); setChosen(null); }}>{option.text}</button>)}
+    </div>}
   </div>;
 }

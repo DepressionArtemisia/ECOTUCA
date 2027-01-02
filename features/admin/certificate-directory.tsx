@@ -14,7 +14,7 @@ export function CertificateDirectory() {
   const { user } = useAuth();
   const records = useQuery({ queryKey: ["account-certificates", "all"], enabled: Boolean(user?.id), queryFn: () => listAccountCertificates() });
   return <section className="mx-auto max-w-5xl space-y-4">
-    <header><h1 className="text-display-lg">Certificados</h1><p className="mt-3 text-[var(--muted)]">O certificado sai quando o aluno conclui todas as etapas obrigatórias. Aqui você corrige o nome ou cancela um certificado. Antes da emissão, o nome é corrigido em Usuários.</p></header>
+    <header><h1 className="text-display-lg">Certificados</h1><p className="mt-3 text-[var(--muted)]">O certificado sai quando o aluno conclui todas as etapas obrigatórias. Aqui você corrige o nome ou cancela um certificado. Antes da emissão, o nome é corrigido na ficha da pessoa, em Pessoas.</p></header>
     {!records.isSuccess ? <CourseworkState pending={!records.isError} retry={() => void records.refetch()} />
       : records.data.length ? <ul className="space-y-3">{records.data.map((item) => <Row key={item.id} item={item} refresh={() => void records.refetch()} />)}</ul>
         : <p className="brand-card p-5">Nenhum certificado emitido até agora.</p>}

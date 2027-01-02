@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, LockKeyhole, ShieldCheck } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { Casa, casaTones } from "@/components/brand/casa";
 import { buttonVariants } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { useAuth } from "@/features/auth/auth-provider";
 import { getAccessDecision, type AccessDecision } from "@/lib/auth/access-policy";
 import {
@@ -19,13 +19,10 @@ export function AppAccessGuard({ children }: { children: React.ReactNode }) {
   if (!shouldEnforceAppAccess()) return <>{children}</>;
 
   if (loading) {
-    return (
-      <AccessStatePanel
-        badge="Verificando acesso"
-        title="Abrindo sua área"
-        text="Aguarde enquanto a plataforma verifica sua conta."
-      />
-    );
+    return <div role="status" className="opening">
+      <span className="sr-only">Abrindo seu painel</span>
+      {casaTones.map((tone, index) => <Casa key={tone} tone={tone} shape={index} lit />)}
+    </div>;
   }
 
   const decision = getAccessDecision(user, pathname, {
@@ -40,7 +37,7 @@ function AccessDeniedPanel({ decision, pathname }: { decision: AccessDecision; p
   const copy = accessDeniedCopy(decision);
   const href = copy.href === "/entrar" ? `/entrar?next=${encodeURIComponent(pathname)}` : copy.href;
   return (
-    <AccessStatePanel badge="Acesso restrito" title={copy.title} text={copy.text}>
+    <AccessStatePanel title={copy.title} text={copy.text}>
       <div className="mt-6 flex flex-wrap gap-2">
         <Link href={href} className={buttonVariants({ variant: "primary" })}>
           {copy.action}
@@ -55,34 +52,19 @@ function AccessDeniedPanel({ decision, pathname }: { decision: AccessDecision; p
 }
 
 function AccessStatePanel({
-  badge,
   title,
   text,
   children
 }: {
-  badge: string;
   title: string;
   text: string;
   children?: React.ReactNode;
 }) {
   return (
-    <section className="mx-auto max-w-3xl rounded-lg border border-brand-brown/10 bg-white p-6 text-brand-brown shadow-card dark:border-brand-yellow/15 dark:bg-brand-dark-soft dark:text-brand-cream sm:p-8">
-      <div className="flex flex-wrap items-center gap-3">
-        <span className="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-brand-yellow text-brand-brown">
-          <LockKeyhole size={22} />
-        </span>
-        <Badge tone="coral">{badge}</Badge>
-      </div>
-      <h1 className="brand-display mt-6 text-5xl text-brand-brown dark:text-brand-yellow sm:text-6xl">
-        {title}
-      </h1>
-      <p className="mt-3 max-w-2xl text-sm font-bold leading-relaxed text-brand-brown/75 dark:text-brand-cream/75">
-        {text}
-      </p>
-      <div className="mt-5 rounded-lg bg-brand-mint/20 p-4 text-sm font-black text-brand-brown dark:bg-white/10 dark:text-brand-cream">
-        <ShieldCheck className="mb-2" size={20} />
-        A plataforma abre áreas internas somente para contas aprovadas e com perfil compatível.
-      </div>
+    <section className="max-w-3xl py-6">
+      <Casa dim shape={2} className="w-24" />
+      <h1 className="display-3 mt-4">{title}</h1>
+      <p className="mt-3 max-w-[34em] text-lg text-[var(--muted)]">{text}</p>
       {children}
     </section>
   );
@@ -104,8 +86,8 @@ function accessDeniedCopy(decision: AccessDecision) {
 
   if (decision.reason === "role_denied") {
     return {
-      title: "Perfil sem permissão",
-      text: `Esta área pertence a ${decision.requirement?.label ?? "outro perfil"} e exige uma conta autorizada para seguir.`,
+      title: "Esta área não é sua",
+      text: "Esta página é de outro perfil da plataforma. Volte para o seu painel ou entre com outra conta.",
       action: "Entrar com outra conta",
       href: "/entrar"
     };
@@ -121,8 +103,8 @@ function accessDeniedCopy(decision: AccessDecision) {
   }
 
   return {
-    title: "Entrada protegida",
-    text: "Entre com uma conta ECOTUCA aprovada para acessar a plataforma de ensino.",
+    title: "Entre para continuar",
+    text: "Esta página faz parte do painel. Entre com a sua conta para abrir.",
     action: "Entrar",
     href: "/entrar"
   };

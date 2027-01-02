@@ -1,27 +1,13 @@
-import { Badge } from "@/components/ui/badge";
+import Image from "next/image";
 import type { MediaAsset } from "@/types/media";
 
 export function CreditList({ assets }: { assets: MediaAsset[] }) {
-  return (
-    <div className="grid gap-4 lg:grid-cols-2">
-      {assets.map((asset) => (
-        <article key={asset.id} className="brand-card p-4 dark:bg-brand-dark-soft/90">
-          <div className="flex flex-wrap gap-2">
-            <Badge tone={asset.creditRequired ? "orange" : "mint"}>
-              {asset.creditRequired ? "crédito obrigatório" : "crédito documentado"}
-            </Badge>
-            <Badge tone="blue">{asset.license}</Badge>
-          </div>
-          <h2 className="brand-display mt-4 text-3xl">{asset.title}</h2>
-          <p className="mt-2 text-sm font-bold text-brand-brown/70 dark:text-brand-cream/70">{asset.alt}</p>
-          <dl className="mt-4 grid gap-2 text-sm">
-            <div><dt className="font-black">Autor</dt><dd>{asset.author}</dd></div>
-            <div><dt className="font-black">Fonte</dt><dd className="break-all">{asset.source}</dd></div>
-            <div><dt className="font-black">Uso</dt><dd>{asset.usage}</dd></div>
-            <div><dt className="font-black">Local</dt><dd>{asset.location}</dd></div>
-          </dl>
-        </article>
-      ))}
-    </div>
-  );
+  return <ul className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+    {assets.map((asset) => <li key={asset.id}>
+      <Image src={asset.src} alt={asset.alt} width={720} height={480} sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 30vw" className="aspect-[3/2] w-full object-cover" />
+      <h2 className="mt-4 text-xl font-bold leading-tight">{asset.title}</h2>
+      <p className="mt-1">Foto de {asset.author}</p>
+      <p className="mt-2 flex flex-wrap gap-x-5 gap-y-1"><a className="text-link" href={asset.licenseUrl}>{asset.license === "Public domain" ? "Domínio público" : asset.license}</a><a className="text-link" href={asset.source}>Ver a original</a></p>
+    </li>)}
+  </ul>;
 }

@@ -3,7 +3,7 @@ import type { MediaAsset } from "@/types/media";
 export const mediaAssets: MediaAsset[] = [
   {
     id: "complexo-alemao-panorama",
-    title: "Panorama aereo do Complexo do Alemão",
+    title: "Panorama aéreo do Complexo do Alemão",
     alt: "Vista ampla do Complexo do Alemão com morros, casas e paisagem urbana da Zona Norte do Rio",
     src: "/media/territory/complexo-alemao/complexo-alemao-panorama-acediscovery-cc-by-4.jpg",
     author: "Acediscovery",
@@ -18,7 +18,7 @@ export const mediaAssets: MediaAsset[] = [
   },
   {
     id: "visao-do-complexo",
-    title: "Visao do Complexo do Alemão",
+    title: "Visão do Complexo do Alemão",
     alt: "Vista do Complexo do Alemão em perspectiva urbana com casas e encostas ao fundo",
     src: "/media/territory/complexo-alemao/visao-do-complexo-thirson-cc-by-sa-4.jpg",
     author: "Thirson",

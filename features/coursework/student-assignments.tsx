@@ -2,6 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { useState, type FormEvent } from "react";
+import { EmptyHouse } from "@/components/brand/empty-house";
 import { Badge } from "@/components/ui/badge";
 import { EcoButton } from "@/components/brand/eco-button";
 import { useAuth } from "@/features/auth/auth-provider";
@@ -24,13 +25,12 @@ export function StudentAssignments() {
   return <section className="mx-auto max-w-5xl space-y-4">
     <header className="workspace-intro">
       <div>
-        <h1 className="text-display-lg">Atividades</h1>
-        <p className="mt-3 text-[var(--muted)]">Consulte os prazos, envie suas respostas e acompanhe a devolutiva do professor.</p>
+        <h1 className="text-display-lg">Tarefas da turma</h1>
       </div>
     </header>
     {!assignments.isSuccess ? <CourseworkState pending={!assignments.isError} retry={() => void assignments.refetch()} />
       : assignments.data.length ? assignments.data.map((item) => <AssignmentCard key={item.id} item={item} refresh={() => void assignments.refetch()} />)
-        : <p className="brand-card p-5">Nenhuma atividade publicada para sua turma até agora.</p>}
+        : <EmptyHouse title="Nenhuma tarefa da turma" href="/app/aluno/trilhas" action="Ir para a trilha">Quando o professor passar uma tarefa só para a sua turma, ela aparece aqui com o prazo. As atividades das aulas ficam na trilha.</EmptyHouse>}
   </section>;
 }
 
