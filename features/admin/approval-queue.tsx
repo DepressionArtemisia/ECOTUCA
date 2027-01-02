@@ -62,7 +62,7 @@ export function ApprovalQueue() {
         : preview ? "Decisão simulada nesta demonstração."
           : decision === "rejected" ? "Solicitação recusada."
             : row.kind === "profile" ? "Acesso liberado para este perfil."
-              : "Inscrição aprovada. As inscrições recebidas por este fluxo entram na fila de envio do convite.");
+              : "Inscrição aprovada. A pessoa recebe por e-mail o link para criar a senha e entrar.");
       if (!preview) setAttempt((value) => value + 1);
     } catch (error) {
       setMessage(errorText(error, "A decisão não foi registrada. Tente novamente."));

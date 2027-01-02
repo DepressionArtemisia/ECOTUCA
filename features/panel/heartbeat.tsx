@@ -85,7 +85,7 @@ export function PlatformHeartbeat() {
     void markNoticesRead(user!.id!, id).then(() => cache.invalidateQueries({ queryKey: ["unread-notices"] })).catch(() => {});
   }
 
-  return <div aria-live="polite" className="notice-dock">{notice && <div className="notice-toast">
+  return <div aria-live="polite" className="notice-dock">{notice && pathname !== "/app/notificacoes" && <div className="notice-toast">
     <div className="min-w-0 flex-1"><p className="font-bold">{notice.title}</p>{notice.message && <p className="mt-1 text-sm">{notice.message}</p>}
       <Link href={notice.href?.startsWith("/app/") ? notice.href : "/app/notificacoes"} onClick={() => dismiss(notice.id)} className="inline-action text-sm underline">Abrir</Link></div>
     <button type="button" className="icon-control" onClick={() => dismiss(notice.id)} aria-label="Fechar aviso"><X size={17} aria-hidden="true" /></button>

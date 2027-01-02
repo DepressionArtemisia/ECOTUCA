@@ -24,6 +24,9 @@
 ## Conferido em ambiente isolado
 
 - Migrações aplicadas duas vezes, com dono do banco sem superpoderes, e cinco ensaios SQL (aluno, avisos, curso, painéis e turmas).
+- Comando completo `deliver.sh` duas vezes em PostgreSQL 17, com cópia e restauração, e com o serviço Auth v2.198.0, a mesma versão do servidor.
+- Com esse Auth: entrada das três contas de avaliação, cadastro de aluno e de professor até o painel, link de e-mail de uso único e recuperação de senha. O link de recuperação era recusado por causa do prefixo `pkce_`; foi corrigido.
+- Acessos indevidos pela API pública: visitante, aluno e professor não leram nem alteraram dados de outros perfis.
 - As 94 etapas obrigatórias concluídas até o certificado, sem as etapas e atividades opcionais.
 - Site anterior com o banco novo: curso inteiro, painéis e perfil.
 - Cadastro por e-mail, limite de pedidos, resposta igual para endereço já cadastrado, dúvida do aluno no painel do professor.

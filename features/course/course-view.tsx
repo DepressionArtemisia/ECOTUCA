@@ -71,7 +71,9 @@ export function CourseView({ trackId }: { trackId: string }) {
         <h1>{track.title}</h1>
         {studentId ? <p className="mt-4 max-w-[40ch] text-lg">{lit ? `${lit} de ${lessons.length} casas acesas.` : `São ${lessons.length} casas para acender, do ponto de encontro até o alto.`}{waiting > 0 && ` ${waiting === 1 ? "Uma etapa espera" : `${waiting} etapas esperam`} o retorno do professor.`}</p>
           : <p className="mt-4 max-w-[44ch] text-lg">Prévia da trilha do aluno: {track.modules.length} trechos e {lessons.length} etapas. Tudo fica aberto e nada é gravado.</p>}
-        {next && <div className="hill-next"><strong>{next.title}</strong>
+        {track.ready && studentId && track.certificate_enabled ? <div className="hill-next"><strong>Você chegou ao alto do morro.</strong>
+          <a href="#certificado" className={buttonVariants({ size: "lg", className: "mt-4" })}>Ver meu certificado</a></div>
+          : next && <div className="hill-next"><strong>{next.title}</strong>
           <Link href={needsFirstSteps ? "/app/aluno" : `${base}/aulas/${next.id}`} className={buttonVariants({ size: "lg", className: "mt-4" })}>{lit ? "Continuar daqui" : "Começar a subida"}</Link></div>}
       </div>
       <MorroNoite total={lessons.length} lit={lit} className="hill-hero-art" />

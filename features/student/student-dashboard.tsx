@@ -57,18 +57,20 @@ export function StudentDashboard() {
 function Hero({ course, name }: { course: Course; name: string }) {
   const lessons = lessonsOf(course);
   const lit = lessons.filter(isLit).length;
+  const left = lessons.length - lit;
   const next = nextLesson(course);
   return <header className="night-panel hill-hero">
     <div className="hill-hero-copy">
       <h1>{lit ? `Oi, ${name}.` : `Vamos subir, ${name}?`}</h1>
-      <p className="mt-4 text-lg">{lit ? `Você já acendeu ${lit} ${lit === 1 ? "casa" : "casas"} do morro. ${lessons.length - lit ? `Faltam ${lessons.length - lit}.` : "Todas!"}` : "Cada etapa que você conclui acende uma casa. Comece pela primeira."}</p>
-      {next ? <div className="hill-next">
+      <p className="mt-4 text-lg">{course.ready ? `Você terminou o curso.${left ? ` Ainda dá para acender ${left === 1 ? "1 casa opcional" : `${left} casas opcionais`}.` : " Todas as casas estão acesas."}` : lit ? `Você já acendeu ${lit} ${lit === 1 ? "casa" : "casas"} do morro. ${left === 1 ? "Falta 1." : left ? `Faltam ${left}.` : "Todas!"}` : "Cada etapa que você conclui acende uma casa. Comece pela primeira."}</p>
+      {next && !course.ready ? <div className="hill-next">
         <strong>{next.title}</strong>
         <span className="mt-1 block opacity-85">{next.duration_minutes ? `Cerca de ${next.duration_minutes} minutos` : "Próxima etapa"}</span>
         <Link href={`/app/aluno/aulas/${next.id}`} className={buttonVariants({ size: "lg", className: "mt-4" })}>{lit ? "Continuar daqui" : "Acender a primeira casa"}</Link>
       </div> : <div className="hill-next">
         <strong>{course.ready ? "Você chegou ao alto do morro." : "Tudo entregue. Falta o retorno do professor."}</strong>
         <Link href={`/app/aluno/trilhas/${course.id}${course.ready ? "#certificado" : ""}`} className={buttonVariants({ size: "lg", className: "mt-4" })}>{course.ready ? "Ver meu certificado" : "Ver a trilha"}</Link>
+        {next && <Link href={`/app/aluno/aulas/${next.id}`} className="mt-4 block underline underline-offset-4">Etapa opcional: {next.title}</Link>}
       </div>}
     </div>
     <MorroNoite total={lessons.length} lit={lit} className="hill-hero-art" label={`${lit} de ${lessons.length} casas acesas no morro`} />
@@ -79,7 +81,7 @@ function StretchNow({ course }: { course: Course }) {
   const next = nextLesson(course);
   const index = Math.max(0, course.modules.findIndex((module) => module.lessons.some(({ id }) => id === next?.id)));
   const stretch = course.modules[index];
-  if (!stretch || !next) return null;
+  if (!stretch || !next || course.ready) return null;
   const tone = moduleTone(index);
   return <section className="stretch-now" style={{ "--tone": casaFills[tone], "--tone-ink": toneInk[tone] } as CSSProperties} aria-labelledby="trecho-atual">
     <div className="min-w-0">
