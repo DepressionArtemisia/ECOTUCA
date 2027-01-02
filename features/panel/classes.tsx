@@ -27,7 +27,7 @@ export function AdminClasses() {
     {!board.data ? <PanelState query={board} /> : <>
       <section aria-labelledby="abertas"><div className="panel-head"><h2 id="abertas" className="text-section-title">Abertas</h2><p className="text-[var(--muted)]">{count(free, "vaga para alunos novos", "vagas para alunos novos")}</p></div>
         {open.length ? <><HouseLegend /><ul className="class-street">{open.map((room) => <ClassCard key={room.id} room={room} href={`/app/admin/turmas/${room.id}`} />)}</ul></>
-          : <p className="panel-empty">Nenhuma turma aberta. Crie a primeira ou deixe que ela abra sozinha com o primeiro aluno.</p>}</section>
+          : <p className="panel-empty">Nenhuma turma aberta. Ela abre sozinha quando o curso estiver publicado e o primeiro aluno entrar. Se preferir, crie agora.</p>}</section>
       {past.length > 0 && <section aria-labelledby="encerradas"><h2 id="encerradas" className="text-section-title mb-3">Encerradas</h2><ul className="class-street">{past.map((room) => <ClassCard key={room.id} room={room} href={`/app/admin/turmas/${room.id}`} />)}</ul></section>}
     </>}
   </div>;

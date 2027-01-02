@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useEffect } from "react";
 import { EcoButton } from "@/components/brand/eco-button";
 import { Badge } from "@/components/ui/badge";
 import { useAuth } from "@/features/auth/auth-provider";
@@ -26,16 +27,15 @@ export function AccountNotices() {
   const id = user?.id;
   const records = useQuery({ queryKey: ["account-notices", id], enabled: !!id, queryFn: () => listAccountNotices(id!) });
   const cache = useQueryClient();
-  async function read(notice?: string) {
-    try { await markNoticesRead(id!, notice); } catch { return; }
-    void cache.invalidateQueries({ queryKey: ["account-notices"] });
-    void cache.invalidateQueries({ queryKey: ["unread-notices"] });
-  }
+  const unread = records.data?.some((notice) => !notice.read_at) ?? false;
+  // Abrir a página já conta como leitura. O selo "Nova" continua até a próxima visita, para dar tempo de ver o que chegou.
+  useEffect(() => {
+    if (!id || !unread) return;
+    void markNoticesRead(id).then(() => cache.invalidateQueries({ queryKey: ["unread-notices"] })).catch(() => {});
+  }, [id, unread, records.dataUpdatedAt, cache]);
   return (
     <section className="mx-auto max-w-4xl space-y-4">
-      <header className="workspace-intro"><h1 className="text-display-lg">Notificações</h1>
-        {records.data?.some((notice) => !notice.read_at) && <EcoButton variant="outline" onClick={() => void read()}>Marcar todas como lidas</EcoButton>}
-      </header>
+      <header className="workspace-intro"><h1 className="text-display-lg">Notificações</h1></header>
       <RecordState waiting={records.isLoading} failed={records.isError} reload={() => void records.refetch()} />
       {records.isSuccess && (records.data.length ? <ul className="space-y-3">{records.data.map((notice) => (
         <li key={notice.id} className="brand-card p-5 [overflow-wrap:anywhere]">
@@ -45,7 +45,7 @@ export function AccountNotices() {
           </div>
           {notice.message && <p className="mt-2 whitespace-pre-wrap text-[var(--muted)]">{notice.message}</p>}
           <p className="mt-2 text-sm text-[var(--muted)]">{date.format(new Date(notice.created_at))}</p>
-          {(notice.href?.startsWith("/app/") || notice.type === "assignment_review") && <Link href={notice.href ?? "/app/aluno/atividades"} onClick={() => void read(notice.id)} className="inline-action mt-1 text-sm">Abrir</Link>}
+          {notice.href !== "/app/notificacoes" && (notice.href?.startsWith("/app/") || notice.type === "assignment_review") && <Link href={notice.href ?? "/app/aluno/atividades"} className="inline-action mt-1 text-sm">Abrir</Link>}
         </li>
       ))}</ul> : <p className="brand-card p-5">Você ainda não recebeu notificações.</p>)}
     </section>

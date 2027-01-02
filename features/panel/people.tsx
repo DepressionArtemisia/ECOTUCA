@@ -10,6 +10,7 @@ import { Progress } from "@/components/ui/progress";
 import { loadPeople, type Person } from "@/lib/data/panels";
 import { downloadCsv } from "./csv";
 import { ago, count, duration, fullDate, num, percent, roleText, statusText, supportText } from "./format";
+import { CopyInvite, invites } from "./invite";
 import { LiveStamp, PanelState, useLive } from "./live";
 import "./panel.css";
 
@@ -65,6 +66,8 @@ export function PeopleDirectory() {
         <label className="text-sm font-bold">Ordem<select value={sort} onChange={(event) => setSort(event.target.value)} className="field-control"><option value="recentes">Entrada mais recente</option><option value="nome">Nome</option><option value="atividade">Última atividade</option><option value="progresso">Maior progresso</option><option value="estudo">Mais tempo de estudo</option></select></label>
         <EcoButton variant="outline" onClick={exportList} disabled={!list.length}><Download size={17} aria-hidden="true" /> Baixar lista</EcoButton>
       </div>
+      {(group === "alunos" || group === "professores") && <details className="invite-help"><summary>{group === "alunos" ? "Como entra um aluno novo" : "Como entra um professor novo"}</summary>
+        <p>{invites[group === "alunos" ? "student" : "teacher"].text}</p><CopyInvite key={group} kind={group === "alunos" ? "student" : "teacher"} /></details>}
       <p role="status" className="mt-3 text-sm text-[var(--muted)]">{count(list.length, "pessoa", "pessoas")}</p>
       {list.length ? <ul className="people-list">{list.slice(0, limit).map((person) => <PersonRow key={person.id} person={person} />)}</ul>
         : <p className="panel-empty">{search || room ? "Ninguém com esses filtros. Limpe a busca ou escolha outra turma." : "Ninguém neste grupo."}</p>}
