@@ -36,13 +36,14 @@ export function PersonPage({ id, view }: { id: string; view: "admin" | "teacher"
           <span className="text-sm text-[var(--muted)]">{person.online ? "Na plataforma agora" : person.last_seen ? `Última visita ${ago(person.last_seen)}` : "Sem visitas registradas"}</span></div>
       </div><div className="flex flex-wrap items-center gap-3"><LiveStamp query={record} />
         {(person.role === "student" || (admin && person.role === "teacher")) && <Link href={`/app/mensagens?nova=1&para=${person.id}`} className={buttonVariants()}><MessageCircle size={17} aria-hidden="true" /> Escrever</Link>}</div></header>
+      {admin && !person.role.includes("admin") && <a href="#controles" className="inline-action jump-link">Mudar turma, dados ou acesso</a>}
       <div className={admin ? "person-layout" : "workspace-grid"}>
         <div className="workspace-grid content-start">
           {person.role === "student" && <StudentWork person={person} admin={admin} />}
           {person.role === "teacher" && <TeacherWork person={person} />}
           <section aria-labelledby="historico"><h2 id="historico" className="text-section-title mb-3">Histórico</h2><EventFeed events={person.events} /></section>
         </div>
-        {admin && !person.role.includes("admin") && <aside className="workspace-grid content-start" aria-label="Controles"><Controls key={person.id} person={person} /></aside>}
+        {admin && !person.role.includes("admin") && <aside id="controles" className="workspace-grid content-start" aria-label="Controles"><Controls key={person.id} person={person} /></aside>}
       </div>
     </>}
   </div>;

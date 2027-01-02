@@ -1,9 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { loadAdminPanel, loadCourseSteps, loadPeople, type Person } from "@/lib/data/panels";
 import { Movement } from "./admin-home";
-import { CoursePath } from "./course-path";
+import { CoursePath, WaitingSteps } from "./course-path";
 import { count, num, percent } from "./format";
 import { LiveStamp, PanelState, useLive } from "./live";
 import "./panel.css";
@@ -14,9 +15,10 @@ export function AdminMetrics() {
   const steps = useLive(["steps", "all"], () => loadCourseSteps(), 30);
   const people = useLive(["people"], loadPeople, 30);
   return <div className="workspace-grid">
-    <header className="workspace-intro"><div><h1 className="display-2">Indicadores</h1><p className="mt-2 text-[var(--muted)]">Participação, tempo de estudo e onde os alunos param no curso.</p></div><LiveStamp query={panel} /></header>
+    <header className="workspace-intro"><div><h1 className="display-2">Indicadores</h1><p className="mt-2 text-[var(--muted)]">Participação, tempo de estudo e onde os alunos param no curso.</p></div><div className="flex flex-wrap items-center gap-4"><LiveStamp query={panel} /><Link href="/app/admin/relatorios" className="inline-action underline">Resumo para imprimir</Link></div></header>
     {!panel.data ? <PanelState query={panel} /> : <Movement data={panel.data} days={days} onDays={setDays} />}
     {people.data && <Journey people={people.data} />}
+    {steps.data && <WaitingSteps data={steps.data} />}
     <section aria-labelledby="etapas"><h2 id="etapas" className="text-section-title">Etapa por etapa</h2><p className="mb-3 mt-1 max-w-[65ch] text-[var(--muted)]">Alunos em turma no curso principal. Muitas tentativas ou muita gente parada em uma etapa indicam um conteúdo difícil de entender.</p>
       {!steps.data ? <PanelState query={steps} /> : <CoursePath data={steps.data} detailed />}</section>
   </div>;

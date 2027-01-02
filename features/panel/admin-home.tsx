@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useAuth } from "@/features/auth/auth-provider";
 import { loadAdminPanel, loadClassBoard, type AdminPanel, type PanelDay } from "@/lib/data/panels";
 import { DayChart } from "./day-chart";
+import { FirstSteps } from "./first-steps";
 import { EventFeed } from "./event-feed";
 import { count, duration, hoursText, num } from "./format";
 import { ClassCard, HouseLegend } from "./house";
@@ -38,14 +39,15 @@ export function AdminHome() {
       <LiveStamp query={panel} />
     </header>
     {!panel.data ? <PanelState query={panel} /> : <>
-      <TodoList data={panel.data} />
-      <section aria-labelledby="turmas-agora">
+      <FirstSteps data={panel.data} />
+      {panel.data.totals.students > 0 || Object.values(panel.data.queue).some(Boolean) ? <TodoList data={panel.data} /> : null}
+      {(rooms.length > 0 || panel.data.totals.students > 0) && <section aria-labelledby="turmas-agora">
         <div className="panel-head"><h2 id="turmas-agora" className="text-section-title">Turmas</h2><Link href="/app/admin/turmas" className="inline-action">Organizar turmas</Link></div>
         {!board.data ? <PanelState query={board} /> : rooms.length ? <><HouseLegend /><ul className="class-street">{rooms.slice(0, 8).map((room) => <ClassCard key={room.id} room={room} href={`/app/admin/turmas/${room.id}`} />)}</ul>
           {rooms.length > 8 && <Link href="/app/admin/turmas" className="inline-action mt-3">Ver as {rooms.length} turmas</Link>}</>
           : <p className="panel-empty">Nenhuma turma aberta. A primeira abre sozinha quando um curso estiver publicado e um aluno entrar.</p>}
-      </section>
-      <Movement data={panel.data} days={days} onDays={setDays} />
+      </section>}
+      {panel.data.totals.students > 0 && <Movement data={panel.data} days={days} onDays={setDays} />}
       <section aria-labelledby="acontecendo">
         <div className="panel-head"><h2 id="acontecendo" className="text-section-title">Acabou de acontecer</h2>
           <p className="text-[var(--muted)]">{count(panel.data.now.online, "pessoa na plataforma agora", "pessoas na plataforma agora")}{panel.data.now.studying > 0 && `, ${num(panel.data.now.studying)} em aula`}</p></div>
@@ -58,7 +60,7 @@ export function AdminHome() {
 function TodoList({ data }: { data: AdminPanel }) {
   const { queue } = data;
   const all = [
-    { value: queue.approvals, one: "inscrição para analisar", many: "inscrições para analisar", help: "Professores só entram depois da sua aprovação.", href: "/app/admin/aprovacoes", action: "Analisar" },
+    { value: queue.approvals, one: "inscrição para analisar", many: "inscrições para analisar", help: "Professores, e crianças que esperam a conversa com o responsável.", href: "/app/admin/aprovacoes", action: "Analisar" },
     { value: queue.no_teacher, one: "turma sem professor", many: "turmas sem professor", help: "As dúvidas desses alunos chegam para a coordenação.", href: "/app/admin/turmas", action: "Escolher professor" },
     { value: queue.waiting, one: "aluno sem turma", many: "alunos sem turma", help: "Eles só veem o curso depois de entrar em uma turma.", href: "/app/admin/usuarios?ver=sem-turma", action: "Colocar em turma" },
     { value: queue.questions, one: "dúvida esperando resposta", many: "dúvidas esperando resposta", help: "Entre as enviadas a professores e à coordenação.", href: "/app/mensagens", action: "Ler mensagens" },

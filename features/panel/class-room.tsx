@@ -13,6 +13,7 @@ import { ago, classStatusText, count, duration, num, percent, supportText } from
 import { House, HouseLegend } from "./house";
 import { LiveStamp, PanelState, useLive } from "./live";
 import { NoticeForm } from "./notice-form";
+import { SentNotices } from "./sent-notices";
 import "./panel.css";
 
 const sorts: Record<string, { label: string; by: (a: ClassStudent, b: ClassStudent) => number }> = {
@@ -45,6 +46,7 @@ export function ClassRoomPage({ id, view }: { id: string; view: "admin" | "teach
         {(room.questions > 0 || room.reviews > 0) && <p className="mt-3 flex flex-wrap gap-x-5">{room.questions > 0 && <Link className="inline-action underline" href="/app/mensagens">Responder dúvidas</Link>}{room.reviews > 0 && <Link className="inline-action underline" href="/app/professor/avaliacoes">Avaliar entregas</Link>}</p>}
       </div>
     </section>
+    <a href="#controles" className="inline-action jump-link">{admin ? "Mudar professor, limite ou enviar aviso" : "Enviar aviso ou criar atividade"}</a>
     <div className="person-layout">
       <div className="workspace-grid content-start">
         <section aria-labelledby="alunos"><div className="panel-head"><h2 id="alunos" className="text-section-title">Alunos</h2>
@@ -53,14 +55,15 @@ export function ClassRoomPage({ id, view }: { id: string; view: "admin" | "teach
             <div className="min-w-0"><p className="person-name">{student.name}</p><p className="person-mail">{student.last_activity ? `Última atividade ${ago(student.last_activity)}` : `Entrou ${ago(student.joined_at)}`}</p></div>
             <div className="person-tags">{student.support && <Badge tone="coral">{supportText[student.support]}</Badge>}{student.awaiting > 0 && <Badge tone="blue">{student.awaiting} para avaliar</Badge>}{student.certificate && <Badge tone="mint">Certificado emitido</Badge>}</div>
             <div className="person-progress"><Progress value={percent(student.completed, student.total)} label={`Progresso de ${student.name}`} /><span>{student.completed} de {student.total} etapas, {duration(student.study_seconds)}</span></div>
-          </Link></li>)}</ul> : <p className="panel-empty">Nenhum aluno por enquanto.</p>}
+          </Link></li>)}</ul> : <p className="panel-empty">{admin ? "Nenhum aluno por enquanto. Eles entram sozinhos, e você também pode mudar alguém para cá na ficha da pessoa." : "Nenhum aluno por enquanto. Eles aparecem aqui assim que entrarem."}</p>}
         </section>
         <section aria-labelledby="caminho"><h2 id="caminho" className="text-section-title">Caminho da turma</h2><p className="mb-3 mt-1 text-[var(--muted)]">Quantos alunos já passaram por cada etapa.</p>
           {!steps.data ? <PanelState query={steps} /> : <CoursePath data={steps.data} />}</section>
       </div>
-      <aside className="workspace-grid content-start" aria-label={admin ? "Controles da turma" : "Ações da turma"}>
+      <aside id="controles" className="workspace-grid content-start" aria-label={admin ? "Controles da turma" : "Ações da turma"}>
         {admin && <ClassForm room={room} />}
         {room.students.length > 0 && <NoticeForm targets={[{ value: `cohort:${room.id}`, label: room.name }]} title={`Avisar ${count(room.students.length, "aluno", "alunos")}`} />}
+        <SentNotices cohort={room.id} />
         <ClassAssignments cohort={room.id} open={room.status === "active"} />
       </aside>
     </div>

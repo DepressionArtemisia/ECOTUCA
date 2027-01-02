@@ -50,7 +50,7 @@ export type ClassRules = { auto: boolean; capacity: number; track_id: string | n
 export type Heartbeat = { status: UserStatus | "missing"; role?: UserRole; unread?: number; notice?: { id: string; title: string; message: string | null; href: string | null; created_at: string } | null };
 
 export const loadAdminPanel = (days: number) => rpc<AdminPanel>("admin_panel", { p_days: days });
-export const loadClassBoard = () => rpc<ClassBoard[]>("cohort_board");
+export const loadClassBoard = async () => (await rpc<ClassBoard[]>("cohort_board")).sort((a, b) => a.name.localeCompare(b.name, "pt-BR", { numeric: true }));
 export const loadPeople = () => rpc<Person[]>("people_directory");
 export const loadPerson = (id: string) => rpc<PersonRecord | null>("person_record", { p_person: id });
 export const loadCourseSteps = (cohort?: string) => rpc<{ students: number; steps: CourseStep[] }>("course_steps", { p_cohort: cohort ?? null });
@@ -68,6 +68,19 @@ export const updatePerson = (person: string, input: { name: string; phone: strin
   rpc<null>("update_person", { p_person: person, p_name: input.name, p_phone: input.phone, p_neighborhood: input.neighborhood, p_birth: input.birth || null });
 export const sendNotice = (to: string, target: string | null, title: string, message: string) =>
   rpc<number>("send_notice", { p_to: to, p_target: target, p_title: title, p_message: message });
+export type SentNotice = { id: string; sent_at: string; title: string; message: string; audience: string | null; author: string | null; recipients: number; readers: number };
+export const loadSentNotices = (cohort?: string) => rpc<SentNotice[]>("sent_notices", { p_cohort: cohort ?? null });
+// O dono da conta corrige só nome e telefone; perfil e acesso continuam com a coordenação.
+export async function updateOwnAccount(id: string, name: string, phone: string) {
+  const { data, error } = await db().from("profiles").update({ full_name: name.trim(), phone: phone.trim() || null }).eq("id", id).select("id");
+  if (error) throw error;
+  if (!data.length) throw new Error("Conta não encontrada");
+}
+export async function loadOwnPhone(id: string) {
+  const { data, error } = await db().from("profiles").select("phone").eq("id", id).single();
+  if (error) throw error;
+  return (data.phone as string | null) ?? "";
+}
 export const saveClassRules = (rules: ClassRules) => rpc<number>("save_class_rules", { p_auto: rules.auto, p_capacity: rules.capacity, p_track: rules.track_id });
 
 export async function loadClassRules(): Promise<ClassRules> {
