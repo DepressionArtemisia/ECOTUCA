@@ -42,7 +42,7 @@ O site público tem composição editorial, títulos de peso, fotografia documen
 
 - Use `Button` para uma ação e `EcoLink` ou `buttonVariants` para navegação. Use secundário contornado para alternativas. Desabilite durante envio, descreva erros e preserve o contexto até a confirmação.
 - Use `Badge` para categoria ou situação, sempre com rótulo textual. Use `Progress` com valor e nome acessível. Link e campo devem mostrar foco ao navegar por teclado.
-- Use `PublicShell`, `RichPageHeader` e `WorkspaceShell` como pontos de entrada de layout. Mantenha um título principal por página e hierarquia consistente.
+- Use `PublicShell`, `PageBand` (faixa de cor com casas na borda, para páginas públicas) e `WorkspaceShell` como pontos de entrada de layout. Mantenha um título principal por página e hierarquia consistente.
 - Formulários mostram rótulos visíveis, mensagens perto da ação e etapa atual. Salvar rascunho no navegador é opcional. Em confirmação, informe se houve envio à coordenação ou apenas simulação.
 - A voz do aluno usa verbos concretos, como continuar, conferir e praticar. A do professor usa turma, entrega e devolutiva. A da coordenação nomeia a decisão e distingue inscrição aprovada de conta criada.
 
@@ -53,3 +53,5 @@ O site público tem composição editorial, títulos de peso, fotografia documen
 - `.night-panel` é o fundo azul-noite recortado. Use uma vez por tela, na abertura, e outra só no certificado.
 - Cada trecho tem uma cor do manual, na ordem de `casaTones`. A aula herda a cor do trecho.
 - O aluno é representado pela casa que escolheu, nunca por foto.
+- Aula em partes: `lib/lesson-parts.ts` divide o texto e `features/course/reading.tsx` mostra uma parte por vez. Atividades e materiais aparecem depois da leitura. Quem já concluiu, ou é da equipe, vê o texto inteiro.
+- O índice do curso nas páginas públicas está em `lib/content/course-outline.ts`. Atualize junto com os títulos do curso. Nunca coloque gabarito nele.
