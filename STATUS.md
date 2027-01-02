@@ -1,5 +1,9 @@
 # Status
 
+## Entrega para avaliação
+
+Nova experiência do aluno, turmas com entrada automática, painéis da coordenação e do professor e curso ampliado. A publicação e as conferências que faltam estão no [relatório](docs/progress-reports/STEP_35_ENTREGA_AVALIACAO.md).
+
 ## Google
 
 O cliente OAuth Web foi criado no projeto institucional `login-site-519315`. O botão está ativo em produção. Quem entra com uma conta sem cadastro aprovado é orientado a fazer a inscrição. O [roteiro de ativação](docs/progress-reports/STEP_34_LOGIN_GOOGLE.md) descreve as etapas restantes.
@@ -14,7 +18,7 @@ A coordenação pode criar turmas e vincular perfis aprovados. O professor publi
 
 ## Inscrições e e-mail institucional
 
-O fluxo registra o protocolo e enfileira comprovante, alerta à coordenação, convite ou retorno. A idade mínima para aluno é 16 anos. Aos 16 ou 17, a coordenação deve confirmar a participação com o responsável. Consulte o [roteiro de operação](docs/production-platform/SIGNUP_EMAIL_OPERATIONS.md) e o [relatório da rodada](docs/progress-reports/STEP_31_EMAIL_INSCRICOES.md).
+O fluxo registra o protocolo e enfileira comprovante, alerta à coordenação, convite ou retorno. As regras de idade do aluno estão no [relatório de entrega](docs/progress-reports/STEP_35_ENTREGA_AVALIACAO.md). Consulte o [roteiro de operação](docs/production-platform/SIGNUP_EMAIL_OPERATIONS.md) e o [relatório da rodada](docs/progress-reports/STEP_31_EMAIL_INSCRICOES.md).
 
 ## Transparência das inscrições
 

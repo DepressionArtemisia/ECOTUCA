@@ -1,5 +1,9 @@
 # AI Handoff
 
+## Entrega para avaliação
+
+Mudanças de banco entram em `supabase/migrations` com data no nome, podem ser repetidas e ganham ensaio em `supabase/rehearsal-*.sql`. `deploy/apply-db.sh` aplica todas, com cópia e ensaio. As entradas do aluno passam por `app/actions/student-entry.ts` e pelas funções de `20270103_experiencia_aluno.sql`. Os painéis leem `lib/data/panels.ts`. Siga o [relatório](docs/progress-reports/STEP_35_ENTREGA_AVALIACAO.md).
+
 ## Login com Google
 
 A integração depende da configuração do cliente OAuth no Google Cloud, do provedor no Supabase e da flag de runtime. Consulte [STEP 34](docs/progress-reports/STEP_34_LOGIN_GOOGLE.md). O PR do curso tem operação de banco própria.
