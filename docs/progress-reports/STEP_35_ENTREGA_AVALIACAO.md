@@ -27,6 +27,7 @@
 - As 94 etapas obrigatórias concluídas até o certificado, sem as etapas e atividades opcionais.
 - Site anterior com o banco novo: curso inteiro, painéis e perfil.
 - Cadastro por e-mail, limite de pedidos, resposta igual para endereço já cadastrado, dúvida do aluno no painel do professor.
+- Aula lida em partes, atividades pela tela e páginas públicas sem link quebrado.
 - Telas da coordenação, do professor e do aluno em 1280, 768, 390 e 320 px, sem rolagem lateral nem erro no console.
 
 ## Falta conferir em produção

@@ -168,4 +168,6 @@ a.house-window:focus-visible { outline: 3px solid #fff; outline-offset: -3px; bo
 .notice-toast .icon-control { background: transparent; border-color: #3a1a16; color: #3a1a16; }
 @media (prefers-reduced-motion: no-preference) { .notice-toast { animation: notice-in 260ms cubic-bezier(.2, .75, .25, 1); } }
 @keyframes notice-in { from { transform: translateY(1.5rem); opacity: 0; } }
+/* No celular o aviso fica no alto: embaixo ele cobre os botões de enviar e as abas do aluno. */
+@media (max-width: 1023px) { .notice-dock { top: calc(4.75rem + env(safe-area-inset-top, 0px)); bottom: auto; } }
 @media print { .notice-dock, .filter-bar, .filter-tabs { display: none; } }

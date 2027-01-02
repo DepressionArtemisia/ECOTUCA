@@ -137,7 +137,6 @@ a.path-link:hover .path-title { text-decoration: underline; text-decoration-thic
 .student-tab:focus-visible { outline-color: var(--brand-yellow); outline-offset: -3px; box-shadow: none; }
 @media (min-width: 1024px) { .student-tabs { display: none; } }
 @media (max-width: 1023px) { .workspace:has(.student-tabs) .workspace-content { padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px)); } }
-@media (max-width: 1023px) { body:has(.student-tabs) .notice-dock { bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px)); } }
 /* As perguntas iniciais e a leitura em partes não disputam a tela com avisos. */
 body:has(:is(.first-steps, .reading-next)) .notice-dock { display: none; }
 @media print { .student-tabs, .reading-bar { display: none; } }
