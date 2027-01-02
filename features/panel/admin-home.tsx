@@ -70,7 +70,7 @@ function TodoList({ data }: { data: AdminPanel }) {
   return <section aria-labelledby="para-hoje">
     <h2 id="para-hoje" className="text-section-title">Para resolver</h2>
     {all.length ? <ul className="todo-list">{all.map((item) => <li key={item.one}><Link href={item.href}>
-      <b className="todo-number">{num(item.value)}</b><span className="min-w-0"><strong>{item.value === 1 ? item.one : item.many}</strong><small>{item.help}</small></span><span className="todo-action">{item.action}</span>
+      <b className="todo-number" data-long={item.value > 999 || undefined}>{num(item.value)}</b><span className="min-w-0"><strong>{item.value === 1 ? item.one : item.many}</strong><small>{item.help}</small></span><span className="todo-action">{item.action}</span>
     </Link></li>)}</ul> : <p className="panel-empty">Tudo em dia. Novas inscrições, dúvidas e entregas aparecem aqui sozinhas.</p>}
   </section>;
 }
