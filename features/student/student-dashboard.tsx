@@ -12,7 +12,7 @@ import { CourseworkState } from "@/features/coursework/coursework-state";
 import { listAccountCertificates, listAccountNotices } from "@/lib/data/account-records";
 import { loadCourses, type Course } from "@/lib/data/course";
 import { exampleCourses } from "@/lib/data/example-course";
-import { isLit, lessonsOf, moduleName, moduleTone, nextLesson, toneInk } from "@/lib/course-path";
+import { isLit, lessonsOf, moduleName, moduleTone, nextLesson, progressText, toneInk } from "@/lib/course-path";
 import { FirstSteps } from "./first-steps";
 import { useMyClass, useStudentDetails } from "./use-student";
 
@@ -62,7 +62,7 @@ function Hero({ course, name }: { course: Course; name: string }) {
   return <header className="night-panel hill-hero">
     <div className="hill-hero-copy">
       <h1>{lit ? `Oi, ${name}.` : `Vamos subir, ${name}?`}</h1>
-      <p className="mt-4 text-lg">{course.ready ? `Você terminou o curso.${left ? ` Ainda dá para acender ${left === 1 ? "1 casa opcional" : `${left} casas opcionais`}.` : " Todas as casas estão acesas."}` : lit ? `Você já acendeu ${lit} ${lit === 1 ? "casa" : "casas"} do morro. ${left === 1 ? "Falta 1." : left ? `Faltam ${left}.` : "Todas!"}` : "Cada etapa que você conclui acende uma casa. Comece pela primeira."}</p>
+      <p className="mt-4 text-lg">{course.ready ? `Você terminou o curso: ${progressText(course)}.${left ? ` Ainda dá para acender ${left === 1 ? "1 casa opcional" : `${left} casas opcionais`}.` : " Todas as casas estão acesas."}` : lit ? `${progressText(course)}.` : "Cada etapa que você conclui acende uma casa. Comece pela primeira."}</p>
       {next && !course.ready ? <div className="hill-next">
         <strong>{next.title}</strong>
         <span className="mt-1 block opacity-85">{next.duration_minutes ? `Cerca de ${next.duration_minutes} minutos` : "Próxima etapa"}</span>
@@ -73,7 +73,7 @@ function Hero({ course, name }: { course: Course; name: string }) {
         {next && <Link href={`/app/aluno/aulas/${next.id}`} className="mt-4 block underline underline-offset-4">Etapa opcional: {next.title}</Link>}
       </div>}
     </div>
-    <MorroNoite total={lessons.length} lit={lit} className="hill-hero-art" label={`${lit} de ${lessons.length} casas acesas no morro`} />
+    <MorroNoite total={lessons.length} lit={lit} className="hill-hero-art" label={`Morro com as casas das etapas: ${progressText(course)}`} />
   </header>;
 }
 

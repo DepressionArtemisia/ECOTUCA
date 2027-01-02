@@ -11,7 +11,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { useAuth } from "@/features/auth/auth-provider";
 import { CourseworkState } from "@/features/coursework/coursework-state";
 import { useStudentDetails } from "@/features/student/use-student";
-import { houseShape, isLit, lessonsOf, moduleDone, moduleName, moduleTone, nextLesson, toneInk } from "@/lib/course-path";
+import { houseShape, isLit, lessonsOf, moduleDone, moduleName, moduleTone, nextLesson, progressText, stepCount, toneInk } from "@/lib/course-path";
 import { listAccountCertificates } from "@/lib/data/account-records";
 import { errorText, issueCertificate, loadCourses, type Course, type CourseLesson, type LessonKind } from "@/lib/data/course";
 
@@ -42,7 +42,7 @@ export function CourseList() {
           <div className="hill-hero-copy">
             <h2 className="display-3">{course.title}</h2>
             {course.description && <p className="mt-3 max-w-[46ch] text-lg">{course.description}</p>}
-            <p className="mt-3 font-bold">{studentId ? `${lit} de ${lessonsOf(course).length} casas acesas` : `${course.modules.length} trechos, ${lessonsOf(course).length} etapas`}</p>
+            <p className="mt-3 font-bold">{studentId ? progressText(course) : `${course.modules.length} trechos, ${stepCount(lessonsOf(course))}`}</p>
             <Link href={`${base}/trilhas/${course.id}`} className={buttonVariants({ size: "lg", className: "mt-5" })}>{!studentId ? "Ver o curso" : lit ? "Abrir a trilha" : "Começar"}</Link>
           </div>
           <MorroNoite total={lessonsOf(course).length} lit={lit} className="hill-hero-art" />
@@ -69,8 +69,8 @@ export function CourseView({ trackId }: { trackId: string }) {
     <header className="night-panel hill-hero">
       <div className="hill-hero-copy">
         <h1>{track.title}</h1>
-        {studentId ? <p className="mt-4 max-w-[40ch] text-lg">{lit ? `${lit} de ${lessons.length} casas acesas.` : `São ${lessons.length} casas para acender, do ponto de encontro até o alto.`}{waiting > 0 && ` ${waiting === 1 ? "Uma etapa espera" : `${waiting} etapas esperam`} o retorno do professor.`}</p>
-          : <p className="mt-4 max-w-[44ch] text-lg">Prévia da trilha do aluno: {track.modules.length} trechos e {lessons.length} etapas. Tudo fica aberto e nada é gravado.</p>}
+        {studentId ? <p className="mt-4 max-w-[40ch] text-lg">{lit ? `${progressText(track)}.` : `São ${stepCount(lessons)}, do ponto de encontro até o alto.`}{waiting > 0 && ` ${waiting === 1 ? "Uma etapa espera" : `${waiting} etapas esperam`} o retorno do professor.`}</p>
+          : <p className="mt-4 max-w-[44ch] text-lg">Prévia da trilha do aluno: {track.modules.length} trechos, {stepCount(lessons)}. Tudo fica aberto e nada é gravado.</p>}
         {track.ready && studentId && track.certificate_enabled ? <div className="hill-next"><strong>Você chegou ao alto do morro.</strong>
           <a href="#certificado" className={buttonVariants({ size: "lg", className: "mt-4" })}>Ver meu certificado</a></div>
           : next && <div className="hill-next"><strong>{next.title}</strong>
@@ -92,11 +92,13 @@ function Stretch({ course, index, base, open, nextId, student, avatar }: {
 }) {
   const stretch = course.modules[index];
   const tone = moduleTone(index);
-  const lit = stretch.lessons.filter(isLit).length;
+  const started = stretch.lessons.some(isLit);
+  const required = stretch.lessons.filter((lesson) => lesson.is_required);
+  const completed = required.filter((lesson) => lesson.state === "completed").length;
   return <details className="stretch" open={open} style={{ "--tone": casaFills[tone], "--tone-ink": toneInk[tone] } as CSSProperties}>
     <summary>
       <span className="min-w-0"><span className="stretch-count font-bold">{moduleName(course, index)}</span><h2>{stretch.title}</h2>
-        <span className="stretch-count mt-1 block">{!student ? `${stretch.lessons.length} etapas` : moduleDone(stretch) ? "Trecho concluído" : lit ? `${lit} de ${stretch.lessons.length} casas acesas` : `${stretch.lessons.length} casas para acender`}</span></span>
+        <span className="stretch-count mt-1 block">{!student ? stepCount(stretch.lessons) : moduleDone(stretch) ? "Trecho concluído" : started ? `${completed} de ${required.length} etapas concluídas` : stepCount(stretch.lessons)}</span></span>
     </summary>
     <div className="stretch-body">
       <div className="stretch-about">{stretch.description && <p>{stretch.description}</p>}</div>

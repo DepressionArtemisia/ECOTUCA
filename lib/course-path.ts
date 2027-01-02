@@ -20,4 +20,11 @@ export function moduleName(course: Course, index: number) {
   const number = opening ? index : index + 1;
   return number ? `Trecho ${number}` : "Abertura";
 }
+/** O aluno, o professor e a coordenação contam igual: só etapas obrigatórias já concluídas. Opcional aparece à parte. */
+export const progressText = (course: Course) => `${course.completed} de ${course.total} etapas concluídas`;
+export function stepCount(lessons: Pick<CourseLesson, "is_required">[]) {
+  const required = lessons.filter((lesson) => lesson.is_required).length;
+  const optional = lessons.length - required;
+  return `${required} ${required === 1 ? "etapa" : "etapas"}${optional ? ` e ${optional} ${optional === 1 ? "opcional" : "opcionais"}` : ""}`;
+}
 export const moduleDone = (module: CourseModule) => module.lessons.filter((lesson) => lesson.is_required).every((lesson) => lesson.state === "completed");

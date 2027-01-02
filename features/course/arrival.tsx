@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 import { Casa } from "@/components/brand/casa";
 import { HouseRow } from "@/components/brand/house-row";
 import { buttonVariants } from "@/components/ui/button";
-import { houseShape, isLit, lessonsOf, moduleDone, moduleName, moduleTone } from "@/lib/course-path";
+import { houseShape, isLit, lessonsOf, moduleDone, moduleName, moduleTone, progressText } from "@/lib/course-path";
 import type { Course } from "@/lib/data/course";
 
 /** Chegada: aparece quando a pessoa termina uma etapa. No fim do trecho, mostra a rua inteira acesa. */
@@ -28,7 +28,7 @@ export function Arrival({ course, lessonId, base, onClose }: { course: Course; l
     <p className="mx-auto mt-3 max-w-[34ch] text-lg">
       {course.ready ? "Todas as etapas estão concluídas. Seu certificado espera por você."
         : done && after ? `Agora começa ${moduleName(course, index + 1).replace("Trecho", "o trecho")}, ${after.title}. ${after.description ?? ""}`
-          : sent ? "Você recebe um aviso quando a devolutiva chegar. Enquanto isso, pode seguir." : `${lit} de ${steps.length} casas acesas.${next ? ` Próxima: ${next.title}.` : ""}`}
+          : sent ? "Você recebe um aviso quando a devolutiva chegar. Enquanto isso, pode seguir." : `${progressText(course)}.${next ? ` Próxima: ${next.title}.` : ""}`}
     </p>
     <div className="mt-6 flex flex-col items-center gap-3">
       {course.ready ? <Link href={`${base}/trilhas/${course.id}#certificado`} className={buttonVariants({ size: "lg" })}>Ver meu certificado</Link>

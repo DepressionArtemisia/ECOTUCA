@@ -38,3 +38,8 @@
 - Google com uma conta real, entrega de e-mail e envio de arquivos.
 - Marca no Google Auth Platform. O login usa só nome, e-mail e perfil, então [funciona para qualquer conta](https://support.google.com/cloud/answer/15549945) mesmo antes de publicar o aplicativo. O nome e o logotipo na tela do Google podem depender da verificação da marca.
 - Carga horária, texto do certificado, responsável pelos dados e política de privacidade com a coordenação.
+
+### Ajustes depois do teste em um computador de verdade (2027-01-02)
+
+- O progresso do aluno aparecia como "22 de 95" para ele e "21 de 94" nos painéis. Agora todos contam as etapas obrigatórias concluídas. A etapa opcional e as que esperam o professor são ditas à parte.
+- Com falha de conexão, a tela ficava mais de 30 segundos em "Carregando": o cliente do banco repetia cada leitura em silêncio e a tela repetia por cima. Agora o aviso com "Tentar novamente" aparece em cerca de 2 segundos. A leitura do perfil de acesso continua insistindo, para uma oscilação não tirar a pessoa da conta.
