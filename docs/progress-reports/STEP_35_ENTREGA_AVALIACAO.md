@@ -23,7 +23,7 @@
 
 ## Conferido em ambiente isolado
 
-- Migrações aplicadas duas vezes, com dono do banco sem superpoderes, e quatro ensaios SQL.
+- Migrações aplicadas duas vezes, com dono do banco sem superpoderes, e cinco ensaios SQL (aluno, avisos, curso, painéis e turmas).
 - As 94 etapas obrigatórias concluídas até o certificado, sem as etapas e atividades opcionais.
 - Site anterior com o banco novo: curso inteiro, painéis e perfil.
 - Cadastro por e-mail, limite de pedidos, resposta igual para endereço já cadastrado, dúvida do aluno no painel do professor.
