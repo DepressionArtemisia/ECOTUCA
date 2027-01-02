@@ -67,6 +67,9 @@ export function PlatformHeartbeat() {
     };
   }, [live, status, role, lessonId, cache]);
 
+  // Trocar de página também fecha o aviso.
+  useEffect(() => setNotice(null), [pathname]);
+
   // O aviso sai sozinho para não cobrir botões no celular. Ele continua no sino.
   useEffect(() => {
     if (!notice) return;

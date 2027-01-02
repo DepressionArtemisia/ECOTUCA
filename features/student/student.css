@@ -82,6 +82,13 @@ a.path-link:hover .path-title { text-decoration: underline; text-decoration-thic
 .lesson-text .course-prose img { width: 100%; max-width: 56rem; border-radius: 4px; }
 .lesson-text .course-prose h2 { margin-top: 3rem; font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1; }
 .lesson-text .course-prose > :first-child { margin-top: 0; }
+.reading-part { scroll-margin-top: calc(5.25rem + env(safe-area-inset-top, 0px)); }
+.reading-part:focus { outline: none; box-shadow: none; }
+.reading-part + .reading-part { margin-top: 3rem; }
+.reading-next { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.5rem; margin-top: 2.5rem; font-size: 1rem; }
+.reading-next p { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+@keyframes parte-entra { from { opacity: 0; transform: translateY(1.25rem); } }
+@media (prefers-reduced-motion: no-preference) { .reading-part + .reading-part { animation: parte-entra 320ms cubic-bezier(.2, .75, .25, 1); } .reading-bar > i { transition: transform 320ms ease; } }
 .lesson-text .callout { border-radius: 3px; padding: 1.25rem 1.35rem; }
 
 .practice { padding: clamp(1.25rem, 3.5vw, 2.5rem); background: var(--surface-alt); border-radius: 4px; }
@@ -131,11 +138,17 @@ a.path-link:hover .path-title { text-decoration: underline; text-decoration-thic
 @media (min-width: 1024px) { .student-tabs { display: none; } }
 @media (max-width: 1023px) { .workspace:has(.student-tabs) .workspace-content { padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px)); } }
 @media (max-width: 1023px) { body:has(.student-tabs) .notice-dock { bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px)); } }
-/* As perguntas iniciais não disputam a tela com avisos. */
-body:has(.first-steps) .notice-dock { display: none; }
+/* As perguntas iniciais e a leitura em partes não disputam a tela com avisos. */
+body:has(:is(.first-steps, .reading-next)) .notice-dock { display: none; }
 @media print { .student-tabs, .reading-bar { display: none; } }
 
 .profile-part { display: grid; gap: 1.25rem 3rem; padding-block: clamp(1.5rem, 3.5vw, 2.5rem); border-bottom: 1px solid var(--border-soft); }
 .profile-save { position: sticky; bottom: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; padding-block: 1rem; background: var(--background); }
 @media (min-width: 900px) { .profile-part { grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); } }
 @media (max-width: 1023px) { .profile-save { bottom: calc(3.85rem + env(safe-area-inset-bottom, 0px)); } }
+
+/* Enquanto a conta abre: as casas acendem uma a uma. */
+.opening { display: flex; justify-content: center; align-items: flex-end; gap: .2rem; min-height: 55vh; }
+.opening svg { width: 3.25rem; align-self: center; }
+@keyframes casa-chega { from { opacity: 0; transform: translateY(1rem); } }
+@media (prefers-reduced-motion: no-preference) { .opening svg { animation: casa-chega 320ms cubic-bezier(.2, .75, .25, 1) both; } .opening svg:nth-of-type(2) { animation-delay: 90ms; } .opening svg:nth-of-type(3) { animation-delay: 180ms; } .opening svg:nth-of-type(4) { animation-delay: 270ms; } .opening svg:nth-of-type(5) { animation-delay: 360ms; } }

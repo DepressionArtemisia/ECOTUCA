@@ -5,7 +5,7 @@ import { AccountNotices } from "@/features/auth/account-records";
 import { shouldEnforceAppAccess } from "@/lib/auth/runtime";
 
 export default function NotificationsPage() {
-  if (shouldEnforceAppAccess()) return <AppShell title="Notificações"><AccountNotices /></AppShell>;
+  if (shouldEnforceAppAccess()) return <AppShell title="Avisos"><AccountNotices /></AppShell>;
   return (
     <AppShell title="Notificações">
       <section className="mx-auto max-w-4xl">

@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowLeft, PenLine, Send } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Badge } from "@/components/ui/badge";
+import { EmptyHouse } from "@/components/brand/empty-house";
 import { EcoButton } from "@/components/brand/eco-button";
 import { buttonVariants } from "@/components/ui/button";
 import { useAuth } from "@/features/auth/auth-provider";
@@ -27,7 +28,7 @@ export function MessageCenter() {
   const current = list.data?.find(({ id }) => id === selected);
   const other = (item: Conversation) => item.mine ? (item.audience === "admin" ? "Coordenação" : "Professores") : item.member;
   return <section className="mx-auto max-w-6xl">
-    <header className="workspace-intro"><h1 className="text-display-lg">Mensagens</h1>
+    <header className="workspace-intro"><h1 className="text-display-lg">{user?.role === "student" ? "Dúvidas" : "Mensagens"}</h1>
       {!composing && <Link href="/app/mensagens?nova=1" className={buttonVariants()}><PenLine size={17} aria-hidden="true" /> Nova conversa</Link>}
     </header>
     <div className="message-layout mt-5">
@@ -39,7 +40,7 @@ export function MessageCenter() {
               <span className="mt-0.5 flex items-center gap-2"><span className="truncate text-sm font-bold">{item.subject}</span>{item.unread && item.id !== selected && <Badge tone="mint">Nova</Badge>}</span>
               <span className="mt-0.5 block truncate text-sm text-[var(--muted)]">{item.last_body}</span>
             </Link></li>)}</ul>
-            : <div className="brand-card p-5"><p className="font-bold">Nenhuma conversa ainda.</p><p className="mt-1 text-[var(--muted)]">{user?.role === "student" ? "Tire dúvidas das aulas com o professor ou fale com a coordenação sobre matrícula, acesso e certificado." : "As conversas com alunos, professores e coordenação aparecem aqui."}</p></div>}
+            : <EmptyHouse title="Nenhuma conversa ainda">{user?.role === "student" ? "Tire dúvidas das aulas com o professor ou fale com a coordenação sobre matrícula, acesso e certificado." : "As conversas com alunos, professores e coordenação aparecem aqui."}</EmptyHouse>}
       </div>
       {composing ? <NewConversation /> : selected && isUuid(selected) ? <Thread key={selected} id={selected} conversation={current} title={current ? other(current) : ""} />
         : <p className="message-empty">Escolha uma conversa para ler.</p>}

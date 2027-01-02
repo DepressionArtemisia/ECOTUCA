@@ -18,6 +18,7 @@ import { LogoutButton } from "@/features/auth/logout-button";
 import { useAuth } from "@/features/auth/auth-provider";
 import { StudentTabs } from "@/components/layout/student-tabs";
 import { countUnreadNotices } from "@/lib/data/account-records";
+import { cn } from "@/lib/utils";
 import type { UserRole } from "@/types/domain";
 
 const common = [
@@ -31,10 +32,9 @@ const roles = {
     links: [
       { label: "Início", href: "/app/aluno", icon: Home },
       { label: "Trilha", href: "/app/aluno/trilhas", icon: MapPinned },
-      { label: "Atividades", href: "/app/aluno/atividades", icon: ClipboardCheck },
-      { label: "Dúvidas e mensagens", href: "/app/mensagens", icon: MessageCircle },
-      { label: "Certificados", href: "/app/aluno/certificados", icon: Award },
-      { label: "Comunidade", href: "/app/aluno/comunidade", icon: UsersRound }
+      { label: "Tarefas da turma", href: "/app/aluno/atividades", icon: ClipboardCheck },
+      { label: "Dúvidas", href: "/app/mensagens", icon: MessageCircle },
+      { label: "Certificados", href: "/app/aluno/certificados", icon: Award }
     ]
   },
   teacher: {
@@ -109,6 +109,8 @@ export function WorkspaceShell({ children, title, roleContext }: {
   const unread = useQuery({
     queryKey: ["unread-notices", user?.id], enabled: Boolean(user?.id), refetchInterval: 60000, queryFn: () => countUnreadNotices(user!.id!)
   }).data ?? 0;
+  // No celular, avisos e perfil do aluno ficam na barra de baixo.
+  const tabbed = role === roles.student;
   const showDemo = process.env.NEXT_PUBLIC_SHOW_DEMO_CONTROLS === "true";
 
   return (
@@ -140,15 +142,15 @@ export function WorkspaceShell({ children, title, roleContext }: {
             </div>
             <div className="flex shrink-0 items-center gap-2">
               {showDemo ? <div className="hidden sm:block"><DemoSessionPill /></div> : null}
-              <Link href="/app/notificacoes" className="icon-control relative" aria-label={unread ? `Notificações, ${unread} ${unread === 1 ? "nova" : "novas"}` : "Notificações"}><Bell size={17} aria-hidden="true" />{unread > 0 && <span className="unread-dot" aria-hidden="true">{unread > 9 ? "9+" : unread}</span>}</Link>
-              <ThemeToggle />
+              <Link href="/app/notificacoes" className={cn("icon-control relative", tabbed && "max-lg:hidden")} aria-label={unread ? `Avisos, ${unread} ${unread === 1 ? "novo" : "novos"}` : "Avisos"}><Bell size={17} aria-hidden="true" />{unread > 0 && <span className="unread-dot" aria-hidden="true">{unread > 9 ? "9+" : unread}</span>}</Link>
+              <div className={cn(tabbed && "max-lg:hidden")}><ThemeToggle /></div>
               <NavigationMenu
                 label="Menu do painel"
                 title={role.name}
                 activeHref={activeHref}
                 groups={[
                   { items: role.links.map(toMenuItem) },
-                  { label: "Minha conta", items: [{ label: "Notificações", href: "/app/notificacoes", icon: Bell }, ...common].map(toMenuItem) }
+                  { label: "Minha conta", items: [{ label: role === roles.admin ? "Avisos recebidos" : "Avisos", href: "/app/notificacoes", icon: Bell }, ...common].map(toMenuItem) }
                 ]}
                 footer={user && <LogoutButton className="w-full" />}
               />
@@ -158,7 +160,7 @@ export function WorkspaceShell({ children, title, roleContext }: {
         <main id="conteudo" className="workspace-content" tabIndex={-1}>
           <AppAccessGuard>{children}</AppAccessGuard>
         </main>
-        {role === roles.student && user && !pathname.startsWith("/app/aluno/aulas/") && <StudentTabs activeHref={activeHref} unread={unread} />}
+        {tabbed && user && !pathname.startsWith("/app/aluno/aulas/") && <StudentTabs activeHref={activeHref} unread={unread} />}
       </div>
     </div>
   );
